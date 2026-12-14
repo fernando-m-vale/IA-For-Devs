@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Segredos (usar .env.example como modelo)
+.env
+
+# Dados (baixados/gerados localmente; ver reports/diario_de_bordo.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Saídas grandes: vídeos e áudios gerados (relatórios, JSON e figuras entram no repo)
+outputs/**/*.mp4
+outputs/**/*.avi
+outputs/**/*.mov
+outputs/**/*.mkv
+outputs/**/*.wav
+outputs/**/*.mp3
+outputs/**/*.flac
+outputs/**/*.ogg
+
+# Modelos (pesos baixados automaticamente pelo ultralytics)
+*.pt
+models/
+
+# Logs
+logs/
+*.log
+
+# Execuções do ultralytics
+runs/

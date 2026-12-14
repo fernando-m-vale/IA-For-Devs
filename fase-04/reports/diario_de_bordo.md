@@ -97,3 +97,58 @@ exemplo do ultralytics (`bus.jpg`):
 Resultado: 4 pessoas detectadas, 17 keypoints por pessoa.
 
 Disco: 457 GB livres em C:, folga de sobra para os subconjuntos.
+
+### 0.8 Recursos Azure (14/12/2026)
+
+**Configuração**
+
+- Recursos Azure AI Speech e Azure AI Language criados na região
+  **canadacentral**, ambos no plano gratuito **F0**.
+- A conta Azure for Students tem uma política de regiões permitidas que
+  bloqueou a criação em **Brazil South**; escolhemos canadacentral entre as
+  regiões liberadas.
+- Orçamento de **US$ 5** na assinatura, com alerta, para evitar gasto se algum
+  recurso sair do F0 por engano.
+- As chaves ficam no `fase-04/.env`, que está no `.gitignore` (linha 10) e não
+  aparece no `git status`. O código só as carrega com python-dotenv, e o teste
+  mascara qualquer valor de chave que apareça em mensagens de erro.
+
+**Impacto (LGPD)**
+
+Os áudios e textos enviados ao Azure são processados fora do Brasil. Para
+este projeto isso é aceitável, porque só vão para a nuvem dados públicos
+(datasets acadêmicos) ou encenados (consultas simuladas, ver 0.3), sem dados
+de pacientes reais. Num hospital em produção, o processamento em Brazil South
+(ou outra região com garantia adequada de transferência internacional) e um
+contrato de tratamento de dados com o provedor seriam requisitos da LGPD para
+dados de saúde, que são dados pessoais sensíveis.
+
+**Teste de conexão (`src/azure_check.py`)**: os três serviços funcionaram.
+
+| Teste | Resultado |
+|---|---|
+| Speech: TTS (`pt-BR-FranciscaNeural`) → WAV → STT pt-BR | Original: "Paciente relata falta de ar e cansaço há três dias". Reconhecido: "Paciente relata falta de ar e cansaço há 3 dias." TTS em 1,5 s, STT em 1,8 s |
+| Language: sentimento (`pt`) | "Estou muito preocupado, a dor piorou e não consigo dormir direito." → negativo (confiança 1,00) |
+| Language: Text Analytics for Health (`pt`) | 5 entidades e 3 relações em 6,1 s (detalhes abaixo) |
+
+Entidades do Text Analytics for Health:
+
+| Texto | Categoria | Normalização |
+|---|---|---|
+| falta de ar | SymptomOrSign | Dyspnea (UMLS C0013404) |
+| cansaço | SymptomOrSign | Fatigue (UMLS C0015672) |
+| três dias | Time | – |
+| losartana | MedicationName | – |
+| 50 mg | Dosage | – |
+
+Relações: TimeOfCondition (falta de ar → três dias), TimeOfCondition
+(cansaço → três dias) e DosageOfMedication (losartana → 50 mg).
+
+Observações para as próximas etapas:
+
+- O STT escreve números por extenso como algarismos ("três" virou "3"). A busca
+  por termos críticos deve normalizar números antes de comparar.
+- Os sintomas em português foram ligados a conceitos UMLS, mas "losartana" não
+  recebeu código (o nome em inglês é losartan). Para analisar prescrições,
+  vamos precisar de um dicionário próprio de medicamentos em português ou de
+  uma tradução antes da normalização.

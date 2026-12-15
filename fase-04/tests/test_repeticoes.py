@@ -103,3 +103,23 @@ def test_iou():
     assert rp.iou(a, a) == pytest.approx(1.0)
     assert rp.iou(a, np.array([20, 20, 30, 30.0])) == 0.0
     assert rp.iou(a, np.array([5, 0, 15, 10.0])) == pytest.approx(50 / 150)
+
+
+def test_frase_calibrada_percentual_e_graus():
+    assert rp.frase_calibrada("amp_ombro_d", 70.0, 100.0) == \
+        "amplitude do ombro D 30% menor que nas suas repetições de referência"
+    assert rp.frase_calibrada("min_joelho_e", 95.0, 80.0) == \
+        "ângulo mínimo do joelho E 15° acima das suas repetições de referência"
+    assert rp.frase_calibrada("jerk_ombro_d", 5.0, 4.0) is None
+    # referência pequena (articulação quase parada): graus, não %
+    assert rp.frase_calibrada("amp_ombro_e", 46.0, 4.0) == \
+        "amplitude do ombro E 42° maior que nas suas repetições de referência"
+
+
+def test_desvios_calibrados_ordena_pelo_desvio_robusto():
+    x = pd.Series({"amp_ombro_d": 70.0, "amp_ombro_e": 101.0, "jerk_ombro_d": 99.0})
+    med = pd.Series({"amp_ombro_d": 100.0, "amp_ombro_e": 100.0, "jerk_ombro_d": 1.0})
+    mad = pd.Series({"amp_ombro_d": 5.0, "amp_ombro_e": 5.0, "jerk_ombro_d": 0.1})
+    d = rp.desvios_calibrados(x, med, mad, pd.Series(0.0, index=x.index), n=2)
+    assert [v["medida"] for v in d] == ["amp_ombro_d", "amp_ombro_e"]  # jerk sem frase é pulado
+    assert d[0]["z_calibrado"] == -6.0

@@ -4,13 +4,14 @@
  "camera": "Camera17 (horizontal)",
  "exercicio": 3,
  "pessoa": 9,
- "modelo": "Random Forest por exercício, treinado sem esta pessoa (LOSO); limiar 0,5",
+ "modelo": "Random Forest por exercício com medidas calibradas pelo paciente (desvio em relação às suas 3 primeiras repetições corretas), treinado sem esta pessoa (LOSO); limiar 0,5",
+ "calibracao_por_paciente": true,
  "resumo": {
   "repeticoes": 11,
-  "avaliadas": 11,
-  "previstas_incorretas": 11,
+  "avaliadas": 8,
+  "previstas_incorretas": 6,
   "incorretas_fisioterapeuta": 6,
-  "concordancia_com_fisioterapeuta": 0.545
+  "concordancia_com_fisioterapeuta": 1.0
  },
  "repeticoes": [
   {
@@ -21,8 +22,8 @@
    ],
    "rotulo_fisioterapeuta": "correta",
    "luz": "acesa",
-   "previsto": "incorreta",
-   "prob_incorreta": 0.723,
+   "previsto": null,
+   "prob_incorreta": null,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -40,7 +41,8 @@
      "frase": "ângulo mínimo do cotovelo D 2,2 desvios acima do padrão"
     }
    ],
-   "desvio_max": 4.42
+   "desvios_paciente": [],
+   "observacao": "calibração: referência do paciente (3 primeiras corretas)"
   },
   {
    "repeticao": 2,
@@ -50,8 +52,8 @@
    ],
    "rotulo_fisioterapeuta": "correta",
    "luz": "acesa",
-   "previsto": "incorreta",
-   "prob_incorreta": 0.608,
+   "previsto": null,
+   "prob_incorreta": null,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -69,7 +71,8 @@
      "frase": "amplitude do cotovelo D 2,5 desvios abaixo do padrão"
     }
    ],
-   "desvio_max": 4.65
+   "desvios_paciente": [],
+   "observacao": "calibração: referência do paciente (3 primeiras corretas)"
   },
   {
    "repeticao": 3,
@@ -79,8 +82,8 @@
    ],
    "rotulo_fisioterapeuta": "correta",
    "luz": "acesa",
-   "previsto": "incorreta",
-   "prob_incorreta": 0.572,
+   "previsto": null,
+   "prob_incorreta": null,
    "desvios": [
     {
      "medida": "vel_joelho_e",
@@ -98,7 +101,8 @@
      "frase": "amplitude do cotovelo D 2,5 desvios abaixo do padrão"
     }
    ],
-   "desvio_max": 3.25
+   "desvios_paciente": [],
+   "observacao": "calibração: referência do paciente (3 primeiras corretas)"
   },
   {
    "repeticao": 4,
@@ -108,8 +112,9 @@
    ],
    "rotulo_fisioterapeuta": "correta",
    "luz": "acesa",
-   "previsto": "incorreta",
-   "prob_incorreta": 0.63,
+   "previsto": "correta",
+   "prob_incorreta": 0.057,
+   "prob_incorreta_populacional": 0.667,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -127,6 +132,23 @@
      "frase": "irregularidade (jerk) do ombro E 2,3 desvios abaixo do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "vel_joelho_e",
+     "z_calibrado": -5.43,
+     "frase": "velocidade de pico do joelho E 25% menor que nas suas repetições de referência"
+    },
+    {
+     "medida": "amp_ombro_e",
+     "z_calibrado": 4.58,
+     "frase": "amplitude do ombro E 63% maior que nas suas repetições de referência"
+    },
+    {
+     "medida": "min_ombro_e",
+     "z_calibrado": -4.35,
+     "frase": "ângulo mínimo do ombro E 15° abaixo das suas repetições de referência"
+    }
+   ],
    "desvio_max": 3.0
   },
   {
@@ -137,8 +159,9 @@
    ],
    "rotulo_fisioterapeuta": "correta",
    "luz": "acesa",
-   "previsto": "incorreta",
-   "prob_incorreta": 0.547,
+   "previsto": "correta",
+   "prob_incorreta": 0.054,
+   "prob_incorreta_populacional": 0.613,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -156,6 +179,23 @@
      "frase": "ângulo mínimo do cotovelo D 1,9 desvios acima do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "vel_joelho_e",
+     "z_calibrado": -10.96,
+     "frase": "velocidade de pico do joelho E 50% menor que nas suas repetições de referência"
+    },
+    {
+     "medida": "amp_joelho_e",
+     "z_calibrado": -3.28,
+     "frase": "amplitude do joelho E 4° menor que nas suas repetições de referência"
+    },
+    {
+     "medida": "min_joelho_e",
+     "z_calibrado": 3.07,
+     "frase": "ângulo mínimo do joelho E 4° acima das suas repetições de referência"
+    }
+   ],
    "desvio_max": 3.87
   },
   {
@@ -167,7 +207,8 @@
    "rotulo_fisioterapeuta": "incorreta",
    "luz": "acesa",
    "previsto": "incorreta",
-   "prob_incorreta": 0.89,
+   "prob_incorreta": 0.874,
+   "prob_incorreta_populacional": 0.859,
    "desvios": [
     {
      "medida": "amp_joelho_d",
@@ -185,6 +226,23 @@
      "frase": "velocidade de pico do quadril E 7,9 desvios acima do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "amp_joelho_d",
+     "z_calibrado": 38.59,
+     "frase": "amplitude do joelho D 42° maior que nas suas repetições de referência"
+    },
+    {
+     "medida": "min_joelho_e",
+     "z_calibrado": -30.84,
+     "frase": "ângulo mínimo do joelho E 41° abaixo das suas repetições de referência"
+    },
+    {
+     "medida": "max_joelho_e",
+     "z_calibrado": -28.5,
+     "frase": "ângulo máximo do joelho E 9° abaixo das suas repetições de referência"
+    }
+   ],
    "desvio_max": 16.77
   },
   {
@@ -196,7 +254,8 @@
    "rotulo_fisioterapeuta": "incorreta",
    "luz": "acesa",
    "previsto": "incorreta",
-   "prob_incorreta": 0.942,
+   "prob_incorreta": 0.917,
+   "prob_incorreta_populacional": 0.974,
    "desvios": [
     {
      "medida": "amp_joelho_d",
@@ -214,6 +273,23 @@
      "frase": "ângulo mínimo do ombro D 5,3 desvios acima do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "max_joelho_e",
+     "z_calibrado": -19.29,
+     "frase": "ângulo máximo do joelho E 6° abaixo das suas repetições de referência"
+    },
+    {
+     "medida": "amp_joelho_d",
+     "z_calibrado": 17.44,
+     "frase": "amplitude do joelho D 19° maior que nas suas repetições de referência"
+    },
+    {
+     "medida": "vel_cotovelo_d",
+     "z_calibrado": 14.1,
+     "frase": "velocidade de pico do cotovelo D 326% maior que nas suas repetições de referência"
+    }
+   ],
    "desvio_max": 7.19
   },
   {
@@ -225,7 +301,8 @@
    "rotulo_fisioterapeuta": "incorreta",
    "luz": "acesa",
    "previsto": "incorreta",
-   "prob_incorreta": 0.905,
+   "prob_incorreta": 0.901,
+   "prob_incorreta_populacional": 0.904,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -243,6 +320,23 @@
      "frase": "ângulo máximo do ombro D 4,5 desvios acima do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "max_joelho_e",
+     "z_calibrado": -18.26,
+     "frase": "ângulo máximo do joelho E 6° abaixo das suas repetições de referência"
+    },
+    {
+     "medida": "vel_joelho_e",
+     "z_calibrado": -13.93,
+     "frase": "velocidade de pico do joelho E 64% menor que nas suas repetições de referência"
+    },
+    {
+     "medida": "desc_quadril",
+     "z_calibrado": -7.78,
+     "frase": "descida do quadril 62% menor que nas suas repetições de referência"
+    }
+   ],
    "desvio_max": 5.45
   },
   {
@@ -254,7 +348,8 @@
    "rotulo_fisioterapeuta": "incorreta",
    "luz": "acesa",
    "previsto": "incorreta",
-   "prob_incorreta": 0.916,
+   "prob_incorreta": 0.879,
+   "prob_incorreta_populacional": 0.895,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -272,6 +367,23 @@
      "frase": "ângulo máximo do ombro D 3,9 desvios acima do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "vel_cotovelo_d",
+     "z_calibrado": 10.91,
+     "frase": "velocidade de pico do cotovelo D 252% maior que nas suas repetições de referência"
+    },
+    {
+     "medida": "vel_joelho_e",
+     "z_calibrado": -9.13,
+     "frase": "velocidade de pico do joelho E 42% menor que nas suas repetições de referência"
+    },
+    {
+     "medida": "desc_quadril",
+     "z_calibrado": -9.12,
+     "frase": "descida do quadril 72% menor que nas suas repetições de referência"
+    }
+   ],
    "desvio_max": 5.66
   },
   {
@@ -283,7 +395,8 @@
    "rotulo_fisioterapeuta": "incorreta",
    "luz": "acesa",
    "previsto": "incorreta",
-   "prob_incorreta": 0.928,
+   "prob_incorreta": 0.819,
+   "prob_incorreta_populacional": 0.909,
    "desvios": [
     {
      "medida": "min_ombro_d",
@@ -301,6 +414,23 @@
      "frase": "amplitude do cotovelo D 4,4 desvios abaixo do padrão"
     }
    ],
+   "desvios_paciente": [
+    {
+     "medida": "max_joelho_e",
+     "z_calibrado": -15.91,
+     "frase": "ângulo máximo do joelho E 5° abaixo das suas repetições de referência"
+    },
+    {
+     "medida": "vel_joelho_e",
+     "z_calibrado": -12.96,
+     "frase": "velocidade de pico do joelho E 59% menor que nas suas repetições de referência"
+    },
+    {
+     "medida": "max_cotovelo_d",
+     "z_calibrado": 8.09,
+     "frase": "ângulo máximo do cotovelo D 19° acima das suas repetições de referência"
+    }
+   ],
    "desvio_max": 6.45
   },
   {
@@ -312,7 +442,8 @@
    "rotulo_fisioterapeuta": "incorreta",
    "luz": "acesa",
    "previsto": "incorreta",
-   "prob_incorreta": 0.894,
+   "prob_incorreta": 0.859,
+   "prob_incorreta_populacional": 0.859,
    "desvios": [
     {
      "medida": "vel_cotovelo_e",
@@ -329,6 +460,25 @@
      "medida": "amp_cotovelo_d",
      "z": 7.81,
      "frase": "amplitude do cotovelo D 7,8 desvios acima do padrão (provável artefato de keypoint)",
+     "artefato": true
+    }
+   ],
+   "desvios_paciente": [
+    {
+     "medida": "vel_cotovelo_e",
+     "z_calibrado": 29.98,
+     "frase": "velocidade de pico do cotovelo E 1161% maior que nas suas repetições de referência (provável artefato de keypoint)",
+     "artefato": true
+    },
+    {
+     "medida": "amp_joelho_d",
+     "z_calibrado": 26.58,
+     "frase": "amplitude do joelho D 29° maior que nas suas repetições de referência"
+    },
+    {
+     "medida": "vel_cotovelo_d",
+     "z_calibrado": 25.83,
+     "frase": "velocidade de pico do cotovelo D 596% maior que nas suas repetições de referência (provável artefato de keypoint)",
      "artefato": true
     }
    ],

@@ -719,3 +719,99 @@ Rodar com `poetry run pytest`.
   - validar num segundo dataset antes de afirmar qualquer número.
 - **Produto:** os níveis "verificar" e "urgente" podem virar a interface do alerta, com o vídeo
   confirmando o acelerômetro.
+
+### 2.16 Calibração por paciente (15/12/2026)
+
+O script é o `src/calibracao.py`, e as tabelas estão em `outputs/video/calibracao.md`. Não houve
+nova inferência. O ponto de partida veio da seção 2.10: o gargalo é a variação entre pessoas, não a
+pose. Daí a ideia de comparar cada paciente com ele mesmo.
+
+**Desenho do experimento:**
+
+- **Calibração:** as 3 primeiras repetições **corretas** da pessoa no exercício, em ordem temporal,
+  simulando a 1ª sessão supervisionada. Elas saem do teste, e no treino as repetições de calibração
+  das outras pessoas também ficam de fora.
+- **Medidas calibradas:** o desvio robusto em relação à mediana da calibração,
+  (x − mediana) / max(1,4826 × MAD, piso), com piso de 25% do desvio-padrão da medida no treino da
+  dobra.
+- **Variantes:** a) só as medidas populacionais (as atuais), b) só as calibradas, c) ambas. As três
+  usam o **mesmo conjunto de teste**, LOSO por pessoa e Random Forest balanceado.
+- **Fora do experimento**, por terem menos de 3 repetições corretas no exercício: a pessoa 8 no
+  Ex2, a 5 no Ex3 e a 3 no Ex5. São 1.004 repetições no total, das quais 860 de teste.
+
+**Acurácia balanceada (recall da classe incorreta)**
+
+| Exercício | a) populacionais | b) calibradas | c) ambas |
+|---|---|---|---|
+| Ex1 | 0,72 (0,84) | 0,82 (0,80) | 0,81 (0,77) |
+| Ex2 | 0,62 (0,78) | 0,59 (0,78) | 0,64 (0,79) |
+| Ex3 | 0,87 (0,82) | 0,96 (0,93) | 0,94 (0,88) |
+| Ex4 | 0,70 (0,66) | 0,73 (0,69) | 0,71 (0,66) |
+| Ex5 | 0,51 (0,64) | 0,69 (0,81) | 0,67 (0,84) |
+| Ex6 | 0,67 (0,56) | 0,79 (0,75) | 0,74 (0,74) |
+| **Média** | **0,68 (0,72)** | **0,76 (0,79)** | **0,75 (0,78)** |
+
+AUC média: 0,75 com a), 0,83 com b) e 0,82 com c).
+
+**PM_119** (pessoa 9, Ex3), o caso de falha da seção 2.14:
+
+- com a): as duas repetições corretas de teste saem como incorretas (P = 0,67 e 0,61), e o acerto é
+  de 75%;
+- com b): P = 0,06 e 0,05, e o acerto é de **100%**, com as 6 incorretas ainda detectadas
+  (P de 0,82 a 0,92).
+
+**Viés de sessão.** No dataset as corretas vêm antes das incorretas, então as medidas calibradas
+podem estar captando apenas a distância das primeiras repetições. Fiz dois testes:
+
+| Repetições de teste | n | a) | b) |
+|---|---|---|---|
+| mesmo vídeo da calibração (mesma sessão) | 749 | 0,67 | **0,75** |
+| outros vídeos da pessoa (outra sessão) | 105 | **0,77** | 0,74 |
+
+| Corretas de teste | n | Falso alarme a) | Falso alarme b) |
+|---|---|---|---|
+| logo após a calibração (posições 4–6) | 99 | 38% | **15%** |
+| posteriores, sem incorretas antes | 58 | 38% | 31% |
+| depois de um bloco de incorretas | 249 | 34% | 33% |
+
+**Leitura:**
+
+- **O ganho vem das repetições da mesma sessão da calibração.** Em outra sessão (n = 105, só as
+  pessoas com mais de um vídeo no exercício) as medidas calibradas não ajudam e ficam até um pouco
+  abaixo.
+- **A queda do falso alarme nas corretas se concentra logo após a calibração.** Parte do ganho pode
+  ser proximidade no tempo (postura, posição em relação à câmera, aquecimento), e não técnica.
+- **Ainda assim, a calibração nunca fica pior que o modelo populacional na mesma sessão**, e ajuda
+  muito nos exercícios em que este falhava (Ex5: de 0,51 para 0,69; Ex6: de 0,67 para 0,79).
+
+**Decisão:** adotada a variante b), porque melhorou a média, como combinado. O protocolo, porém,
+segue o que os dados sustentam: **calibrar no início de cada sessão**, com 3 repetições
+supervisionadas, e não uma vez para sempre.
+
+**No relatório automático:**
+
+- as 3 repetições de calibração aparecem como "referência do paciente", sem previsão;
+- as demais usam a probabilidade calibrada, e a probabilidade populacional também é mostrada para
+  comparação;
+- a explicação ganha uma coluna de comparação com o próprio paciente, por exemplo "amplitude do
+  joelho D 42° maior que nas suas repetições de referência" ou "descida do quadril 62% menor que
+  nas suas repetições de referência".
+
+**Regras das frases calibradas:**
+
+- **Porcentagem** só quando a referência é ≥ 20° (ou ≥ 20°/s). Abaixo disso, a articulação está
+  quase parada, a porcentagem explode ("1161% maior"), e a frase passa a usar graus.
+- **Ângulos mínimo e máximo:** sempre em graus.
+- **Jerk e assimetria:** sem frase calibrada.
+- **Velocidade implausível:** a articulação é marcada como provável artefato de keypoint.
+
+**Demonstrações refeitas:** com calibração, PM_101 (7 avaliadas) e PM_006 (10 avaliadas) ficam em
+100% de concordância nas repetições avaliadas, e PM_119 também (8 avaliadas). No PM_006 a
+calibração vem de outro vídeo da mesma pessoa, ou seja, é um caso de outra sessão.
+
+**Ressalvas:**
+
+- 3 repetições de calibração dão um MAD muito instável, e por isso o piso pesa bastante.
+- O teste de "outra sessão" tem só 105 repetições.
+- Como no resto da seção, são 8 ou 9 pessoas por exercício. A confirmação exige um protocolo com
+  sessões em dias diferentes e uma ordem de corretas e incorretas embaralhada.

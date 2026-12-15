@@ -224,3 +224,51 @@ def zscores(X: pd.DataFrame, pessoa: pd.Series, correto: pd.Series,
 def principais_desvios(z: pd.Series, n: int = 3) -> list[dict]:
     top = z.dropna().abs().sort_values(ascending=False).head(n).index
     return [{"medida": k, "z": round(float(z[k]), 2), "frase": frase(k, float(z[k]))} for k in top]
+
+
+# ----------------------------------------------------------------------------- calibração
+
+REF_MIN_PCT = 20.0     # graus ou graus/s: abaixo disso a % não tem sentido (articulação quase parada)
+VEL_IMPLAUSIVEL = 600.0  # graus/s: salto ou troca E/D de keypoint
+
+
+def frase_calibrada(medida: str, x: float, ref: float) -> str | None:
+    """Compara com as repetições de referência do próprio paciente, em unidades legíveis.
+    Amplitude e velocidade: % se a referência for >= REF_MIN_PCT, senão em graus (°/s);
+    ângulos mínimo/máximo em graus; altura do punho, descida do quadril e duração em %.
+    jerk (log) e assimetria (razão) não têm frase calibrada."""
+    if medida.startswith(("jerk_", "assim_")) or not np.isfinite([x, ref]).all():
+        return None
+    nome = frase(medida, 1.0).split(" 1,0 desvios")[0]
+    alvo = "das suas repetições de referência"
+    dif = x - ref
+    if medida.startswith(("min_", "max_")):
+        return f"{nome} {abs(dif):.0f}° {'acima' if dif > 0 else 'abaixo'} {alvo}"
+    if medida.startswith(("amp_", "vel_")) and abs(ref) < REF_MIN_PCT:
+        un = "°/s" if medida.startswith("vel_") else "°"
+        return f"{nome} {abs(dif):.0f}{un} {'maior' if dif > 0 else 'menor'} que nas suas repetições de referência"
+    if abs(ref) < 1e-6:
+        return None
+    pct = 100 * dif / abs(ref)
+    return f"{nome} {abs(pct):.0f}% {'maior' if pct > 0 else 'menor'} que nas suas repetições de referência"
+
+
+def desvios_calibrados(x: pd.Series, ref_med: pd.Series, ref_mad: pd.Series, piso: pd.Series,
+                       n: int = 3) -> list[dict]:
+    """Os n maiores desvios robustos em relação à calibração do paciente que têm frase legível.
+    Articulações com velocidade de pico implausível são marcadas como provável artefato."""
+    den = np.maximum(ref_mad.reindex(x.index), piso.reindex(x.index)).clip(lower=1e-6)
+    z = ((x - ref_med.reindex(x.index)) / den).dropna()
+    artef = {k.split("_", 1)[1] for k in x.index if k.startswith("vel_") and x[k] > VEL_IMPLAUSIVEL}
+    out = []
+    for k in z.abs().sort_values(ascending=False).index:
+        f = frase_calibrada(k, float(x[k]), float(ref_med[k]))
+        if f:
+            d = {"medida": k, "z_calibrado": round(float(z[k]), 2), "frase": f}
+            if k.split("_", 1)[-1] in artef and k.startswith(("vel_", "amp_", "min_", "max_")):
+                d["frase"] += " (provável artefato de keypoint)"
+                d["artefato"] = True
+            out.append(d)
+        if len(out) == n:
+            break
+    return out

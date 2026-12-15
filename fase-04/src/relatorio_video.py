@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 import quedas as qd
+import repeticoes as rp
 from extrair_pose import KP, PROC, RAIZ, REHAB, URFALL, modelo
 from privacidade import borrar_com_modelo
 
@@ -71,21 +72,48 @@ def relatorio_rehab(vid: str, render: bool):
     prev = pd.read_parquet(PROC / "rehab24_previsoes.parquet").query("video_id == @vid")
     exp = pd.DataFrame(json.loads((PROC / "rehab24_explicacoes.json").read_text(encoding="utf-8")))
     exp = exp[exp.video_id == vid]
-    med = pd.read_parquet(PROC / "rehab24_medidas.parquet").query("video_id == @vid and fonte == 'yolo'")
+    med_all = pd.read_parquet(PROC / "rehab24_medidas.parquet").query("fonte == 'yolo'")
+    med = med_all[med_all.video_id == vid]
     e = int(seg.exercise_id.iloc[0])
+    pessoa = int(seg.person_id.iloc[0])
+
+    # calibração por paciente (src/calibracao.py): previsão da variante b) e referência do paciente
+    cal = pd.read_parquet(PROC / "rehab24_previsoes_calibradas.parquet").query("video_id == @vid")
+    refs = pd.read_parquet(PROC / "rehab24_calibracao_referencia.parquet")
+    ref = refs[(refs.exercise_id == e) & (refs.person_id == pessoa)]
+    usa_calib = len(cal) > 0 and len(ref) > 0
+    feats = [c[4:] for c in refs.columns if c.startswith("med_")]
+    if usa_calib:
+        ref_med = ref[[f"med_{f}" for f in feats]].iloc[0].set_axis(feats).astype(float)
+        ref_mad = ref[[f"mad_{f}" for f in feats]].iloc[0].set_axis(feats).astype(float)
+        outros = med_all[(med_all.exercise_id == e) & (med_all.person_id != pessoa) & ~med_all.descartada]
+        piso = 0.25 * outros[feats].std()
 
     reps = []
     for s in seg.itertuples():
         p = prev[prev.repeticao == s.repeticao]
+        c = cal[cal.repeticao == s.repeticao] if usa_calib else cal.iloc[0:0]
         x = exp[exp.repeticao == s.repeticao]
         m = med[med.repeticao == s.repeticao]
         item = {"repeticao": int(s.repeticao), "quadros": [int(s.first_frame), int(s.last_frame)],
                 "rotulo_fisioterapeuta": "correta" if s.correctness else "incorreta",
                 "luz": "acesa" if s.lights_on else "apagada"}
-        if len(p):
+        if len(c) and bool(c.calib.iloc[0]):
+            item.update({"previsto": None, "prob_incorreta": None, "desvios": x.desvios.iloc[0] if len(x) else [],
+                         "desvios_paciente": [],
+                         "observacao": "calibração: referência do paciente (3 primeiras corretas)"})
+        elif len(c) and np.isfinite(c.p_b.iloc[0]):
+            pi = float(c.p_b.iloc[0])
+            xm = m[feats].iloc[0].astype(float)
+            item.update({"previsto": "incorreta" if pi >= 0.5 else "correta", "prob_incorreta": round(pi, 3),
+                         "prob_incorreta_populacional": round(float(c.p_a.iloc[0]), 3),
+                         "desvios": x.desvios.iloc[0] if len(x) else [],
+                         "desvios_paciente": rp.desvios_calibrados(xm, ref_med, ref_mad, piso),
+                         "desvio_max": float(x.desvio_max.iloc[0]) if len(x) else None})
+        elif len(p):
             pi = float(p.p_incorreta.iloc[0])
             item.update({"previsto": "incorreta" if pi >= 0.5 else "correta", "prob_incorreta": round(pi, 3),
-                         "desvios": x.desvios.iloc[0] if len(x) else [],
+                         "desvios": x.desvios.iloc[0] if len(x) else [], "desvios_paciente": [],
                          "desvio_max": float(x.desvio_max.iloc[0]) if len(x) else None})
         else:
             motivo = ("mocap errôneo (fora da avaliação)" if s.mocap_erroneous
@@ -98,7 +126,12 @@ def relatorio_rehab(vid: str, render: bool):
     acertos = sum(r["previsto"] == r["rotulo_fisioterapeuta"] for r in avaliadas)
     rel = {"video": vid, "dataset": "REHAB24-6", "camera": "Camera17 (horizontal)", "exercicio": e,
            "pessoa": int(seg.person_id.iloc[0]),
-           "modelo": "Random Forest por exercício, treinado sem esta pessoa (LOSO); limiar 0,5",
+           "modelo": ("Random Forest por exercício com medidas calibradas pelo paciente (desvio em relação às suas "
+                      "3 primeiras repetições corretas), treinado sem esta pessoa (LOSO); limiar 0,5"
+                      if usa_calib else
+                      "Random Forest por exercício com medidas populacionais, treinado sem esta pessoa (LOSO); "
+                      "limiar 0,5 (pessoa sem 3 repetições corretas para calibrar)"),
+           "calibracao_por_paciente": bool(usa_calib),
            "resumo": {"repeticoes": len(reps), "avaliadas": len(avaliadas),
                       "previstas_incorretas": sum(r["previsto"] == "incorreta" for r in avaliadas),
                       "incorretas_fisioterapeuta": sum(r["rotulo_fisioterapeuta"] == "incorreta" for r in reps),
@@ -152,15 +185,18 @@ def renderizar_rehab(vid, arq, sel, reps, pose, destino) -> str:
         sinal = r is not None and r.get("previsto") == "incorreta"
         xy, cf = kp_linha(por_q[q])
         desenhar_esqueleto(img, xy, cf, VERMELHO if sinal else AZUL, 6)
-        if r is not None:
+        if r is not None and str(r.get("observacao", "")).startswith("calibração"):
+            faixa(img, f"rep {r['repeticao']} | calibração: referência do paciente | fisio: {r['rotulo_fisioterapeuta']}")
+        elif r is not None:
             txt = (f"rep {r['repeticao']} | prevista: {r['previsto'] or '-'}"
                    + (f" (P={r['prob_incorreta']:.2f})" if r.get('prob_incorreta') is not None else "")
                    + f" | fisio: {r['rotulo_fisioterapeuta']}")
             faixa(img, txt, VERMELHO if sinal else BRANCO, BRANCO if sinal else TINTA)
-            if sinal and r["desvios"]:
-                cv2.putText(img, r["desvios"][0]["frase"], (12, img.shape[0] - 24), cv2.FONT_HERSHEY_SIMPLEX,
+            frases = r.get("desvios_paciente") or r["desvios"]
+            if sinal and frases:
+                cv2.putText(img, frases[0]["frase"], (12, img.shape[0] - 24), cv2.FONT_HERSHEY_SIMPLEX,
                             1.1, BRANCO, 5, cv2.LINE_AA)
-                cv2.putText(img, r["desvios"][0]["frase"], (12, img.shape[0] - 24), cv2.FONT_HERSHEY_SIMPLEX,
+                cv2.putText(img, frases[0]["frase"], (12, img.shape[0] - 24), cv2.FONT_HERSHEY_SIMPLEX,
                             1.1, VERMELHO, 2, cv2.LINE_AA)
         if sinal:
             cv2.rectangle(img, (0, 0), (img.shape[1] - 1, img.shape[0] - 1), VERMELHO, 16)
@@ -179,20 +215,26 @@ def md_rehab(rel: dict) -> str:
               f"{r['repeticoes']} repetições, {r['avaliadas']} avaliadas; previstas incorretas: "
               f"{r['previstas_incorretas']}; incorretas segundo o fisioterapeuta: {r['incorretas_fisioterapeuta']}; "
               f"concordância com o fisioterapeuta: {100 * r['concordancia_com_fisioterapeuta']:.0f}%.",
-              "| rep | quadros | luz | previsto | P(incorreta) | fisioterapeuta | 3 maiores desvios |",
-              "|---|---|---|---|---|---|---|"]
+              "| rep | quadros | luz | previsto | P(incorreta) | P(inc.) populacional | fisioterapeuta | "
+              "vs. suas repetições de referência | vs. padrão de outras pessoas |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for x in rel["repeticoes"]:
         prob = f"{x['prob_incorreta']:.2f}" if x["prob_incorreta"] is not None else "-"
         prev = x["previsto"] or x.get("observacao", "-")
         if x["previsto"] and x["previsto"] != x["rotulo_fisioterapeuta"]:
             prev = f"**{prev}** (diverge)"
         desv = "; ".join(d["frase"] for d in x["desvios"]) or "-"
+        dpac = "; ".join(d["frase"] for d in x.get("desvios_paciente", [])) or "-"
+        ppop = x.get("prob_incorreta_populacional")
+        ppop = f"{ppop:.2f}" if ppop is not None else "-"
         linhas.append(f"| {x['repeticao']} | {x['quadros'][0]}–{x['quadros'][1]} | {x['luz']} | {prev} | {prob} | "
-                      f"{x['rotulo_fisioterapeuta']} | {desv} |")
+                      f"{ppop} | {x['rotulo_fisioterapeuta']} | {dpac} | {desv} |")
     m = rel["miniatura"]
     cauda = [f"Repetição mais desviante (rep {m['repeticao']}, quadro {m['quadro']}); rosto borrado:",
                "![miniatura](miniatura.jpg)",
-             "Desvios = z-score robusto contra as repetições corretas do mesmo exercício e do mesmo lado feitas "
+             "Referência do paciente = mediana das suas 3 primeiras repetições corretas (calibração). O ganho da "
+             "calibração foi medido em repetições da MESMA sessão; o protocolo é calibrar no início de cada sessão. "
+             "Desvios do padrão = z-score robusto contra as repetições corretas do mesmo exercício e do mesmo lado feitas "
              "por outras pessoas. Um desvio que aparece em TODAS as repetições, inclusive nas corretas, é traço "
              "da pessoa, não erro. Velocidades fisicamente implausíveis aparecem como \"provável artefato de "
              "keypoint\"."]

@@ -1,0 +1,33 @@
+{
+ "video": "fall-01",
+ "dataset": "UR Fall (câmera 0, metade RGB)",
+ "queda_real": true,
+ "parametros": {
+  "v_desc_alturas_s": 0.45,
+  "razao_caixa": 1.0,
+  "tronco_graus": 60.0,
+  "quadros_deitada": 15,
+  "escolhidos_sem_esta_sequencia": true
+ },
+ "rotulos": {
+  "inicio_caindo_s": 2.736,
+  "inicio_no_chao_s": 3.737
+ },
+ "alarmes": {
+  "video_s": 3.904,
+  "acelerometro_s": 3.707,
+  "video_ou_acc_s": 3.707,
+  "video_e_acc_s": 3.904
+ },
+ "latencia_vs_no_chao_s": {
+  "video": 0.17,
+  "acelerometro": -0.03
+ },
+ "pico_acelerometro_g": 6.75,
+ "movel_detectado": false,
+ "miniatura": {
+  "arquivo": "miniatura.jpg",
+  "quadro": 117
+ },
+ "video_renderizado": "video.mp4"
+}

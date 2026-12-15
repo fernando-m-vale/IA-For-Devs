@@ -407,7 +407,7 @@ são as outras detecções.
   foi escolhido corretamente (PCK 92%).
 - Figura: `outputs/pose/qualidade_pose_pck.png`.
 
-### 2.6 Opções para a próxima etapa (nada decidido)
+### 2.6 Opções que estavam em aberto (resolvidas na Etapa 2b, seções 2.7 a 2.14)
 
 - **Modelo de pose:**
   - manter o YOLOv8n-pose, já que 87% de PCK e 0% de perda no REHAB são suficientes para contar
@@ -420,3 +420,302 @@ são as outras detecções.
   simetria), com validação deixando uma pessoa de fora por vez.
 - **Queda:** sinais derivados da caixa (razão altura/largura, velocidade vertical do centro),
   mais o desaparecimento da pessoa, mais a sobreposição com bed/couch.
+
+## Etapa 2b: classificação de repetições, quedas e relatório de vídeo (15/12/2026)
+
+Scripts:
+
+- `src/repeticoes.py`: funções puras (seleção, ângulos, medidas, z-score).
+- `src/classificar_repeticoes.py`: pipeline do REHAB24-6.
+- `src/quedas.py`: UR Fall.
+- `src/privacidade.py`: borra os rostos.
+- `src/relatorio_video.py`: relatório automático.
+
+Tabelas completas em `outputs/video/classificacao_repeticoes.md` e `outputs/video/quedas.md`.
+
+### 2.7 Por que foi preciso refazer parte da inferência
+
+O pedido era usar só os parquets já extraídos. Mas o `rehab24_pose.parquet` da seção 2.1 guarda
+apenas a pessoa escolhida pelo mocap em cada quadro, e as caixas e keypoints das outras pessoas
+foram descartados na extração. Sem eles, não havia como aplicar uma regra de seleção sem mocap
+nem medir a concordância dela com o mocap.
+
+Refiz a inferência só onde ela muda algo: nos quadros com mais de uma pessoa, guardando todas as
+detecções (`extrair_pose.py rehab-multi` e `urfall-multi`). Num quadro com uma pessoa só, qualquer
+regra escolhe essa pessoa.
+
+| | Quadros | Detecções | Tempo |
+|---|---|---|---|
+| REHAB24-6 | 44.864 (70% do total) | 95.650 | 2h20 (CPU disputada) |
+| UR Fall | 237 | 555 | 2 min |
+
+A inferência é determinística: as detecções refeitas coincidem com as originais em 100% dos
+quadros conferidos.
+
+**Lição para a próxima extração:** gravar todas as detecções desde o início. Custa pouco disco e
+evita repetir horas de CPU.
+
+### 2.8 Seleção do paciente sem mocap
+
+**Regra:** a maior caixa mais central (área relativa × (1 − distância ao centro), normalizada
+pela melhor caixa do quadro), mais o IoU com a caixa da pessoa escolhida no quadro anterior (até
+10 quadros de distância a 15 FPS). Daqui em diante, tudo usa só a seleção por essa regra.
+
+| Exercício | Quadros com > 1 pessoa | Mesma pessoa do mocap (quadros) | Repetições 100% iguais |
+|---|---|---|---|
+| Ex1 | 8.970 | 99,9% | 99,4% |
+| Ex2 | 11.578 | 100% | 100% |
+| Ex3 | 4.028 | 100% | 100% |
+| Ex4 | 7.157 | 99,8% | 98,6% |
+| Ex5 | 6.961 | 100% | 100% |
+| Ex6 | 6.714 | 100% | 100% |
+| **Todos** | **45.408** | **21 quadros diferentes (0,03%)** | **4 repetições com algum quadro diferente** |
+
+Os 21 quadros diferentes estão no PM_005, PM_027, PM_032 e PM_041. No REHAB24-6 o paciente é
+sempre a maior pessoa e a mais central, porque o operador fica na borda. Isso não vale para um
+quarto de hospital com acompanhante, e a continuidade é a proteção para esse caso.
+
+### 2.9 Medidas por repetição
+
+São 59 medidas, as mesmas para todos os exercícios:
+
+- **Por ângulo** (ombro, cotovelo, quadril, joelho e inclinação do tronco, cada um nos lados E e
+  D): amplitude, mínimo, máximo, velocidade de pico e jerk adimensional (log10).
+- **Assimetria** E/D da amplitude de cada ângulo.
+- **Posição:** altura máxima de cada punho acima do ombro e descida do quadril, em unidades de
+  tronco.
+- **Duração** da repetição.
+
+**Pré-processamento:** keypoints com conf < 0,3 são interpolados, e a série passa por um filtro
+Savitzky-Golay (7 quadros, grau 2).
+
+**Descarte por baixa confiança: 0 repetições.** A fração de keypoints com conf < 0,3 tem mediana
+0% e máximo 2,3% numa repetição, bem abaixo do limite de 25%. A luz do laboratório e o macacão de
+mocap ajudam. Repetições com mocap errôneo saem de todas as comparações (11 do Ex3 e 4 do Ex6),
+sobrando 1.057 repetições.
+
+**Limitação encontrada:** 166 repetições (15%) têm alguma articulação com velocidade angular de
+pico acima de 600°/s. Isso é fisicamente implausível nestes exercícios e indica salto ou troca E/D
+do keypoint, que a suavização não remove. Exemplo: PM_039 rep 18, ombro E com 168° de amplitude e
+pico de 1.257°/s num exercício do braço direito. Essas medidas continuam no modelo (o Random Forest
+lida com elas), mas a explicação as marca como "provável artefato de keypoint".
+
+### 2.10 Classificação correta × incorreta
+
+Um modelo por exercício: Random Forest (300 árvores, `class_weight=balanced`) e regressão logística
+como base. Probabilidades fora da dobra, agrupadas; limiar 0,5; a classe positiva é "incorreta".
+São 8 ou 9 pessoas por exercício.
+
+**Acurácia balanceada (Random Forest)**
+
+| Exercício | KFold aleatório | LOSO (YOLO) | LOSO (mocap, teto) | Inflação do KFold |
+|---|---|---|---|---|
+| Ex1 | 0,92 | 0,73 | 0,75 | +0,19 |
+| Ex2 | 0,82 | 0,59 | 0,67 | +0,23 |
+| Ex3 | 0,95 | 0,83 | 0,87 | +0,12 |
+| Ex4 | 0,86 | 0,73 | 0,77 | +0,13 |
+| Ex5 | 0,85 | 0,57 | 0,52 | +0,28 |
+| Ex6 | 0,90 | 0,69 | 0,72 | +0,21 |
+
+AUC no LOSO (YOLO): 0,82 / 0,61 / 0,92 / 0,80 / 0,60 / 0,73.
+
+Leitura:
+
+- **O vazamento de pessoa infla o resultado em 0,12 a 0,28.** Com KFold aleatório, repetições da
+  mesma pessoa ficam no treino e no teste, e o modelo aprende o jeito da pessoa. Só o LOSO
+  responde à pergunta do produto: o modelo funciona num paciente novo?
+- **A qualidade da pose não é o gargalo.** Trocar o YOLO pelo mocap melhora só de 0,02 a 0,08, e
+  no Ex5 até piora. O que limita é generalizar com 8 ou 9 pessoas: cada pessoa tem o próprio
+  "padrão correto".
+- **Ex3 é o melhor exercício** (0,83), embora tenha a pior pose (de perfil). O erro típico da
+  flexão na parede deve ser grosseiro (quadril e joelhos), e aparece mesmo com keypoints piores.
+- **Ex2 e Ex5 ficam perto do acaso** (0,59 e 0,57). As medidas genéricas não capturam o que o
+  fisioterapeuta avalia nesses exercícios.
+- **Regressão logística:** fica próxima do Random Forest em Ex1, Ex2, Ex4 e Ex6, e bem pior em
+  Ex3 (0,61) e Ex5 (0,46). Fica o Random Forest.
+- **Luz (Random Forest, LOSO):** não tem efeito consistente. A luz apagada é pior no Ex1
+  (0,72 × 0,73) e melhor no Ex6 (0,83 × 0,67). Os grupos com luz apagada são pequenos (20 a 78
+  repetições).
+
+**Medidas mais importantes** (permutation importance, queda da AUC no LOSO):
+
+| Exercício | Medida principal | O que mede |
+|---|---|---|
+| Ex1 | `max_ombro_e` | o braço que não devia se mexer |
+| Ex2 | `vel_tronco_e` | velocidade da inclinação do tronco |
+| Ex3 | `min_quadril_d/e` | quadril que cede |
+| Ex4 | `vel_ombro_e` | velocidade do ombro |
+| Ex5 | `min_cotovelo_d` | ângulo do cotovelo |
+| Ex6 | `desc_quadril` | profundidade do agachamento |
+
+Nos exercícios de um lado, o modelo olha muito para o lado que deveria ficar parado. Isso é
+compensação, um padrão clássico de erro.
+
+### 2.11 Explicação por repetição
+
+- **Cálculo:** z-score robusto (mediana e MAD) de cada medida, contra as repetições **corretas**
+  do mesmo exercício e do mesmo lado (subtipo braço/perna D ou E), feitas por **outras** pessoas.
+  A própria pessoa nunca entra na referência.
+- **Texto:** as 3 maiores |z| viram frases, por exemplo "amplitude do ombro D 2,1 desvios abaixo
+  do padrão".
+- **Duas correções feitas no caminho, ambas registradas:**
+  - **A média e o desvio-padrão davam z de até 225.** Poucos saltos de keypoint dominam essas
+    estatísticas; troquei por mediana e MAD.
+  - **A referência misturava os lados.** O Ex4 e o Ex5 têm perna D e E. Além disso, uma
+    articulação quase parada nas repetições corretas tem MAD perto de zero e gera z enormes por
+    simples tremor. Passei a calcular por lado e a usar como piso do desvio 25% do desvio-padrão
+    da medida no exercício.
+- **Resultado:** a mediana do maior |z| por repetição é 4,7; 17% das repetições têm algum desvio
+  acima de 10 (o texto diz "mais de 10"). Desvios em articulações com velocidade implausível são
+  marcados como artefato (2.9).
+
+### 2.12 Quedas (UR Fall)
+
+**Medidas por quadro** (a 30 FPS): altura e velocidade vertical do quadril, inclinação do tronco,
+razão largura/altura da caixa, pessoa presente.
+
+**Regra:** dispara quando a pessoa está "deitada" (caixa larga, tronco inclinado ou pessoa
+perdida) há 0,5 s seguidos, depois de uma descida rápida nos 1,5 s anteriores, e a última posição
+conhecida não está numa cama ou sofá.
+
+**Limiares:** escolhidos por **validação cruzada estratificada de 5 dobras por sequência**. Cada
+dobra escolhe numa grade de 36 combinações usando só as sequências de treino, e é avaliada nas de
+teste. O relatório de uma sequência escolhe os limiares sem ela.
+
+**Duas correções de desenho, a partir da análise de erros:**
+
+- **Mapa da cena.** Antes, uma caixa de cama ou sofá detectada em qualquer quadro podia suprimir o
+  alarme. Na fall-05, o YOLOv8n classificou o **corpo caído** como "couch" (conf 0,41), e a regra
+  silenciou uma queda real. Agora os móveis vêm só dos quadros **antes** da primeira descida
+  candidata (vy ≥ 0,3 alturas/s), sem caixas que coincidem com a pessoa (IoU > 0,5). Nada detectado
+  durante ou depois da queda pode suprimir alarme.
+- **Continuidade da seleção.** É a mesma regra do REHAB24-6 (IoU com a pessoa do quadro anterior).
+  Na fall-13, a seleção quadro a quadro escolhia uma segunda pessoa sentada; a continuidade
+  corrigiu 21 quadros.
+
+| Detector | Quedas (antes → depois) | Falsos alarmes em ADL (antes → depois) |
+|---|---|---|
+| vídeo | 28 → 29/30 | 10 → 10/40 |
+| acelerômetro (> 2,5 g) | 30/30 | 10/40 |
+| **verificar** = qualquer sensor | 30 → 30/30 | 14 → 14/40 |
+| **urgente** = os dois | 28 → 29/30 | 6 → 6/40 |
+
+**O que mudou por sequência:**
+
+- **fall-05:** agora é detectada.
+- **adl-21:** virou falso alarme do vídeo. É o custo do mapa: a pessoa deita num sofá preto num
+  quarto escuro, e o sofá só é detectado quando ela já está nele. O acelerômetro não disparou,
+  então o nível urgente não muda.
+- **adl-09:** deixou de ser falso alarme, porque os limiares da dobra mudaram.
+- **fall-10:** o alarme saiu 0,17 s mais tarde.
+
+**Erros restantes:**
+
+- **Os 6 falsos alarmes do nível urgente** (adl-30, 31, 33, 35, 39 e 40): em todos a pessoa está
+  de joelhos, de quatro ou deitada **no chão**, seja ao lado da cama ou pegando algo no chão. São
+  atividades que os autores incluíram por parecerem queda, e que eles mesmos rotulam como
+  "deitado".
+- **A única queda perdida pelo vídeo** (fall-13): a gravação termina 12 quadros depois do primeiro
+  "no chão", e a regra exige 15.
+
+**Latência:**
+
+- **Contra o primeiro quadro "no chão":** mediana de 0,03 s no vídeo (p90 0,31 s) e de 0,00 s no
+  acelerômetro.
+- **Rótulo "caindo":** tem exatamente 30 quadros (1 s) em todas as quedas. É uma marca
+  convencional, não o início medido do movimento.
+- **Rótulo "no chão":** coincide com o pico do acelerômetro. Provavelmente os autores o marcaram
+  pelo impacto, o que favorece o acelerômetro na comparação de latência.
+
+**Lição:** uma regra de contexto não pode silenciar um alarme a partir de algo detectado no mesmo
+momento da emergência. O contexto (onde estão a cama e o sofá) é um **mapa da cena**, montado
+antes, com a cena calma. Se o mapa estiver incompleto, o custo é um falso alarme (adl-21), não uma
+queda ignorada (fall-05). Num sistema clínico esse é o lado certo do erro.
+
+**Ressalva importante:** as duas correções vieram da análise de erros **nas mesmas 70 sequências**
+em que foram avaliadas. Não há conjunto de teste separado, então o 29/30 do vídeo é otimista. Os
+limiares numéricos foram escolhidos por validação cruzada, mas o desenho da regra não. A validação
+honesta exigiria outro dataset de quedas, ou guardar sequências que nunca fossem olhadas.
+
+**Fusão:** aqui é só OU / E por sequência. A fusão formal fica para a Etapa 5.
+
+### 2.13 Privacidade
+
+- `privacidade.borrar_rostos` borra a região do rosto de **todas** as pessoas detectadas, a partir
+  dos keypoints de nariz, olhos e orelhas. Sem rosto confiável, a região é estimada pela ordem:
+  1. pontos do rosto com confiança baixa (≥ 0,1);
+  2. acima do meio dos ombros;
+  3. pelo topo da caixa (em pé) ou pelas duas pontas da caixa (deitado).
+- É aplicada a toda imagem e vídeo salvo em `outputs/`:
+  - os 3 exemplos da seção 2.5;
+  - o quadro da exploração (`outputs/eda/rehab24_pose_quadro.jpg`);
+  - as miniaturas e MP4 dos relatórios;
+  - a prancha de erros das quedas.
+- Os 3 exemplos e o quadro da exploração foram gerados de novo com o rosto borrado. As versões
+  antigas, sem borrão, **continuam no histórico do git** (commits até `c6ab9c5`). Reescrever o
+  histórico não se justifica, porque as mesmas imagens são públicas no próprio dataset (REHAB24-6,
+  CC BY-NC 4.0), com consentimento dos participantes.
+- **Limitação:** com a pessoa deitada de costas para a câmera e sem keypoints de rosto, a
+  estimativa pode errar o lugar da cabeça. Na fall-01 a cabeça fica na borda inferior, sem o rosto
+  visível. Para produção, um detector de rosto dedicado é mais seguro que keypoints.
+
+### 2.14 Relatório automático e testes
+
+`src/relatorio_video.py --video <id> [--render]` gera, em `outputs/relatorios/<id>/`:
+
+- `relatorio.json` e `relatorio.md`;
+- `miniatura.jpg`, com rosto borrado;
+- com `--render`, um `video.mp4`, fora do git.
+
+**REHAB24-6:**
+
+- **Por repetição:** o rótulo previsto, a probabilidade de incorreta, o rótulo do fisioterapeuta
+  e os 3 maiores desvios. A previsão vem do modelo treinado **sem a pessoa do vídeo** (a mesma
+  previsão fora da dobra do LOSO).
+- **Miniatura:** a repetição com o maior desvio que não é artefato.
+- **Vídeo:** repetições sinalizadas com borda e faixa vermelhas.
+
+**UR Fall:** os alarmes do vídeo e do acelerômetro, os rótulos e as latências. O vídeo mostra o
+esqueleto, o SV e o estado do alarme.
+
+**Demonstrações geradas:**
+
+- **PM_101** (Ex1, luz acesa, operador no quadro) e **PM_006** (Ex4, luz apagada, operador grande),
+  ambos com vídeo. Estão entre os vídeos em que o modelo mais acerta (10/10 e 9/10).
+- **PM_119** (Ex3), sem vídeo, como **caso de falha**: as 5 repetições corretas da pessoa 9 são
+  previstas como incorretas (P de 0,55 a 0,72), porque o jeito dela difere do das outras pessoas.
+- **fall-01**, com vídeo.
+
+Os dois exemplos bons não representam o desempenho típico, que é a tabela 2.10 (acurácia
+balanceada de cerca de 0,7 no LOSO).
+
+**Testes** (`tests/`, 18, sem dados pesados), cobrindo:
+
+- ângulos;
+- medidas numa repetição sintética;
+- interpolação de keypoint de baixa confiança;
+- z-score excluindo a própria pessoa e as repetições incorretas;
+- frases;
+- seleção com continuidade e IoU;
+- regra de queda (queda rápida, sentar devagar, pessoa que some, deitar na cama);
+- mapa da cena;
+- borrão de rosto.
+
+Rodar com `poetry run pytest`.
+
+### 2.15 Opções para a próxima etapa (nada decidido)
+
+- **Repetições:**
+  - incluir o lado (subtipo) como medida, ou espelhar E/D para que o lado ativo seja sempre o
+    mesmo;
+  - medidas específicas para Ex2 e Ex5;
+  - filtrar saltos de keypoint antes das medidas (limite de velocidade, troca E/D por
+    continuidade);
+  - normalizar por pessoa usando as primeiras repetições como linha de base, já que o gargalo é a
+    variação entre pessoas.
+- **Quedas:**
+  - usar o tempo de permanência no chão em vez de 0,5 s fixos;
+  - montar o mapa da cena também em vídeos sem ninguém (calibração da câmera ao instalar);
+  - validar num segundo dataset antes de afirmar qualquer número.
+- **Produto:** os níveis "verificar" e "urgente" podem virar a interface do alerta, com o vídeo
+  confirmando o acelerômetro.

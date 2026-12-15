@@ -156,7 +156,8 @@ def secao_pose(v: pd.DataFrame, seg: pd.DataFrame, video_id: str | None, partes:
             kps.append(np.full((17, 2), np.nan))
             confs.append(np.zeros(17))
         if i == quadro_meio:
-            img = r.plot()
+            from privacidade import borrar_rostos, pessoas_de_resultado
+            img = r.plot(img=borrar_rostos(quadro, pessoas_de_resultado(r)))  # rosto borrado
             cv2.imwrite(str(EDA / "rehab24_pose_quadro.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 85])
             print(f"figura: outputs/eda/rehab24_pose_quadro.jpg (quadro {i})")
         i += 1

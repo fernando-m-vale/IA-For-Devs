@@ -22,6 +22,7 @@ import pandas as pd
 
 from eda_style import RAIZ, SERIES, TEXTO_2, md_tabela
 from extrair_pose import COCO_MOCAP, KP, PROC, REHAB, modelo
+from privacidade import borrar_rostos, pessoas_de_resultado
 
 SAIDA = RAIZ / "outputs" / "pose"
 ARTS = list(COCO_MOCAP)
@@ -116,6 +117,7 @@ def exemplos(df: pd.DataFrame) -> list[str]:
         caixas = res.boxes.xyxy.numpy()
         outras = [b for i, b in enumerate(caixas) if i != r.pessoa_id]
         destino = SAIDA / f"exemplo_{nome}.jpg"
+        img = borrar_rostos(img, pessoas_de_resultado(res))  # privacidade: rosto de todas as pessoas
         cv2.imwrite(str(destino), desenhar(img, r, outras), [cv2.IMWRITE_JPEG_QUALITY, 85])
         saidas.append(f"- {nome}: `{destino.relative_to(RAIZ).as_posix()}` ({r.video_id}, quadro {r.quadro}, "
                       f"Ex{r.exercicio}, {r.n_pessoas} pessoa(s) detectada(s), seleção por {r.selecao})")

@@ -1,0 +1,343 @@
+{
+ "video": "PM_119",
+ "dataset": "REHAB24-6",
+ "camera": "Camera17 (horizontal)",
+ "exercicio": 3,
+ "pessoa": 9,
+ "modelo": "Random Forest por exercício, treinado sem esta pessoa (LOSO); limiar 0,5",
+ "resumo": {
+  "repeticoes": 11,
+  "avaliadas": 11,
+  "previstas_incorretas": 11,
+  "incorretas_fisioterapeuta": 6,
+  "concordancia_com_fisioterapeuta": 0.545
+ },
+ "repeticoes": [
+  {
+   "repeticao": 1,
+   "quadros": [
+    180,
+    260
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.723,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 4.42,
+     "frase": "ângulo mínimo do ombro D 4,4 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_cotovelo_d",
+     "z": -3.03,
+     "frase": "amplitude do cotovelo D 3,0 desvios abaixo do padrão"
+    },
+    {
+     "medida": "min_cotovelo_d",
+     "z": 2.17,
+     "frase": "ângulo mínimo do cotovelo D 2,2 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 4.42
+  },
+  {
+   "repeticao": 2,
+   "quadros": [
+    261,
+    340
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.608,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 4.65,
+     "frase": "ângulo mínimo do ombro D 4,6 desvios acima do padrão"
+    },
+    {
+     "medida": "vel_joelho_e",
+     "z": 3.09,
+     "frase": "velocidade de pico do joelho E 3,1 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_cotovelo_d",
+     "z": -2.52,
+     "frase": "amplitude do cotovelo D 2,5 desvios abaixo do padrão"
+    }
+   ],
+   "desvio_max": 4.65
+  },
+  {
+   "repeticao": 3,
+   "quadros": [
+    341,
+    425
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.572,
+   "desvios": [
+    {
+     "medida": "vel_joelho_e",
+     "z": 3.25,
+     "frase": "velocidade de pico do joelho E 3,3 desvios acima do padrão"
+    },
+    {
+     "medida": "min_ombro_d",
+     "z": 2.62,
+     "frase": "ângulo mínimo do ombro D 2,6 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_cotovelo_d",
+     "z": -2.47,
+     "frase": "amplitude do cotovelo D 2,5 desvios abaixo do padrão"
+    }
+   ],
+   "desvio_max": 3.25
+  },
+  {
+   "repeticao": 4,
+   "quadros": [
+    426,
+    506
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.63,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 3.0,
+     "frase": "ângulo mínimo do ombro D 3,0 desvios acima do padrão"
+    },
+    {
+     "medida": "jerk_joelho_e",
+     "z": -2.44,
+     "frase": "irregularidade (jerk) do joelho E 2,4 desvios abaixo do padrão"
+    },
+    {
+     "medida": "jerk_ombro_e",
+     "z": -2.32,
+     "frase": "irregularidade (jerk) do ombro E 2,3 desvios abaixo do padrão"
+    }
+   ],
+   "desvio_max": 3.0
+  },
+  {
+   "repeticao": 5,
+   "quadros": [
+    507,
+    590
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.547,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 3.87,
+     "frase": "ângulo mínimo do ombro D 3,9 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_cotovelo_d",
+     "z": -2.03,
+     "frase": "amplitude do cotovelo D 2,0 desvios abaixo do padrão"
+    },
+    {
+     "medida": "min_cotovelo_d",
+     "z": 1.94,
+     "frase": "ângulo mínimo do cotovelo D 1,9 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 3.87
+  },
+  {
+   "repeticao": 6,
+   "quadros": [
+    915,
+    972
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.89,
+   "desvios": [
+    {
+     "medida": "amp_joelho_d",
+     "z": 16.77,
+     "frase": "amplitude do joelho D mais de 10 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_joelho_e",
+     "z": 8.01,
+     "frase": "amplitude do joelho E 8,0 desvios acima do padrão"
+    },
+    {
+     "medida": "vel_quadril_e",
+     "z": 7.93,
+     "frase": "velocidade de pico do quadril E 7,9 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 16.77
+  },
+  {
+   "repeticao": 7,
+   "quadros": [
+    973,
+    1035
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.942,
+   "desvios": [
+    {
+     "medida": "amp_joelho_d",
+     "z": 7.19,
+     "frase": "amplitude do joelho D 7,2 desvios acima do padrão"
+    },
+    {
+     "medida": "vel_joelho_d",
+     "z": 6.34,
+     "frase": "velocidade de pico do joelho D 6,3 desvios acima do padrão"
+    },
+    {
+     "medida": "min_ombro_d",
+     "z": 5.31,
+     "frase": "ângulo mínimo do ombro D 5,3 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 7.19
+  },
+  {
+   "repeticao": 8,
+   "quadros": [
+    1050,
+    1120
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.905,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 5.45,
+     "frase": "ângulo mínimo do ombro D 5,5 desvios acima do padrão"
+    },
+    {
+     "medida": "min_ombro_e",
+     "z": 4.84,
+     "frase": "ângulo mínimo do ombro E 4,8 desvios acima do padrão"
+    },
+    {
+     "medida": "max_ombro_d",
+     "z": 4.5,
+     "frase": "ângulo máximo do ombro D 4,5 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 5.45
+  },
+  {
+   "repeticao": 9,
+   "quadros": [
+    1121,
+    1195
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.916,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 5.66,
+     "frase": "ângulo mínimo do ombro D 5,7 desvios acima do padrão"
+    },
+    {
+     "medida": "min_ombro_e",
+     "z": 4.39,
+     "frase": "ângulo mínimo do ombro E 4,4 desvios acima do padrão"
+    },
+    {
+     "medida": "max_ombro_d",
+     "z": 3.87,
+     "frase": "ângulo máximo do ombro D 3,9 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 5.66
+  },
+  {
+   "repeticao": 10,
+   "quadros": [
+    1196,
+    1275
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.928,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": 6.45,
+     "frase": "ângulo mínimo do ombro D 6,5 desvios acima do padrão"
+    },
+    {
+     "medida": "min_cotovelo_d",
+     "z": 4.93,
+     "frase": "ângulo mínimo do cotovelo D 4,9 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_cotovelo_d",
+     "z": -4.37,
+     "frase": "amplitude do cotovelo D 4,4 desvios abaixo do padrão"
+    }
+   ],
+   "desvio_max": 6.45
+  },
+  {
+   "repeticao": 11,
+   "quadros": [
+    1276,
+    1355
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "acesa",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.894,
+   "desvios": [
+    {
+     "medida": "vel_cotovelo_e",
+     "z": 19.65,
+     "frase": "velocidade de pico do cotovelo E mais de 10 desvios acima do padrão (provável artefato de keypoint)",
+     "artefato": true
+    },
+    {
+     "medida": "amp_joelho_d",
+     "z": 11.33,
+     "frase": "amplitude do joelho D mais de 10 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_cotovelo_d",
+     "z": 7.81,
+     "frase": "amplitude do cotovelo D 7,8 desvios acima do padrão (provável artefato de keypoint)",
+     "artefato": true
+    }
+   ],
+   "desvio_max": 19.65
+  }
+ ],
+ "miniatura": {
+  "arquivo": "miniatura.jpg",
+  "repeticao": 6,
+  "quadro": 943
+ }
+}

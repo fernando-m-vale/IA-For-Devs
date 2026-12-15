@@ -5,6 +5,9 @@ Subcomandos:
            anotações, 15 FPS (1 a cada 2 quadros). Em cada quadro escolhe a detecção
            mais próxima do esqueleto 2D do mocap (mesma câmera); sem mocap válido,
            cai para a maior caixa mais central. Grava erro por articulação vs mocap.
+  rehab-multi  refaz só os quadros com > 1 pessoa guardando todas as detecções
+           (para a seleção do paciente sem mocap).
+  urfall-multi idem para o UR Fall (seleção com continuidade em quedas.py).
   urfall   UR Fall, câmera 0, metade RGB (direita) de cada MP4, todos os quadros;
            e YOLOv8n (detecção) a 1 FPS guardando caixas de bed/chair/couch.
   avaliar  Tabela de qualidade (erro px, erro / tronco, PCK@0.2) por exercício e luz,
@@ -235,6 +238,53 @@ def rodar_rehab(limite: int | None):
     log(f"REHAB24-6 concluído em {fmt_t(time.perf_counter() - t0)} nesta execução")
 
 
+def rodar_rehab_multi(limite: int | None):
+    """Reinferência só nos quadros com > 1 pessoa, guardando TODAS as detecções (caixa,
+    conf, 17 keypoints) para a seleção do paciente sem mocap (classificar_repeticoes).
+    Formato longo em data/processed/rehab24_deteccoes.parquet: uma linha por detecção."""
+    base = pd.read_parquet(PROC / "rehab24_pose.parquet",
+                           columns=["video_id", "exercicio", "quadro", "n_pessoas"])
+    multi = base[base.n_pessoas > 1]
+    destino = PARTES / "rehab24_deteccoes"
+    destino.mkdir(parents=True, exist_ok=True)
+    videos = sorted(multi.video_id.unique())[:limite]
+    pendentes = [v for v in videos if not (destino / f"{v}.parquet").exists()]
+    total = int(multi.video_id.isin(pendentes).sum())
+    log(f"REHAB24-6 (todas as detecções): {len(videos)} vídeos com quadros de > 1 pessoa, "
+        f"{len(pendentes)} pendentes ({total:,} quadros)")
+    yolo = modelo("yolov8n-pose.pt")
+    prog = Progresso(total)
+    for i, v in enumerate(pendentes, 1):
+        tv = time.perf_counter()
+        mv = multi[multi.video_id == v]
+        alvo, ultimo = set(mv.quadro), int(mv.quadro.max())
+        arq = next((REHAB / "videos").glob(f"Ex{mv.exercicio.iloc[0]}/{v}-Camera17-*.mp4"))
+        cap = cv2.VideoCapture(str(arq))
+        linhas, q = [], -1
+        while q < ultimo and cap.grab():
+            q += 1
+            if q not in alvo:
+                continue
+            ok, img = cap.retrieve()
+            if not ok:
+                break
+            caixas, cconf, kxy, kc = deteccoes(yolo.predict(img, device="cpu", verbose=False)[0])
+            for d in range(len(caixas)):
+                linha = {"video_id": v, "quadro": q, "det": d, "conf_caixa": np.float32(cconf[d]),
+                         "x1": np.float32(caixas[d, 0]), "y1": np.float32(caixas[d, 1]),
+                         "x2": np.float32(caixas[d, 2]), "y2": np.float32(caixas[d, 3])}
+                linha.update(linha_kp(kxy[d], kc[d]))
+                linhas.append(linha)
+        cap.release()
+        prog.soma(len(alvo))
+        df = pd.DataFrame(linhas)
+        df.to_parquet(destino / f"{v}.parquet.part", index=False)
+        (destino / f"{v}.parquet.part").replace(destino / f"{v}.parquet")
+        log(f"[{i}/{len(pendentes)}] {v} ok: {len(alvo):,} quadros em {fmt_t(time.perf_counter() - tv)}; "
+            f"{prog.soma(0)}")
+    juntar(destino, PROC / "rehab24_deteccoes.parquet")
+
+
 # ----------------------------------------------------------------------------- UR Fall
 
 def rotulos_urfall() -> pd.DataFrame:
@@ -308,6 +358,39 @@ def rodar_urfall(limite: int | None):
     log(f"UR Fall concluído em {fmt_t(time.perf_counter() - t0)} nesta execução")
 
 
+def rodar_urfall_multi():
+    """UR Fall: reinferência só nos quadros com > 1 pessoa, guardando todas as detecções
+    (para a seleção com continuidade em quedas.py). Rápido: poucas centenas de quadros."""
+    base = pd.read_parquet(PROC / "urfall_pose.parquet", columns=["seq", "quadro", "n_pessoas"])
+    multi = base[base.n_pessoas > 1]
+    log(f"UR Fall (todas as detecções): {multi.seq.nunique()} sequências, {len(multi):,} quadros com > 1 pessoa")
+    yolo = modelo("yolov8n-pose.pt")
+    linhas = []
+    for s, g in multi.groupby("seq"):
+        alvo, ultimo = set(g.quadro), int(g.quadro.max())
+        cap = cv2.VideoCapture(str(URFALL / f"{s}-cam0.mp4"))
+        q = -1
+        while q < ultimo:
+            ok, img = cap.read()
+            if not ok:
+                break
+            q += 1
+            if q not in alvo:
+                continue
+            rgb = np.ascontiguousarray(img[:, img.shape[1] // 2:])
+            caixas, cconf, kxy, kc = deteccoes(yolo.predict(rgb, device="cpu", verbose=False)[0])
+            for d in range(len(caixas)):
+                linha = {"seq": s, "quadro": q, "det": d, "conf_caixa": np.float32(cconf[d]),
+                         "x1": np.float32(caixas[d, 0]), "y1": np.float32(caixas[d, 1]),
+                         "x2": np.float32(caixas[d, 2]), "y2": np.float32(caixas[d, 3])}
+                linha.update(linha_kp(kxy[d], kc[d]))
+                linhas.append(linha)
+        cap.release()
+    df = pd.DataFrame(linhas)
+    df.to_parquet(PROC / "urfall_deteccoes.parquet", index=False)
+    log(f"gravado data/processed/urfall_deteccoes.parquet: {len(df):,} detecções")
+
+
 def juntar(pasta: Path, destino: Path):
     partes = sorted(pasta.glob("*.parquet"))
     dfs = [d for d in (pd.read_parquet(p) for p in partes) if len(d)]
@@ -320,11 +403,15 @@ def juntar(pasta: Path, destino: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("etapa", choices=["rehab", "urfall", "avaliar"])
+    ap.add_argument("etapa", choices=["rehab", "rehab-multi", "urfall", "urfall-multi", "avaliar"])
     ap.add_argument("--limite", type=int, help="processa só os N primeiros vídeos (teste)")
     a = ap.parse_args()
     if a.etapa == "rehab":
         rodar_rehab(a.limite)
+    elif a.etapa == "rehab-multi":
+        rodar_rehab_multi(a.limite)
+    elif a.etapa == "urfall-multi":
+        rodar_urfall_multi()
     elif a.etapa == "urfall":
         rodar_urfall(a.limite)
     else:

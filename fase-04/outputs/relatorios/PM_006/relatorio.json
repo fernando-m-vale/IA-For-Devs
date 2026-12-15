@@ -1,0 +1,313 @@
+{
+ "video": "PM_006",
+ "dataset": "REHAB24-6",
+ "camera": "Camera17 (horizontal)",
+ "exercicio": 4,
+ "pessoa": 1,
+ "modelo": "Random Forest por exercício, treinado sem esta pessoa (LOSO); limiar 0,5",
+ "resumo": {
+  "repeticoes": 10,
+  "avaliadas": 10,
+  "previstas_incorretas": 6,
+  "incorretas_fisioterapeuta": 5,
+  "concordancia_com_fisioterapeuta": 0.9
+ },
+ "repeticoes": [
+  {
+   "repeticao": 1,
+   "quadros": [
+    80,
+    155
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "apagada",
+   "previsto": "correta",
+   "prob_incorreta": 0.222,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -7.55,
+     "frase": "ângulo mínimo do ombro D 7,6 desvios abaixo do padrão"
+    },
+    {
+     "medida": "alt_punho_d",
+     "z": -2.65,
+     "frase": "altura máxima do punho D 2,6 desvios abaixo do padrão"
+    },
+    {
+     "medida": "amp_ombro_e",
+     "z": -2.36,
+     "frase": "amplitude do ombro E 2,4 desvios abaixo do padrão"
+    }
+   ],
+   "desvio_max": 7.55
+  },
+  {
+   "repeticao": 2,
+   "quadros": [
+    156,
+    230
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "apagada",
+   "previsto": "correta",
+   "prob_incorreta": 0.303,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -7.74,
+     "frase": "ângulo mínimo do ombro D 7,7 desvios abaixo do padrão"
+    },
+    {
+     "medida": "alt_punho_d",
+     "z": -2.73,
+     "frase": "altura máxima do punho D 2,7 desvios abaixo do padrão"
+    },
+    {
+     "medida": "max_cotovelo_d",
+     "z": 2.3,
+     "frase": "ângulo máximo do cotovelo D 2,3 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 7.74
+  },
+  {
+   "repeticao": 3,
+   "quadros": [
+    231,
+    305
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "apagada",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.532,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -6.93,
+     "frase": "ângulo mínimo do ombro D 6,9 desvios abaixo do padrão"
+    },
+    {
+     "medida": "vel_ombro_e",
+     "z": 3.35,
+     "frase": "velocidade de pico do ombro E 3,4 desvios acima do padrão"
+    },
+    {
+     "medida": "max_cotovelo_d",
+     "z": 2.39,
+     "frase": "ângulo máximo do cotovelo D 2,4 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 6.93
+  },
+  {
+   "repeticao": 4,
+   "quadros": [
+    306,
+    375
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "apagada",
+   "previsto": "correta",
+   "prob_incorreta": 0.122,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -5.85,
+     "frase": "ângulo mínimo do ombro D 5,8 desvios abaixo do padrão"
+    },
+    {
+     "medida": "max_cotovelo_d",
+     "z": 2.07,
+     "frase": "ângulo máximo do cotovelo D 2,1 desvios acima do padrão"
+    },
+    {
+     "medida": "max_ombro_d",
+     "z": -1.96,
+     "frase": "ângulo máximo do ombro D 2,0 desvios abaixo do padrão"
+    }
+   ],
+   "desvio_max": 5.85
+  },
+  {
+   "repeticao": 5,
+   "quadros": [
+    376,
+    435
+   ],
+   "rotulo_fisioterapeuta": "correta",
+   "luz": "apagada",
+   "previsto": "correta",
+   "prob_incorreta": 0.114,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -5.22,
+     "frase": "ângulo mínimo do ombro D 5,2 desvios abaixo do padrão"
+    },
+    {
+     "medida": "jerk_joelho_d",
+     "z": -2.5,
+     "frase": "irregularidade (jerk) do joelho D 2,5 desvios abaixo do padrão"
+    },
+    {
+     "medida": "max_cotovelo_d",
+     "z": 2.43,
+     "frase": "ângulo máximo do cotovelo D 2,4 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 5.22
+  },
+  {
+   "repeticao": 6,
+   "quadros": [
+    560,
+    645
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "apagada",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.706,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -6.99,
+     "frase": "ângulo mínimo do ombro D 7,0 desvios abaixo do padrão"
+    },
+    {
+     "medida": "amp_tronco_d",
+     "z": 4.94,
+     "frase": "amplitude da inclinação do tronco D 4,9 desvios acima do padrão"
+    },
+    {
+     "medida": "max_tronco_d",
+     "z": 4.52,
+     "frase": "ângulo máximo da inclinação do tronco D 4,5 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 6.99
+  },
+  {
+   "repeticao": 7,
+   "quadros": [
+    646,
+    735
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "apagada",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.883,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -6.83,
+     "frase": "ângulo mínimo do ombro D 6,8 desvios abaixo do padrão"
+    },
+    {
+     "medida": "amp_tronco_e",
+     "z": 4.26,
+     "frase": "amplitude da inclinação do tronco E 4,3 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_tronco_d",
+     "z": 3.84,
+     "frase": "amplitude da inclinação do tronco D 3,8 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 6.83
+  },
+  {
+   "repeticao": 8,
+   "quadros": [
+    736,
+    835
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "apagada",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.763,
+   "desvios": [
+    {
+     "medida": "min_ombro_d",
+     "z": -7.08,
+     "frase": "ângulo mínimo do ombro D 7,1 desvios abaixo do padrão"
+    },
+    {
+     "medida": "amp_tronco_d",
+     "z": 4.71,
+     "frase": "amplitude da inclinação do tronco D 4,7 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_tronco_e",
+     "z": 4.48,
+     "frase": "amplitude da inclinação do tronco E 4,5 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 7.08
+  },
+  {
+   "repeticao": 9,
+   "quadros": [
+    836,
+    920
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "apagada",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.947,
+   "desvios": [
+    {
+     "medida": "amp_tronco_d",
+     "z": 14.07,
+     "frase": "amplitude da inclinação do tronco D mais de 10 desvios acima do padrão"
+    },
+    {
+     "medida": "max_tronco_d",
+     "z": 13.06,
+     "frase": "ângulo máximo da inclinação do tronco D mais de 10 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_quadril_e",
+     "z": 9.7,
+     "frase": "amplitude do quadril E 9,7 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 14.07
+  },
+  {
+   "repeticao": 10,
+   "quadros": [
+    921,
+    1010
+   ],
+   "rotulo_fisioterapeuta": "incorreta",
+   "luz": "apagada",
+   "previsto": "incorreta",
+   "prob_incorreta": 0.932,
+   "desvios": [
+    {
+     "medida": "amp_tronco_d",
+     "z": 10.86,
+     "frase": "amplitude da inclinação do tronco D mais de 10 desvios acima do padrão"
+    },
+    {
+     "medida": "max_tronco_d",
+     "z": 10.11,
+     "frase": "ângulo máximo da inclinação do tronco D mais de 10 desvios acima do padrão"
+    },
+    {
+     "medida": "amp_quadril_e",
+     "z": 7.67,
+     "frase": "amplitude do quadril E 7,7 desvios acima do padrão"
+    }
+   ],
+   "desvio_max": 10.86
+  }
+ ],
+ "miniatura": {
+  "arquivo": "miniatura.jpg",
+  "repeticao": 9,
+  "quadro": 878
+ },
+ "video_renderizado": "video.mp4"
+}

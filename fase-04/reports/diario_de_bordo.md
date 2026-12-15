@@ -815,3 +815,202 @@ calibração vem de outro vídeo da mesma pessoa, ou seja, é um caso de outra s
 - O teste de "outra sessão" tem só 105 repetições.
 - Como no resto da seção, são 8 ou 9 pessoas por exercício. A confirmação exige um protocolo com
   sessões em dias diferentes e uma ordem de corretas e incorretas embaralhada.
+
+## 3. Áudio — TORGO (15/12/2026)
+
+Script `src/audio_torgo.py` (subcomandos `extrair` e `avaliar`), testes em `tests/test_audio.py`.
+Tabelas completas em `outputs/audio/deteccao_disartria.md`; figuras `torgo_falantes.png` e
+`torgo_importancia.png`. Esta etapa não depende das gravações em português.
+
+### 3.1 Unidade de análise e microfone
+
+- **Unidade:** a fala (utterance). O mesmo índice de arquivo nos dois microfones é a mesma fala
+  (`FC01_1_arrayMic_0066` = `FC01_1_headMic_0066`): 7.477 pares, 0 transcrições divergentes.
+- **Um microfone por fala:** `arrayMic` se houver, senão `headMic`. Resultado: 9.075 falas
+  únicas (8.697 do `arrayMic`, 378 do `headMic`). 47 sem fala detectada foram descartadas.
+- **Palavras isoladas × frases:** 6.751 palavras e 2.277 frases (≥ 2 palavras), avaliadas em
+  separado. Em palavras, as medidas de ritmo não entram; só a duração da fala.
+- **Composição:** 15 falantes, 8 com disartria (4 graves, 1 moderado-grave, 1 moderado, 2 leves).
+  Quase todos têm ≥ 99% das falas no `arrayMic`. A exceção é M05, o único moderado-grave, com
+  349 de 460 falas no `headMic`.
+
+### 3.2 Detecção de fala (mudou em relação à exploração)
+
+Na exploração (seção 1) o silêncio era cortado 30 dB abaixo do pico, com `headMic`. No `arrayMic`
+a distância entre o ruído de fundo e o pico é de só ~28 dB. Com isso, aquele critério marcava o
+áudio inteiro como fala ("chair" ficava com 3,6 s). Troquei por um limiar adaptativo ao microfone:
+
+- fala = energia (janela de 25 ms, passo de 10 ms) ≥ ruído de fundo (percentil 10) + 12 dB;
+- filtro de mediana de 50 ms, para fechar buracos e eliminar estalos;
+- trechos de fala com menos de 60 ms são descartados;
+- pausa = silêncio interno ≥ 150 ms (antes eram 100 ms; abaixo disso entram as oclusões das
+  plosivas).
+
+Assim os dois microfones concordam: "chair" fica com 0,50 s no `arrayMic` e 0,36 s no `headMic`.
+Numa frase longa, a taxa fica em 3,9 e 4,2 sílabas/s. Os números da seção 1 não são diretamente
+comparáveis com os desta seção.
+
+### 3.3 Medidas por fala
+
+- **Ritmo** (só frases): taxa de fala (sílabas estimadas da transcrição ÷ duração da fala),
+  proporção de pausas e duração média das pausas.
+- **Duração** da fala, do início ao fim do trecho de fala.
+- **F0** (Praat, 75–500 Hz): mediana em Hz e variação em semitons (desvio-padrão em torno da
+  mediana do próprio áudio).
+- **Intensidade** (Praat): média e desvio em dB.
+- **Qualidade vocal** (Praat): jitter local, shimmer local e HNR.
+- **MFCC 1–13:** média e desvio de cada um (librosa).
+
+Medianas nas frases, típico × grave:
+
+| Medida | Típico | Grave |
+|---|---|---|
+| taxa de fala (sílabas/s) | 4,7 | 1,7 |
+| pausas (proporção da fala) | 0 | 20% |
+| duração média das pausas | 0 | 0,43 s |
+| variação de F0 (semitons) | 3,0 | 4,2 |
+
+Os leves e o moderado ficam perto dos típicos (taxa de 4,1–4,3 sílabas/s).
+
+### 3.4 Classificação: LOSO por falante × KFold
+
+Os modelos são:
+
+- regressão logística (imputação + padronização, classes balanceadas);
+- Random Forest (300 árvores, balanceada).
+
+A classe positiva é disartria, com limiar 0,5. Na LOSO, cada falante é avaliado por um modelo que
+nunca ouviu a voz dele.
+
+**Por fala** (acurácia balanceada / AUC / recall da disartria):
+
+| Tipo | Modelo | KFold aleatório | LOSO por falante |
+|---|---|---|---|
+| palavras | LR | 0,85 / 0,92 / 0,81 | 0,62 / 0,62 / 0,57 |
+| palavras | RF | 0,92 / 0,98 / 0,88 | 0,64 / 0,68 / 0,63 |
+| frases | LR | 0,93 / 0,98 / 0,92 | 0,64 / 0,65 / 0,59 |
+| frases | RF | 0,96 / 1,00 / 0,94 | 0,70 / 0,72 / 0,64 |
+
+**Por falante** (média das probabilidades das falas; o voto da maioria deu os mesmos acertos):
+
+| Tipo | Modelo | KFold: acertos | LOSO: acertos | LOSO: AUC |
+|---|---|---|---|---|
+| palavras | LR | 14/15 | 10/15 | 0,75 |
+| palavras | RF | 15/15 | 10/15 | 0,77 |
+| frases | LR | 15/15 | 11/15 | 0,75 |
+| frases | RF | 15/15 | 10/15 | 0,79 |
+
+A lição é a mesma do vídeo, e aqui mais forte. Com falas do mesmo falante no treino e no teste, o
+modelo reconhece a voz (MFCC, nível de gravação) e acerta quase tudo. Contra um falante novo, cai
+para 0,64–0,70 por fala. O número que vale é o da LOSO.
+
+### 3.5 Importância e subconjunto explicável
+
+**Correção de método.** A primeira versão embaralhava cada medida só dentro da dobra de teste,
+como no vídeo, e todas as importâncias deram ~0. Na LOSO do TORGO cada dobra é um falante só, com
+rótulo constante, e embaralhar entre as falas dele mantém a distribuição do falante. Agora o
+embaralhamento é feito no conjunto inteiro, e cada modelo de dobra prevê as suas falas com os
+valores embaralhados. No vídeo o método antigo era válido, porque cada pessoa tem repetições
+corretas e incorretas.
+
+**Importância por grupo** (RF, LOSO; queda da AUC por fala):
+
+| Grupo | Palavras | Frases |
+|---|---|---|
+| MFCC | 0,071 | 0,088 |
+| ritmo | — | 0,068 |
+| intensidade | 0,075 | 0,028 |
+| duração | 0,068 | 0,011 |
+| qualidade vocal | 0,006 | 0,007 |
+| F0 | −0,018 | −0,001 |
+
+As medidas individuais mais importantes nas frases foram:
+
+- taxa de fala (0,035);
+- desvio do MFCC1 (0,029);
+- média do MFCC12 (0,023);
+- intensidade média (0,022);
+- duração média das pausas (0,013).
+
+**Subconjuntos (LOSO, frases)**, definidos antes de rodar:
+
+| Conjunto | Medidas | Melhor modelo | Por fala: acur. bal. / AUC | Falantes: acertos / AUC |
+|---|---|---|---|---|
+| completo (com MFCC) | 37 | RF | 0,70 / 0,72 | 10/15 / 0,79 |
+| sem MFCC (prosódia + voz) | 11 | LR | 0,71 / 0,75 | 12/15 / 0,88 |
+| **ritmo + variação de F0** | **4** | **LR** | **0,76 / 0,79** | **12/15 / 0,91** |
+| ritmo + F0 var. + qualidade vocal | 7 | LR | 0,73 / 0,80 | 13/15 / 0,86 |
+| só MFCC | 26 | RF | 0,67 / 0,70 | 12/15 / 0,68 |
+
+O subconjunto pequeno não só chega perto do modelo completo: contra falantes novos, ele é
+**melhor**. MFCC e intensidade ajudam a reconhecer o falante e a gravação; isso funciona no KFold
+e atrapalha na LOSO.
+
+Nas palavras, o melhor foi "sem MFCC" com LR (13/15, AUC 0,88). "Duração + variação de F0" dá
+13/15 e AUC 0,84.
+
+**Decisão:** para as consultas em português vai a **regressão logística com taxa de fala,
+proporção de pausas, duração média das pausas e variação de F0 em semitons**, aplicada a frases.
+
+- Não usa MFCC, que dependem da língua e do microfone.
+- Não usa intensidade absoluta, que depende do ganho e da distância do microfone. No TORGO, os
+  falantes graves têm intensidade mediana de 70–77 dB, contra 62–68 dB dos típicos, e isso pode
+  vir da gravação e não da fala.
+- Não usa F0 em Hz, que depende do sexo.
+- Cada medida tem leitura direta para a equipe, por exemplo "fala 60% mais lenta, com pausas de
+  0,4 s".
+
+### 3.6 Quem o modelo acerta e quem erra (frases, LR com 4 medidas, LOSO)
+
+| Falante | Classe | P média | | Falante | Classe | P média |
+|---|---|---|---|---|---|---|
+| FC01 | típico | 0,33 | | F04 | leve | 0,50 (limite) |
+| FC02 | típico | 0,36 | | M03 | leve | 0,25 |
+| FC03 | típico | 0,42 | | F03 | moderado | 0,41 |
+| MC01 | típico | 0,39 | | M05 | moderado-grave | 0,94 |
+| MC02 | típico | 0,24 | | F01 | grave | 0,84 |
+| MC03 | típico | 0,21 | | M01 | grave | 0,89 |
+| MC04 | típico | 0,24 | | M02 | grave | 0,88 |
+| | | | | M04 | grave | 0,92 |
+
+- Nenhum típico passa de 0,5, ou seja, não há falso alarme por falante. Com o modelo completo,
+  FC03 chegava a 0,90 na LR e a 0,57 na RF.
+- Os 5 falantes graves ou moderado-graves são detectados com folga (0,84–0,94).
+- Os 3 leves e moderados **não** são detectados, porque o ritmo deles é quase o dos típicos
+  (4,1–4,3 × 4,7 sílabas/s). O detector serve para alteração marcada da fala, não para triagem
+  de disartria leve.
+
+### 3.7 Ressalvas
+
+- **Só 15 falantes.** 12/15 acertos tem intervalo de confiança de 95% (Clopper-Pearson) de
+  52–96%. Os subconjuntos foram definidos antes, mas a escolha entre 5 conjuntos × 2 modelos foi
+  feita na mesma LOSO, o que dá algum otimismo.
+- **Língua.** A taxa de fala em sílabas/s muda entre inglês e português, e a contagem de sílabas
+  aqui é uma heurística do inglês. Para as consultas:
+  - contar as sílabas pela transcrição do Azure Speech (pt-BR) ou por detecção de núcleos
+    silábicos;
+  - recalibrar o limiar numa referência de fala típica em português.
+
+  Como no vídeo (seção 2.16), comparar o paciente com ele mesmo é a saída mais robusta: a
+  primeira consulta vira a referência.
+- **Microfone e gravação.** Jitter, shimmer, HNR e intensidade dependem do microfone e da
+  gravação, e o HNR mediano varia de 5 a 17 dB entre os falantes. A qualidade vocal contribuiu
+  pouco (importância 0,006–0,007) e ficou fora do subconjunto, embora o conjunto de 7 medidas
+  tenha acertado 13/15.
+- **Severidade.** O rótulo é do falante (Frenchay), não da fala: falas boas de um falante grave
+  contam como disartria.
+- **Detector de fala.** O limiar adaptativo supõe que ao menos 10% do áudio é silêncio. Isso vale
+  no TORGO, em que as falas são gravadas com margem. Em consultas contínuas, aplicar por trecho.
+
+### 3.8 Testes
+
+`tests/test_audio.py` tem 6 testes:
+
+- detector de fala com ruído alto;
+- estalo curto ignorado;
+- medidas de duração, pausa, taxa e F0 num sinal sintético;
+- contagem de sílabas;
+- agregação por falante;
+- LOSO sem o falante de teste no treino.
+
+Total do projeto: 26 testes passando.

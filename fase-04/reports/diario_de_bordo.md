@@ -278,3 +278,145 @@ Incidentes:
     declarado como composição;
   - (b) fusão só no nível dos alertas (painel único por leito), sem sugerir correlação clínica
     entre as fontes.
+
+## 2. Vídeo: extração de pose (15/12/2026)
+
+Script `src/extrair_pose.py` (subcomandos `rehab`, `urfall`, `avaliar`) e avaliação em
+`src/avaliar_pose.py`. Modelo: YOLOv8n-pose em CPU. O modelo final ainda não foi escolhido; esta
+etapa só gera os keypoints e mede a qualidade deles. Tabelas completas em
+`outputs/pose/qualidade_pose.md`.
+
+### 2.1 O que foi feito
+
+- **REHAB24-6:**
+  - câmera horizontal (Camera17), só os trechos de repetição anotados, a 15 FPS (1 quadro a cada
+    2): 64.485 quadros em 65 vídeos;
+  - saída em `data/processed/rehab24_pose.parquet`: vídeo, repetição, exercício, rótulo
+    (correto), luz, orientação, pessoa extra, quadro, 17 keypoints (x, y, conf), id da pessoa
+    escolhida, nº de pessoas detectadas, método de seleção e as 12 articulações do mocap usadas
+    como referência.
+- **Mocap 2D (`2d_joints.zip`, 693 MB, baixado agora):**
+  - um `.npy` por vídeo e câmera, a 30 e a 120 FPS;
+  - as coordenadas **estão em pixels da câmera horizontal** (1920x1080), conferido sobrepondo o
+    esqueleto do mocap ao quadro;
+  - o índice do `.npy` é o número do quadro do vídeo: deslocar ±2 quadros muda o erro em menos
+    de 2 px;
+  - por isso o plano B (maior caixa mais central) só entra quando não há mocap válido, o que não
+    aconteceu em nenhum quadro.
+- **Seleção do paciente:**
+  - em cada quadro, a detecção cujos keypoints ficam mais próximos do mocap, pela distância média
+    nas 12 articulações equivalentes;
+  - equivalências: ombro → `*Arm` (`*Shoulder` é a clavícula), cotovelo → `*ForeArm`,
+    punho → `*Hand`, quadril → `*UpLeg`, joelho → `*Leg`, tornozelo → `*Foot`;
+  - o rosto fica de fora, porque o mocap só tem o centro da cabeça.
+- **Métricas:**
+  - erro médio por articulação em pixels;
+  - erro dividido pelo tronco do mocap (do meio dos ombros ao meio dos quadris; mediana 199 px);
+  - PCK@0.2: fração de articulações com erro menor que 0,2 × tronco;
+  - os 823 quadros de repetições com `mocap_erroneous = 1` ficaram fora das métricas.
+- **UR Fall:**
+  - metade RGB (direita) dos MP4 da câmera 0, todos os quadros, em
+    `data/processed/urfall_pose.parquet` (11.936 quadros, com o rótulo dos autores por quadro);
+  - pessoa escolhida pela maior caixa mais central;
+  - YOLOv8n de detecção a 1 FPS, com as caixas de bed, chair e couch, em
+    `data/processed/urfall_objetos.parquet` (782 caixas).
+- **Retomada:**
+  - cada vídeo vira um parquet em `data/processed/pose_partes/`, e o que já existe é pulado;
+  - o log com ETA fica em `logs/extrair_pose.log`;
+  - isso foi posto à prova: o computador reiniciou para uma atualização do Windows no meio da
+    execução, e a retomada perdeu só o vídeo que estava em andamento.
+
+### 2.2 Qualidade da pose (PCK@0.2, erro mediano)
+
+| Exercício | Luz acesa | Luz apagada | Total |
+|---|---|---|---|
+| Ex1 | 91,6% · 18,5 px | 93,0% · 20,1 px | 92,2% · 19,2 px |
+| Ex2 | 93,3% · 18,7 px | 95,2% · 19,9 px | 94,1% · 19,1 px |
+| Ex3 | 68,2% · 34,6 px | 64,7% · 40,4 px | 67,4% · 35,7 px |
+| Ex4 | 85,6% · 22,0 px | 84,5% · 24,4 px | 85,2% · 22,6 px |
+| Ex5 | 82,1% · 24,1 px | 83,3% · 28,9 px | 82,2% · 24,7 px |
+| Ex6 | 86,9% · 21,0 px | 91,4% · 22,2 px | 88,0% · 21,2 px |
+| **Todos** | **86,5% · 21,0 px** | **89,7% · 22,2 px** | |
+
+Leitura:
+
+- **Luz apagada não piora a pose.** O PCK fica igual ou maior com a luz apagada, e o erro em
+  pixels sobe só de 1 a 5 px. A sala apagada ainda tem luz de fundo, e o macacão preto do mocap
+  contrasta com a parede. Não dá para extrapolar para um quarto escuro de verdade.
+- **Ex3 (flexão na parede) é o pior, e é sempre filmado de perfil.** No dataset, exercício e
+  orientação coincidem: todo o Ex3 é de perfil, e nenhum outro exercício é. Não dá para separar
+  os dois efeitos. Por orientação: de frente 92,5%, meio-perfil 85,9%, perfil 67,4%. De perfil,
+  um lado do corpo esconde o outro.
+- **Os quadris têm o maior erro** (30 a 33 px; PCK de 71% a 79%). É um viés de definição: a
+  articulação `UpLeg` do mocap fica acima do ponto que o COCO chama de quadril (dá para ver nos
+  quadros de exemplo). Parte do erro de qualquer modelo COCO contra este mocap é esse
+  deslocamento fixo.
+- **Outras pessoas no quadro não atrapalham a seleção.**
+  - 70,4% dos quadros têm mais de uma pessoa detectada.
+  - Com a seleção pelo mocap, o PCK é igual entre "nenhuma pessoa extra" (87,3%) e "grande
+    parte de uma pessoa extra" (86,7%).
+  - Nenhum quadro tem erro acima de 1 tronco, o que seria o sinal de ter escolhido o operador.
+    Só 0,11% passam de 0,5 tronco, concentrados no PM_027.
+  - **Ressalva:** no uso real não haverá mocap. A seleção precisará de outro critério
+    (rastreamento, maior caixa ou posição na cena), e este resultado é o teto dela.
+- **Quadros sem paciente detectado: 0 de 64.485.**
+
+### 2.3 UR Fall
+
+| | Sequências | Quadros | Sem pessoa | Mais de 1 pessoa |
+|---|---|---|---|---|
+| Atividades normais (ADL) | 40 | 8.941 | 16,1% | 0,6% |
+| Quedas | 30 | 2.995 | 7,3% | 6,2% |
+
+- **A pessoa no chão some.** Pelo rótulo dos autores, não há pessoa detectada em 5,5% dos
+  quadros "não deitado", 5,4% dos quadros "caindo" e **34,3% dos quadros "no chão"**. O
+  YOLOv8n-pose falha justamente com a pessoa deitada, numa imagem de baixa resolução (320x240).
+- **Consequência:** um detector de queda baseado só em keypoints perderia o estado final da
+  queda. "A pessoa sumiu logo depois de um movimento rápido para baixo" precisa ser tratado como
+  evidência de queda, e não como ausência de dados.
+- Nas ADL vale o mesmo. Dos 1.437 quadros sem pessoa, 648 têm rótulo "deitado" (atividades como
+  deitar na cama), 413 "não deitado" e 338 não têm rótulo. Por isso, o sumiço da pessoa sozinho
+  não separa queda de deitar-se; é preciso olhar a velocidade da descida e a posição em relação
+  a bed/couch.
+- **Objetos:** chair aparece em 58 sequências, bed em 19 e couch em 18. Isso serve para
+  distinguir "deitado na cama ou sofá" de "deitado no chão".
+
+### 2.4 Tempo de processamento (CPU)
+
+| Etapa | Quadros | Tempo de CPU | ms/quadro |
+|---|---|---|---|
+| REHAB24-6 (pose, 15 FPS) | 64.485 | 3,08 h | 172 |
+| UR Fall (pose em todos os quadros + objetos a 1 FPS) | 11.936 | 0,47 h | 142 |
+
+- **Antes da atualização do Windows:** 108 ms/quadro, como na estimativa da etapa 1 (98 ms).
+- **Depois da atualização:** de 340 a 175 ms/quadro, porque a indexação de busca e o antivírus
+  (`mc-fw-host`) disputaram a CPU.
+- **Tempo de relógio total:** cerca de 3h45, com duas interrupções.
+- **Para o produto:** a 15 FPS com 108 ms/quadro o processamento ficaria em cerca de 1,6x o tempo
+  real numa CPU de notebook. Para monitorar ao vivo será preciso amostrar menos (5 a 8 FPS),
+  usar uma resolução menor ou ter GPU.
+
+### 2.5 Exemplos
+
+Nos três quadros: esqueleto azul é a pessoa escolhida, cruzes laranja são o mocap, caixas cinza
+são as outras detecções.
+
+- `outputs/pose/exemplo_luz_acesa.jpg`: PM_028, Ex5, quadro típico do grupo (PCK 75%).
+- `outputs/pose/exemplo_luz_apagada.jpg`: PM_003, Ex2 (PCK 92%).
+- `outputs/pose/exemplo_operador_presente.jpg`: PM_119, Ex3, 3 pessoas detectadas; o paciente
+  foi escolhido corretamente (PCK 92%).
+- Figura: `outputs/pose/qualidade_pose_pck.png`.
+
+### 2.6 Opções para a próxima etapa (nada decidido)
+
+- **Modelo de pose:**
+  - manter o YOLOv8n-pose, já que 87% de PCK e 0% de perda no REHAB são suficientes para contar
+    repetições e medir amplitude;
+  - ou testar um modelo `s`/`m` só no Ex3 (perfil) e no UR Fall (pessoa deitada), onde o `n`
+    falha.
+- **Seleção sem mocap:** comparar "maior caixa central" e rastreamento (ByteTrack do
+  ultralytics) contra a seleção pelo mocap, já que os dados para isso estão no parquet.
+- **Classificação correto/incorreto:** atributos por repetição (ângulos articulares, amplitude,
+  simetria), com validação deixando uma pessoa de fora por vez.
+- **Queda:** sinais derivados da caixa (razão altura/largura, velocidade vertical do centro),
+  mais o desaparecimento da pessoa, mais a sobreposição com bed/couch.

@@ -1,0 +1,1184 @@
+{
+ "gravacao": "consulta_03_fadiga_normal",
+ "consulta": 3,
+ "duracao_s": 42.7,
+ "aviso": "Consulta encenada: o autor leu os dois papéis a partir de um roteiro. Demonstração do pipeline, sem valor clínico.",
+ "transcricao": [
+  {
+   "turno": 1,
+   "papel": "M",
+   "inicio_s": 0.75,
+   "fim_s": 5.1499999999999995,
+   "transcricao": "Olá, como a senhora tem se sentido desde o último ciclo de quimioterapia?",
+   "roteiro": "Olá, como a senhora tem se sentido desde o último ciclo da quimioterapia?",
+   "wer": 0.07692307692307693
+  },
+  {
+   "turno": 2,
+   "papel": "P",
+   "inicio_s": 6.77,
+   "fim_s": 12.49,
+   "transcricao": "Muito cansada, doutora. Oo cansaço que não passa nem dormindo. Faz uns 3 dias que mal consigo sair da cama.",
+   "roteiro": "Muito cansada, doutora. Um cansaço que não passa nem dormindo. Faz uns dez dias que mal consigo sair da cama.",
+   "wer": 0.15
+  },
+  {
+   "turno": 3,
+   "papel": "M",
+   "inicio_s": 13.209999999999999,
+   "fim_s": 14.569999999999999,
+   "transcricao": "Está conseguindo se alimentar?",
+   "roteiro": "Está conseguindo se alimentar?",
+   "wer": 0.0
+  },
+  {
+   "turno": 4,
+   "papel": "P",
+   "inicio_s": 15.629999999999999,
+   "fim_s": 24.11,
+   "transcricao": "Pouco tem enjoo. Quase todo dia estou tomando ondacetrona 8 miligramas quando o enjoo vem, mas ajuda pouco. Acho que perdi uns 3 kg.",
+   "roteiro": "Pouco. Tenho enjoo quase todo dia. Estou tomando ondansetrona oito miligramas quando o enjoo vem, mas ajuda pouco. Acho que perdi uns três quilos.",
+   "wer": 0.08333333333333333
+  },
+  {
+   "turno": 5,
+   "papel": "M",
+   "inicio_s": 25.22,
+   "fim_s": 28.66,
+   "transcricao": "E outras tusababi, a senhora fez a aplicação na data certa?",
+   "roteiro": "E o trastuzumabe, a senhora fez a aplicação na data certa?",
+   "wer": 0.18181818181818182
+  },
+  {
+   "turno": 6,
+   "papel": "P",
+   "inicio_s": 29.68,
+   "fim_s": 35.4,
+   "transcricao": "Fiz sim, mas ando com o coração em acelerado, principalmente à noite, e as pernas estão um pouco inchadas.",
+   "roteiro": "Fiz, sim. Mas ando com o coração meio acelerado, principalmente à noite. E as pernas estão um pouco inchadas.",
+   "wer": 0.05263157894736842
+  },
+  {
+   "turno": 7,
+   "papel": "M",
+   "inicio_s": 36.11,
+   "fim_s": 39.07,
+   "transcricao": "Isso é importante, vamos antecipar seu ecocardiograma?",
+   "roteiro": "Isso é importante. Vamos antecipar o seu ecocardiograma.",
+   "wer": 0.125
+  },
+  {
+   "turno": 8,
+   "papel": "P",
+   "inicio_s": 39.629999999999995,
+   "fim_s": 42.39,
+   "transcricao": "Está bem, só queria voltar a ter um pouco mais de energia.",
+   "roteiro": "Está bem. Só queria voltar a ter um pouco de energia.",
+   "wer": 0.09090909090909091
+  }
+ ],
+ "wer": {
+  "palavras_roteiro": 110,
+  "substituições": 8,
+  "remoções": 1,
+  "inserções": 2,
+  "WER": 0.1
+ },
+ "entidades_paciente": [
+  {
+   "texto": "Muito",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 0,
+   "tamanho": 5,
+   "confianca": 0.82,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "cansada",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 6,
+   "tamanho": 7,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "doutora",
+   "categoria": "HealthcareProfession",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 15,
+   "tamanho": 7,
+   "confianca": 0.8,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "cansaço",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Fatigue",
+   "offset": 27,
+   "tamanho": 7,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0015672"
+    },
+    {
+     "fonte": "AIR",
+     "id": "FATIG"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000001768"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00028"
+    },
+    {
+     "fonte": "CCC",
+     "id": "A01.4"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1014729"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000004914"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "298"
+    },
+    {
+     "fonte": "CPM",
+     "id": "65221"
+    },
+    {
+     "fonte": "CSP",
+     "id": "1385-2059"
+    },
+    {
+     "fonte": "CST",
+     "id": "ASTHENIA"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U001451"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0012378"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R53.83"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "84229001"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU080142"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "A04004"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U001739"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85047465"
+    },
+    {
+     "fonte": "LNC",
+     "id": "MTHU013358"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10016256"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10016256"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10016256"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "273174"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "5324"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D005221"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D005221"
+    },
+    {
+     "fonte": "MTHICD9",
+     "id": "780.79"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00742"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C3036"
+    },
+    {
+     "fonte": "NOC",
+     "id": "121028"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU010062"
+    },
+    {
+     "fonte": "PCDS",
+     "id": "PRB_00010.03"
+    },
+    {
+     "fonte": "PDQ",
+     "id": "CDR0000041390"
+    },
+    {
+     "fonte": "PSY",
+     "id": "19400"
+    },
+    {
+     "fonte": "RCD",
+     "id": "1682."
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-01610"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-01360"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "84229001"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0724"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0724"
+    }
+   ]
+  },
+  {
+   "texto": "dormindo",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 53,
+   "tamanho": 8,
+   "confianca": 0.74,
+   "assercao": {
+    "certeza": "negative",
+    "condicionalidade": null,
+    "associacao": null
+   },
+   "fontes": []
+  },
+  {
+   "texto": "3 dias",
+   "categoria": "Time",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 71,
+   "tamanho": 6,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "mal",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "MKL/Myocardin-Like Protein 1",
+   "offset": 82,
+   "tamanho": 3,
+   "confianca": 0.81,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C3273341"
+    },
+    {
+     "fonte": "MSH",
+     "id": "C431575"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C97298"
+    }
+   ]
+  },
+  {
+   "texto": "consigo sair da cama",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 86,
+   "tamanho": 20,
+   "confianca": 0.86,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "Pouco",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 0,
+   "tamanho": 5,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "enjoo",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Nausea",
+   "offset": 10,
+   "tamanho": 5,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0027497"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005505"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00280"
+    },
+    {
+     "fonte": "CCC",
+     "id": "B04.1"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1014479"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000008525"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "508"
+    },
+    {
+     "fonte": "CSP",
+     "id": "1249-7728"
+    },
+    {
+     "fonte": "CST",
+     "id": "NAUSEA"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U002745"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0002018"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R11.0"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "422587007"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "D09"
+    },
+    {
+     "fonte": "ICPC2EENG",
+     "id": "D09"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU049523"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "D09002"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "D09"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U003135"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85090324"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP36327-2"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "411"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D009325"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D009325"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00134"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C3258"
+    },
+    {
+     "fonte": "NOC",
+     "id": "040016"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU002455"
+    },
+    {
+     "fonte": "PSY",
+     "id": "33080"
+    },
+    {
+     "fonte": "RCD",
+     "id": "X75qw"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-61560"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-52760"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "422587007"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0308"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0308"
+    }
+   ]
+  },
+  {
+   "texto": "todo dia",
+   "categoria": "Frequency",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 23,
+   "tamanho": 8,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "ondacetrona",
+   "categoria": "MedicationName",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 46,
+   "tamanho": 11,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "8 miligramas",
+   "categoria": "Dosage",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 58,
+   "tamanho": 12,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "enjoo",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Nausea",
+   "offset": 80,
+   "tamanho": 5,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0027497"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005505"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00280"
+    },
+    {
+     "fonte": "CCC",
+     "id": "B04.1"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1014479"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000008525"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "508"
+    },
+    {
+     "fonte": "CSP",
+     "id": "1249-7728"
+    },
+    {
+     "fonte": "CST",
+     "id": "NAUSEA"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U002745"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0002018"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R11.0"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "422587007"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "D09"
+    },
+    {
+     "fonte": "ICPC2EENG",
+     "id": "D09"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU049523"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "D09002"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "D09"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U003135"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85090324"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP36327-2"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "411"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D009325"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D009325"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00134"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C3258"
+    },
+    {
+     "fonte": "NOC",
+     "id": "040016"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU002455"
+    },
+    {
+     "fonte": "PSY",
+     "id": "33080"
+    },
+    {
+     "fonte": "RCD",
+     "id": "X75qw"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-61560"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-52760"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "422587007"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0308"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0308"
+    }
+   ]
+  },
+  {
+   "texto": "perdi",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 117,
+   "tamanho": 5,
+   "confianca": 0.94,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "3",
+   "categoria": "MeasurementValue",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 127,
+   "tamanho": 1,
+   "confianca": 0.93,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "kg",
+   "categoria": "MeasurementUnit",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 129,
+   "tamanho": 2,
+   "confianca": 0.86,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "coração em acelerado",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 24,
+   "tamanho": 20,
+   "confianca": 0.92,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "pernas",
+   "categoria": "BodyStructure",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 75,
+   "tamanho": 6,
+   "confianca": 0.77,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "um pouco",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 88,
+   "tamanho": 8,
+   "confianca": 0.69,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "inchadas",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 97,
+   "tamanho": 8,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "Está bem",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 0,
+   "tamanho": 8,
+   "confianca": 0.92,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "um pouco mais de energia",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 33,
+   "tamanho": 24,
+   "confianca": 0.58,
+   "assercao": null,
+   "fontes": []
+  }
+ ],
+ "avaliacao_entidades": {
+  "turnos do paciente": {
+   "entidades": 16,
+   "corretas": 9,
+   "itens": 8,
+   "achados": 6,
+   "precisão": 0.5625,
+   "recall": 0.75,
+   "faltaram": [
+    "ondansetrona",
+    "se necessário"
+   ],
+   "sobraram": [
+    "Está bem",
+    "consigo sair da cama",
+    "dormindo",
+    "mal",
+    "ondacetrona",
+    "todo dia",
+    "um pouco"
+   ]
+  },
+  "consulta inteira (pares M+P)": {
+   "entidades": 18,
+   "corretas": 10,
+   "itens": 11,
+   "achados": 8,
+   "precisão": 0.5555555555555556,
+   "recall": 0.7272727272727273,
+   "faltaram": [
+    "ondansetrona",
+    "se necessário",
+    "trastuzumabe"
+   ],
+   "sobraram": [
+    "Está bem",
+    "conseguindo se alimentar",
+    "consigo sair da cama",
+    "dormindo",
+    "mal",
+    "ondacetrona",
+    "todo dia",
+    "um pouco"
+   ]
+  }
+ },
+ "negacao": [],
+ "sentimento": {
+  "geral": {
+   "texto": "Muito cansada, doutora. Oo cansaço que não passa nem dormindo. Faz uns 3 dias que mal consigo sair da cama. Pouco tem enjoo. Quase todo dia estou tomando ondacetrona 8 miligramas quando o enjoo vem, mas ajuda pouco. Acho que perdi uns 3 kg. Fiz sim, mas ando com o coração em acelerado, principalmente à noite, e as pernas estão um pouco inchadas. Está bem, só queria voltar a ter um pouco mais de energia.",
+   "sentimento": "mixed",
+   "positivo": 0.19,
+   "neutro": 0.07,
+   "negativo": 0.74
+  },
+  "por_turno": [
+   {
+    "texto": "Muito cansada, doutora. Oo cansaço que não passa nem dormindo. Faz uns 3 dias que mal consigo sair da cama.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.13,
+    "negativo": 0.87
+   },
+   {
+    "texto": "Pouco tem enjoo. Quase todo dia estou tomando ondacetrona 8 miligramas quando o enjoo vem, mas ajuda pouco. Acho que perdi uns 3 kg.",
+    "sentimento": "negative",
+    "positivo": 0.12,
+    "neutro": 0.15,
+    "negativo": 0.73
+   },
+   {
+    "texto": "Fiz sim, mas ando com o coração em acelerado, principalmente à noite, e as pernas estão um pouco inchadas.",
+    "sentimento": "neutral",
+    "positivo": 0.04,
+    "neutro": 0.89,
+    "negativo": 0.06
+   },
+   {
+    "texto": "Está bem, só queria voltar a ter um pouco mais de energia.",
+    "sentimento": "positive",
+    "positivo": 0.76,
+    "neutro": 0.23,
+    "negativo": 0.01
+   }
+  ],
+  "esperado": "negativo",
+  "confere": false
+ },
+ "medidas_vocais": {
+  "paciente": {
+   "turnos": 4,
+   "dur_fala_s": 22.36,
+   "taxa_silabas_s": 6.037567084078712,
+   "prop_pausas": 0.07692307692307693,
+   "pausa_media_s": 0.2866666666666667,
+   "f0_var_st": 3.2716071071195127,
+   "f0_mediana_hz": 139.32083088633408,
+   "intensidade_db": 53.4333610880971
+  },
+  "por_turno": [
+   {
+    "inicio_s": 6.77,
+    "fim_s": 12.49,
+    "dur_fala_s": 5.72,
+    "silabas": 34,
+    "taxa_silabas_s": 5.944055944055944,
+    "prop_pausas": 0.08741258741258742,
+    "pausa_media_s": 0.25,
+    "n_pausas": 2,
+    "soma_pausas_s": 0.5,
+    "f0_var_st": 3.264001848495212
+   },
+   {
+    "inicio_s": 15.629999999999999,
+    "fim_s": 24.11,
+    "dur_fala_s": 8.37,
+    "silabas": 47,
+    "taxa_silabas_s": 5.615292712066906,
+    "prop_pausas": 0.08363201911589009,
+    "pausa_media_s": 0.2333333333333333,
+    "n_pausas": 3,
+    "soma_pausas_s": 0.7,
+    "f0_var_st": 3.432351404887961
+   },
+   {
+    "inicio_s": 29.68,
+    "fim_s": 35.4,
+    "dur_fala_s": 5.66,
+    "silabas": 36,
+    "taxa_silabas_s": 6.360424028268551,
+    "prop_pausas": 0.09187279151943463,
+    "pausa_media_s": 0.52,
+    "n_pausas": 1,
+    "soma_pausas_s": 0.52,
+    "f0_var_st": 2.5357633655683753
+   },
+   {
+    "inicio_s": 39.629999999999995,
+    "fim_s": 42.39,
+    "dur_fala_s": 2.61,
+    "silabas": 18,
+    "taxa_silabas_s": 6.8965517241379315,
+    "prop_pausas": 0.0,
+    "pausa_media_s": 0.0,
+    "n_pausas": 0,
+    "soma_pausas_s": 0.0,
+    "f0_var_st": 3.4575350463835104
+   }
+  ],
+  "referencia": null,
+  "comparacao": null,
+  "modelo_torgo": {
+   "p_media": 0.10192009210551166,
+   "p_turnos": [
+    0.11198364001868706,
+    0.14563569661115133,
+    0.12091470614039473,
+    0.029146325651813503
+   ]
+  }
+ },
+ "alertas": {
+  "nível": "nenhum",
+  "disparos": [],
+  "reforço vocal": null
+ },
+ "alerta_esperado": "alerta",
+ "alerta_confere": false,
+ "conceitos_paciente": [
+  {
+   "texto": "Muito",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "cansada",
+   "categoria": "SymptomOrSign",
+   "cui": "C0015672",
+   "origem": "complemento",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "doutora",
+   "categoria": "HealthcareProfession",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "cansaço",
+   "categoria": "SymptomOrSign",
+   "cui": "C0015672",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "dormindo",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": true,
+   "sitios": []
+  },
+  {
+   "texto": "3 dias",
+   "categoria": "Time",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "mal",
+   "categoria": "SymptomOrSign",
+   "cui": "C3273341",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "consigo sair da cama",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Pouco",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "enjoo",
+   "categoria": "SymptomOrSign",
+   "cui": "C0027497",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "todo dia",
+   "categoria": "Frequency",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "ondacetrona",
+   "categoria": "MedicationName",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "8 miligramas",
+   "categoria": "Dosage",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "enjoo",
+   "categoria": "SymptomOrSign",
+   "cui": "C0027497",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "perdi",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "3",
+   "categoria": "MeasurementValue",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "kg",
+   "categoria": "MeasurementUnit",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "coração em acelerado",
+   "categoria": "SymptomOrSign",
+   "cui": "C0030252",
+   "origem": "complemento",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "pernas",
+   "categoria": "BodyStructure",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "um pouco",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "inchadas",
+   "categoria": "SymptomOrSign",
+   "cui": "C0038999",
+   "origem": "complemento",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Está bem",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "um pouco mais de energia",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  }
+ ]
+}

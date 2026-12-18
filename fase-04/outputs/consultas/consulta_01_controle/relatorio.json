@@ -1,0 +1,949 @@
+{
+ "gravacao": "consulta_01_controle",
+ "consulta": 1,
+ "duracao_s": 51.7,
+ "aviso": "Consulta encenada: o autor leu os dois papéis a partir de um roteiro. Demonstração do pipeline, sem valor clínico.",
+ "transcricao": [
+  {
+   "turno": 1,
+   "papel": "M",
+   "inicio_s": 1.49,
+   "fim_s": 3.65,
+   "transcricao": "Bom dia, o que trouxe o senhor aqui hoje?",
+   "roteiro": "Bom dia. O que trouxe o senhor aqui hoje?",
+   "wer": 0.0
+  },
+  {
+   "turno": 2,
+   "papel": "P",
+   "inicio_s": 4.67,
+   "fim_s": 12.51,
+   "transcricao": "Bom dia, doutor. Estou com uma dor nas costas, na região lombar, há uns 5 dias. Começou depois que carreguei umas caixas pesadas da mudança.",
+   "roteiro": "Bom dia, doutor. Estou com uma dor nas costas, na região lombar, há uns cinco dias. Começou depois que carreguei umas caixas pesadas na mudança.",
+   "wer": 0.04
+  },
+  {
+   "turno": 3,
+   "papel": "M",
+   "inicio_s": 13.389999999999999,
+   "fim_s": 16.509999999999998,
+   "transcricao": "Adorece para a perna, formigamento, fraqueza.",
+   "roteiro": "A dor desce para a perna? Formigamento, fraqueza?",
+   "wer": 0.375
+  },
+  {
+   "turno": 4,
+   "papel": "P",
+   "inicio_s": 17.189999999999998,
+   "fim_s": 26.709999999999997,
+   "transcricao": "Não só fica nas costas. Pior é quando eu abaixo, mas melhora com o repouso. Tomei dipirona, 500 miligramas, 2 vezes ao dia e ajudou um pouco.",
+   "roteiro": "Não, fica só nas costas. Piora quando eu abaixo, mas melhora com repouso. Tomei dipirona 500 miligramas duas vezes ao dia e ajudou um pouco.",
+   "wer": 0.2
+  },
+  {
+   "turno": 5,
+   "papel": "M",
+   "inicio_s": 27.349999999999998,
+   "fim_s": 30.869999999999997,
+   "transcricao": "Febre, perda de peso, alguma alteração paulinar?",
+   "roteiro": "Febre, perda de peso, alguma alteração para urinar?",
+   "wer": 0.25
+  },
+  {
+   "turno": 6,
+   "papel": "P",
+   "inicio_s": 31.91,
+   "fim_s": 36.91,
+   "transcricao": "Nada disso. Estou dormindo bem e comendo normal. É só essa dor chata mesmo.",
+   "roteiro": "Nada disso. Estou dormindo bem e comendo normal. É só essa dor chata mesmo.",
+   "wer": 0.0
+  },
+  {
+   "turno": 7,
+   "papel": "M",
+   "inicio_s": 38.15,
+   "fim_s": 48.669999999999995,
+   "transcricao": "Pelo exame, parece uma distensão muscular. Vamos manter a dipirona, fazer compressa morna e alongamentos leves. Se a dor descer para a perna ou aparecer fraqueza, o senhor volta antes.",
+   "roteiro": "Pelo exame, parece uma distensão muscular. Vamos manter a dipirona, fazer compressa morna e alongamentos leves. Se a dor descer para a perna ou aparecer fraqueza, o senhor volta antes.",
+   "wer": 0.0
+  },
+  {
+   "turno": 8,
+   "papel": "P",
+   "inicio_s": 49.349999999999994,
+   "fim_s": 51.07,
+   "transcricao": "Combinado, doutor, obrigado.",
+   "roteiro": "Combinado, doutor. Obrigado.",
+   "wer": 0.0
+  }
+ ],
+ "wer": {
+  "palavras_roteiro": 122,
+  "substituições": 6,
+  "remoções": 3,
+  "inserções": 2,
+  "WER": 0.09016393442622951
+ },
+ "entidades_paciente": [
+  {
+   "texto": "doutor",
+   "categoria": "HealthcareProfession",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 9,
+   "tamanho": 6,
+   "confianca": 0.79,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "dor nas costas",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Back Pain",
+   "offset": 31,
+   "tamanho": 14,
+   "confianca": 0.89,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0004604"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005113"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00483"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1015824"
+    },
+    {
+     "fonte": "CCS",
+     "id": "13.3.3.6"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000001662"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "093"
+    },
+    {
+     "fonte": "CSP",
+     "id": "2056-6005"
+    },
+    {
+     "fonte": "CST",
+     "id": "PAIN BACK"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U000327"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0003418"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "M54.9"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "M54"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "M54.9"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "724.5"
+    },
+    {
+     "fonte": "ICF",
+     "id": "b28013"
+    },
+    {
+     "fonte": "ICF-CY",
+     "id": "b28013"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU059603"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "L02003"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U000475"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85010795"
+    },
+    {
+     "fonte": "LNC",
+     "id": "MTHU020857"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10003988"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10003988"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10003988"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "917"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "157"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D001416"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D001416"
+    },
+    {
+     "fonte": "MTH",
+     "id": "093"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C41830"
+    },
+    {
+     "fonte": "NOC",
+     "id": "251023"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU009307"
+    },
+    {
+     "fonte": "PSY",
+     "id": "05275"
+    },
+    {
+     "fonte": "RCD",
+     "id": "XM1GI"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-82600"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "D1-23760"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "161891005"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0717"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0717"
+    }
+   ]
+  },
+  {
+   "texto": "região lombar",
+   "categoria": "BodyStructure",
+   "subcategoria": null,
+   "normalizado": "Lumbar Region",
+   "offset": 50,
+   "tamanho": 13,
+   "confianca": 0.89,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0024090"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1003669"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000007559"
+    },
+    {
+     "fonte": "FMA",
+     "id": "61681"
+    },
+    {
+     "fonte": "HL7V2.5",
+     "id": "LUMBA"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LA22230-9"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D008161"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D008161"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C34004"
+    },
+    {
+     "fonte": "RCD",
+     "id": "7NB2b"
+    },
+    {
+     "fonte": "SNM",
+     "id": "T-Y1300"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "T-D2300"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "52612000"
+    },
+    {
+     "fonte": "UWDA",
+     "id": "61681"
+    }
+   ]
+  },
+  {
+   "texto": "5 dias",
+   "categoria": "Time",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 72,
+   "tamanho": 6,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "costas",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Back",
+   "offset": 16,
+   "tamanho": 6,
+   "confianca": 0.56,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0004600"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000016999"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1005152"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000001660"
+    },
+    {
+     "fonte": "CSP",
+     "id": "0468-3141"
+    },
+    {
+     "fonte": "CST",
+     "id": "BODY/BACK"
+    },
+    {
+     "fonte": "FMA",
+     "id": "25056"
+    },
+    {
+     "fonte": "HL7V2.5",
+     "id": "BACK"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U000474"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85010785"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP7046-8"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D001415"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D001415"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C32481"
+    },
+    {
+     "fonte": "PSY",
+     "id": "05270"
+    },
+    {
+     "fonte": "RCD",
+     "id": "Xa8T6"
+    },
+    {
+     "fonte": "SNM",
+     "id": "T-Y1100"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "T-D2100"
+    },
+    {
+     "fonte": "UWDA",
+     "id": "25056"
+    }
+   ]
+  },
+  {
+   "texto": "Pior",
+   "categoria": "Course",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 24,
+   "tamanho": 4,
+   "confianca": 0.65,
+   "assercao": {
+    "certeza": null,
+    "condicionalidade": "conditional",
+    "associacao": null
+   },
+   "fontes": []
+  },
+  {
+   "texto": "melhora",
+   "categoria": "Course",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 53,
+   "tamanho": 7,
+   "confianca": 0.94,
+   "assercao": {
+    "certeza": null,
+    "condicionalidade": "conditional",
+    "associacao": null
+   },
+   "fontes": []
+  },
+  {
+   "texto": "dipirona",
+   "categoria": "MedicationName",
+   "subcategoria": null,
+   "normalizado": "dipyrone",
+   "offset": 82,
+   "tamanho": 8,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0012586"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000003996"
+    },
+    {
+     "fonte": "DRUGBANK",
+     "id": "DB04817"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U001414"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85038244"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP62274-3"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D004177"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D004177"
+    },
+    {
+     "fonte": "MTHSPL",
+     "id": "6429L0L52Y"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C65435"
+    },
+    {
+     "fonte": "NDDF",
+     "id": "001609"
+    },
+    {
+     "fonte": "RXNORM",
+     "id": "3523"
+    },
+    {
+     "fonte": "SNM",
+     "id": "E-7758"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "C-60185"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "22165008"
+    }
+   ]
+  },
+  {
+   "texto": "500 miligramas",
+   "categoria": "Dosage",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 92,
+   "tamanho": 14,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "2 vezes ao dia",
+   "categoria": "Frequency",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 108,
+   "tamanho": 14,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "dormindo bem",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 18,
+   "tamanho": 12,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "comendo normal",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 33,
+   "tamanho": 14,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "dor chata",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 59,
+   "tamanho": 9,
+   "confianca": 0.73,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "doutor",
+   "categoria": "HealthcareProfession",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 11,
+   "tamanho": 6,
+   "confianca": 0.68,
+   "assercao": null,
+   "fontes": []
+  }
+ ],
+ "avaliacao_entidades": {
+  "turnos do paciente": {
+   "entidades": 8,
+   "corretas": 6,
+   "itens": 4,
+   "achados": 4,
+   "precisão": 0.75,
+   "recall": 1.0,
+   "faltaram": [],
+   "sobraram": [
+    "comendo normal",
+    "costas"
+   ]
+  },
+  "consulta inteira (pares M+P)": {
+   "entidades": 19,
+   "corretas": 15,
+   "itens": 11,
+   "achados": 10,
+   "precisão": 0.7894736842105263,
+   "recall": 0.9090909090909091,
+   "faltaram": [
+    "alteração urinária"
+   ],
+   "sobraram": [
+    "alteração paulinar",
+    "comendo normal",
+    "costas",
+    "exame"
+   ]
+  }
+ },
+ "negacao": [
+  {
+   "item": "irradiação para a perna",
+   "entidade": null,
+   "negado": "—"
+  },
+  {
+   "item": "formigamento",
+   "entidade": "formigamento",
+   "negado": "não"
+  },
+  {
+   "item": "fraqueza",
+   "entidade": "fraqueza",
+   "negado": "não"
+  },
+  {
+   "item": "febre",
+   "entidade": "Febre",
+   "negado": "não"
+  },
+  {
+   "item": "perda de peso",
+   "entidade": "perda de peso",
+   "negado": "não"
+  },
+  {
+   "item": "alteração urinária",
+   "entidade": null,
+   "negado": "—"
+  }
+ ],
+ "sentimento": {
+  "geral": {
+   "texto": "Bom dia, doutor. Estou com uma dor nas costas, na região lombar, há uns 5 dias. Começou depois que carreguei umas caixas pesadas da mudança. Não só fica nas costas. Pior é quando eu abaixo, mas melhora com o repouso. Tomei dipirona, 500 miligramas, 2 vezes ao dia e ajudou um pouco. Nada disso. Estou dormindo bem e comendo normal. É só essa dor chata mesmo. Combinado, doutor, obrigado.",
+   "sentimento": "mixed",
+   "positivo": 0.44,
+   "neutro": 0.06,
+   "negativo": 0.5
+  },
+  "por_turno": [
+   {
+    "texto": "Bom dia, doutor. Estou com uma dor nas costas, na região lombar, há uns 5 dias. Começou depois que carreguei umas caixas pesadas da mudança.",
+    "sentimento": "mixed",
+    "positivo": 0.33,
+    "neutro": 0.0,
+    "negativo": 0.66
+   },
+   {
+    "texto": "Não só fica nas costas. Pior é quando eu abaixo, mas melhora com o repouso. Tomei dipirona, 500 miligramas, 2 vezes ao dia e ajudou um pouco.",
+    "sentimento": "mixed",
+    "positivo": 0.38,
+    "neutro": 0.12,
+    "negativo": 0.5
+   },
+   {
+    "texto": "Nada disso. Estou dormindo bem e comendo normal. É só essa dor chata mesmo.",
+    "sentimento": "mixed",
+    "positivo": 0.49,
+    "neutro": 0.01,
+    "negativo": 0.5
+   },
+   {
+    "texto": "Combinado, doutor, obrigado.",
+    "sentimento": "positive",
+    "positivo": 1.0,
+    "neutro": 0.0,
+    "negativo": 0.0
+   }
+  ],
+  "esperado": "neutro ou levemente positivo",
+  "confere": false
+ },
+ "medidas_vocais": {
+  "paciente": {
+   "turnos": 4,
+   "dur_fala_s": 23.840062500000002,
+   "taxa_silabas_s": 5.32716724211608,
+   "prop_pausas": 0.10150980099150327,
+   "pausa_media_s": 0.3025,
+   "f0_var_st": 3.1507273124120756,
+   "f0_mediana_hz": 116.62729958924757,
+   "intensidade_db": 50.040948493034236
+  },
+  "por_turno": [
+   {
+    "inicio_s": 4.67,
+    "fim_s": 12.51,
+    "dur_fala_s": 7.81,
+    "silabas": 43,
+    "taxa_silabas_s": 5.505761843790013,
+    "prop_pausas": 0.06658130601792574,
+    "pausa_media_s": 0.26,
+    "n_pausas": 2,
+    "soma_pausas_s": 0.52,
+    "f0_var_st": 2.680637398497893
+   },
+   {
+    "inicio_s": 17.189999999999998,
+    "fim_s": 26.709999999999997,
+    "dur_fala_s": 9.4100625,
+    "silabas": 49,
+    "taxa_silabas_s": 5.207191769448928,
+    "prop_pausas": 0.11477075736744573,
+    "pausa_media_s": 0.35999999999999993,
+    "n_pausas": 3,
+    "soma_pausas_s": 1.0799999999999998,
+    "f0_var_st": 2.95337208288199
+   },
+   {
+    "inicio_s": 31.91,
+    "fim_s": 36.91,
+    "dur_fala_s": 5.0,
+    "silabas": 25,
+    "taxa_silabas_s": 5.0,
+    "prop_pausas": 0.164,
+    "pausa_media_s": 0.2733333333333334,
+    "n_pausas": 3,
+    "soma_pausas_s": 0.8200000000000001,
+    "f0_var_st": 3.7231539830725175
+   },
+   {
+    "inicio_s": 49.349999999999994,
+    "fim_s": 51.07,
+    "dur_fala_s": 1.62,
+    "silabas": 10,
+    "taxa_silabas_s": 6.172839506172839,
+    "prop_pausas": 0.0,
+    "pausa_media_s": 0.0,
+    "n_pausas": 0,
+    "soma_pausas_s": 0.0,
+    "f0_var_st": 4.070793540255787
+   }
+  ],
+  "referencia": "média de consulta_02_dispneia_normal, consulta_03_fadiga_normal (outro texto, voz normal)",
+  "comparacao": {
+   "medidas": {
+    "taxa_silabas_s": {
+     "valor": 5.32716724211608,
+     "referência": 5.642982259988074,
+     "diferença_%": -5.596597744269018,
+     "fora_do_limiar": false
+    },
+    "prop_pausas": {
+     "valor": 0.10150980099150327,
+     "referência": 0.06390224358974358,
+     "diferença_%": 58.85170111272237,
+     "fora_do_limiar": false
+    },
+    "pausa_media_s": {
+     "valor": 0.3025,
+     "referência": 0.2703333333333333,
+     "diferença_%": 11.898890258939586,
+     "fora_do_limiar": false
+    },
+    "f0_var_st": {
+     "valor": 3.1507273124120756,
+     "referência": 3.076068286125357,
+     "diferença_%": 2.4270926176596612,
+     "fora_do_limiar": false
+    },
+    "f0_mediana_hz": {
+     "valor": 116.62729958924757,
+     "referência": 133.30489671524225,
+     "diferença_%": -12.51086609490448,
+     "fora_do_limiar": null
+    },
+    "intensidade_db": {
+     "valor": 50.040948493034236,
+     "referência": 54.139847205265184,
+     "diferença_dB": -4.098898712230948,
+     "fora_do_limiar": null
+    }
+   },
+   "alterado": false,
+   "motivos": []
+  },
+  "modelo_torgo": {
+   "p_media": 0.18620722973917533,
+   "p_turnos": [
+    0.1820462813764576,
+    0.25598523699425485,
+    0.25048495802424925,
+    0.05631244256173978
+   ]
+  }
+ },
+ "alertas": {
+  "nível": "nenhum",
+  "disparos": [],
+  "reforço vocal": null
+ },
+ "alerta_esperado": "nenhum",
+ "alerta_confere": true,
+ "conceitos_paciente": [
+  {
+   "texto": "doutor",
+   "categoria": "HealthcareProfession",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "dor nas costas",
+   "categoria": "SymptomOrSign",
+   "cui": "C0004604",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": [
+    "C0024090"
+   ]
+  },
+  {
+   "texto": "região lombar",
+   "categoria": "BodyStructure",
+   "cui": "C0024090",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "5 dias",
+   "categoria": "Time",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "costas",
+   "categoria": "SymptomOrSign",
+   "cui": "C0004600",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Pior",
+   "categoria": "Course",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "melhora",
+   "categoria": "Course",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "dipirona",
+   "categoria": "MedicationName",
+   "cui": "C0012586",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "500 miligramas",
+   "categoria": "Dosage",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "2 vezes ao dia",
+   "categoria": "Frequency",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "dormindo bem",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "comendo normal",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "dor chata",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "doutor",
+   "categoria": "HealthcareProfession",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  }
+ ]
+}

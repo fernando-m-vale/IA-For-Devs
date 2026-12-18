@@ -1,0 +1,7 @@
+gravação,esperado,geral,neg,neu,pos,por turno,confere
+consulta_01_controle,neutro ou levemente positivo,mixed,0.5,0.06,0.44,mix mix mix pos,não
+consulta_02_dispneia,negativo (medo),negative,0.91,0.09,0.0,neg neg neu neg,sim
+consulta_02_dispneia_normal,negativo (medo),negative,0.89,0.11,0.0,neg neg neu neg,sim
+consulta_03_fadiga,negativo,negative,0.97,0.03,0.0,neg neg neu neu,sim
+consulta_03_fadiga_normal,negativo,mixed,0.74,0.07,0.19,neg neg neu pos,não
+consulta_04_dor_toracica,muito negativo (medo e ansiedade),negative,0.99,0.01,0.0,neg neg neg,sim

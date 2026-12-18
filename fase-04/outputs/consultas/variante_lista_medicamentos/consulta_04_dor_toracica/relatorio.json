@@ -1,0 +1,1882 @@
+{
+ "gravacao": "consulta_04_dor_toracica",
+ "consulta": 4,
+ "duracao_s": 30.8,
+ "aviso": "Consulta encenada: o autor leu os dois papéis a partir de um roteiro. Demonstração do pipeline, sem valor clínico.",
+ "transcricao": [
+  {
+   "turno": 1,
+   "papel": "M",
+   "inicio_s": 1.3099999999999998,
+   "fim_s": 2.79,
+   "transcricao": "O que o senhor está sentindo?",
+   "roteiro": "O que o senhor está sentindo?",
+   "wer": 0.0
+  },
+  {
+   "turno": 2,
+   "papel": "P",
+   "inicio_s": 3.71,
+   "fim_s": 10.629999999999999,
+   "transcricao": "Doutor começou com uma dor forte no peito e faz 40 minutos uma pressão como se tivesse um peso em cima. Está indo para o braço esquerdo e para o queixo.",
+   "roteiro": "Doutor, começou uma dor forte no peito faz uns quarenta minutos, uma pressão, como se tivesse um peso em cima. E está indo para o braço esquerdo e para o queixo.",
+   "wer": 0.12903225806451613
+  },
+  {
+   "turno": 3,
+   "papel": "M",
+   "inicio_s": 11.549999999999999,
+   "fim_s": 13.27,
+   "transcricao": "Está suando, falta de ar.",
+   "roteiro": "Está suando? Falta de ar?",
+   "wer": 0.0
+  },
+  {
+   "turno": 4,
+   "papel": "P",
+   "inicio_s": 13.59,
+   "fim_s": 23.709999999999997,
+   "transcricao": "Está sendo frio, um pouco de falta de ar, sim. Também sinto enjoo e tenho diabetes. Uso metformina. 850 miligramas, às vezes ao dia toma AS 100 miligramas.",
+   "roteiro": "Estou suando frio, e um pouco de falta de ar, sim. Também senti enjoo. Eu tenho diabetes, uso metformina oitocentos e cinquenta miligramas duas vezes ao dia, e tomo AAS cem miligramas.",
+   "wer": 0.3
+  },
+  {
+   "turno": 5,
+   "papel": "M",
+   "inicio_s": 24.759999999999998,
+   "fim_s": 27.08,
+   "transcricao": "Vamos fazer um eletrocardiograma agora mesmo.",
+   "roteiro": "Vamos fazer um eletrocardiograma agora mesmo.",
+   "wer": 0.0
+  },
+  {
+   "turno": 6,
+   "papel": "P",
+   "inicio_s": 27.79,
+   "fim_s": 30.709999999999997,
+   "transcricao": "Dr enfarte, meu pai morreu de farto. Eu estou muito nervoso.",
+   "roteiro": "Doutor, é infarto? Meu pai morreu de infarto. Eu estou muito nervoso.",
+   "wer": 0.3333333333333333
+  }
+ ],
+ "wer": {
+  "palavras_roteiro": 90,
+  "substituições": 13,
+  "remoções": 3,
+  "inserções": 1,
+  "WER": 0.18888888888888888
+ },
+ "entidades_paciente": [
+  {
+   "texto": "dor",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Pain",
+   "offset": 23,
+   "tamanho": 3,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0030193"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000002779"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00754"
+    },
+    {
+     "fonte": "CCC",
+     "id": "Q63.0"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "0035760"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000009185"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "548"
+    },
+    {
+     "fonte": "CPM",
+     "id": "65336"
+    },
+    {
+     "fonte": "CSP",
+     "id": "2683-4824"
+    },
+    {
+     "fonte": "CST",
+     "id": "PAIN"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0012531"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "R52.9"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "R52.9"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R52"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "338-338.99"
+    },
+    {
+     "fonte": "ICF",
+     "id": "b280-b289"
+    },
+    {
+     "fonte": "ICF-CY",
+     "id": "b280-b289"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "22253000"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU059479"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "A29020"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U003436"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85096617"
+    },
+    {
+     "fonte": "LNC",
+     "id": "MTHU029813"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10033371"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10033371"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10033371"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "283263"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "351"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D010146"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D010146"
+    },
+    {
+     "fonte": "MTH",
+     "id": "306"
+    },
+    {
+     "fonte": "MTHICD9",
+     "id": "780.96"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "01394"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C3303"
+    },
+    {
+     "fonte": "NOC",
+     "id": "120638"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU033713"
+    },
+    {
+     "fonte": "OMS",
+     "id": "24"
+    },
+    {
+     "fonte": "PCDS",
+     "id": "PRB_17010.03"
+    },
+    {
+     "fonte": "PDQ",
+     "id": "CDR0000041399"
+    },
+    {
+     "fonte": "PNDS",
+     "id": "NP.405"
+    },
+    {
+     "fonte": "PSY",
+     "id": "36150"
+    },
+    {
+     "fonte": "RCD",
+     "id": "Xa07F"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-82600"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-A2600"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "22253000"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0730"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0730"
+    }
+   ]
+  },
+  {
+   "texto": "forte",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 27,
+   "tamanho": 5,
+   "confianca": 0.86,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "peito",
+   "categoria": "BodyStructure",
+   "subcategoria": null,
+   "normalizado": "Chest",
+   "offset": 36,
+   "tamanho": 5,
+   "confianca": 0.9,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0817096"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000007432"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1007001"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000049411"
+    },
+    {
+     "fonte": "CSP",
+     "id": "0468-8763"
+    },
+    {
+     "fonte": "CST",
+     "id": "BODY/THOR"
+    },
+    {
+     "fonte": "FMA",
+     "id": "9576"
+    },
+    {
+     "fonte": "HL7V2.5",
+     "id": "CHES"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U006352"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85023136"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP7138-3"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D013909"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D013909"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C25389"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU000077"
+    },
+    {
+     "fonte": "PSY",
+     "id": "52960"
+    },
+    {
+     "fonte": "RCD",
+     "id": "Xa8T5"
+    },
+    {
+     "fonte": "SNM",
+     "id": "T-Y2100"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "T-D3000"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "51185008"
+    },
+    {
+     "fonte": "UWDA",
+     "id": "9576"
+    }
+   ]
+  },
+  {
+   "texto": "40 minutos",
+   "categoria": "Time",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 48,
+   "tamanho": 10,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "pressão",
+   "categoria": "TreatmentName",
+   "subcategoria": null,
+   "normalizado": "Pressure - physical agent",
+   "offset": 63,
+   "tamanho": 7,
+   "confianca": 0.62,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0033095"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000000998"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000010098"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U003822"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85106531"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP73147-8"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D011312"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D011312"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C25195"
+    },
+    {
+     "fonte": "RCD",
+     "id": "Xa0xV"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "279046003"
+    }
+   ]
+  },
+  {
+   "texto": "peso em cima",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 90,
+   "tamanho": 12,
+   "confianca": 0.83,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "braço",
+   "categoria": "BodyStructure",
+   "subcategoria": null,
+   "normalizado": "Upper arm",
+   "offset": 121,
+   "tamanho": 5,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0446516"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000017006"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000035650"
+    },
+    {
+     "fonte": "FMA",
+     "id": "24890"
+    },
+    {
+     "fonte": "HL7V2.5",
+     "id": "ARM"
+    },
+    {
+     "fonte": "ICF",
+     "id": "s73009"
+    },
+    {
+     "fonte": "ICF-CY",
+     "id": "s73009"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U000354"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85007224"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP7033-6"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D001132"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D001132"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C32141"
+    },
+    {
+     "fonte": "PSY",
+     "id": "03730"
+    },
+    {
+     "fonte": "RCD",
+     "id": "Xa8Sr"
+    },
+    {
+     "fonte": "SNM",
+     "id": "T-Y8200"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "T-D8200"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "40983000"
+    },
+    {
+     "fonte": "UWDA",
+     "id": "24890"
+    }
+   ]
+  },
+  {
+   "texto": "esquerdo",
+   "categoria": "Direction",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 127,
+   "tamanho": 8,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "frio",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Feels cold",
+   "offset": 11,
+   "tamanho": 4,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0812387"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000049141"
+    },
+    {
+     "fonte": "CST",
+     "id": "CHILLS"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0033850"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10009871"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10009871"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10009871"
+    },
+    {
+     "fonte": "RCD",
+     "id": "X76Do"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-03230"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-03230"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "427733005"
+    }
+   ]
+  },
+  {
+   "texto": "pouco",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 20,
+   "tamanho": 5,
+   "confianca": 0.73,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "falta de ar",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Dyspnea",
+   "offset": 29,
+   "tamanho": 11,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0013404"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005442"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00182"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1015304"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000004216"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "266"
+    },
+    {
+     "fonte": "CSP",
+     "id": "2596-2296"
+    },
+    {
+     "fonte": "CST",
+     "id": "DYSPNEA"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U001014"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0002094"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10AE",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10AMAE",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R06.02"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "786.05"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "267036007"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "R02"
+    },
+    {
+     "fonte": "ICPC2EENG",
+     "id": "R02"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU024507"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "R02007"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "R02"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U001486"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85040344"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP115812-2"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10013968"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10013968"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10013968"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "115876"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "3077"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D004417"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D004417"
+    },
+    {
+     "fonte": "MTH",
+     "id": "U000486"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00495"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C2998"
+    },
+    {
+     "fonte": "NOC",
+     "id": "042109"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU037132"
+    },
+    {
+     "fonte": "PDQ",
+     "id": "CDR0000598319"
+    },
+    {
+     "fonte": "PSY",
+     "id": "15680"
+    },
+    {
+     "fonte": "RCD",
+     "id": "XE0qq"
+    },
+    {
+     "fonte": "RCDAE",
+     "id": "XE0qq"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-75040"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-20040"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "267036007"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0514"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0514"
+    }
+   ]
+  },
+  {
+   "texto": "enjoo",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Nausea",
+   "offset": 60,
+   "tamanho": 5,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0027497"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005505"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00280"
+    },
+    {
+     "fonte": "CCC",
+     "id": "B04.1"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1014479"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000008525"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "508"
+    },
+    {
+     "fonte": "CSP",
+     "id": "1249-7728"
+    },
+    {
+     "fonte": "CST",
+     "id": "NAUSEA"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U002745"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0002018"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R11.0"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "422587007"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "D09"
+    },
+    {
+     "fonte": "ICPC2EENG",
+     "id": "D09"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU049523"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "D09002"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "D09"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U003135"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85090324"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP36327-2"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10028813"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "411"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D009325"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D009325"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00134"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C3258"
+    },
+    {
+     "fonte": "NOC",
+     "id": "040016"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU002455"
+    },
+    {
+     "fonte": "PSY",
+     "id": "33080"
+    },
+    {
+     "fonte": "RCD",
+     "id": "X75qw"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-61560"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-52760"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "422587007"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0308"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0308"
+    }
+   ]
+  },
+  {
+   "texto": "diabetes",
+   "categoria": "Diagnosis",
+   "subcategoria": null,
+   "normalizado": "Diabetes Mellitus",
+   "offset": 74,
+   "tamanho": 8,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0011849"
+    },
+    {
+     "fonte": "AIR",
+     "id": "DIABT"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005999"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00008"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1018264"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000003834"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "230"
+    },
+    {
+     "fonte": "CSP",
+     "id": "0862-6160"
+    },
+    {
+     "fonte": "CST",
+     "id": "DIABETES MELL"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U000960"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0000819"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "E10-E14.9"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "E10-E14.9"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "E08-E13"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "250"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "T90"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "T90002"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "T90"
+    },
+    {
+     "fonte": "LNC",
+     "id": "MTHU020781"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10012601"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10012601"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10012601"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "30479"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "4"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D003920"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D003920"
+    },
+    {
+     "fonte": "MTH",
+     "id": "U000263"
+    },
+    {
+     "fonte": "MTHICD9",
+     "id": "250.0"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00385"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C2985"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU036798"
+    },
+    {
+     "fonte": "PDQ",
+     "id": "CDR0000685852"
+    },
+    {
+     "fonte": "PSY",
+     "id": "13970"
+    },
+    {
+     "fonte": "QMR",
+     "id": "R0121582"
+    },
+    {
+     "fonte": "RCD",
+     "id": "C10.."
+    },
+    {
+     "fonte": "SNM",
+     "id": "D-2381"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "DB-61000"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "73211009"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0371"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0371"
+    }
+   ]
+  },
+  {
+   "texto": "metformina",
+   "categoria": "MedicationName",
+   "subcategoria": null,
+   "normalizado": "metformin",
+   "offset": 88,
+   "tamanho": 10,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0025598"
+    },
+    {
+     "fonte": "ATC",
+     "id": "A10BA02"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000008019"
+    },
+    {
+     "fonte": "CSP",
+     "id": "4007-0083"
+    },
+    {
+     "fonte": "DRUGBANK",
+     "id": "DB00331"
+    },
+    {
+     "fonte": "GS",
+     "id": "4442"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh2007006278"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP33332-5"
+    },
+    {
+     "fonte": "MMSL",
+     "id": "d03807"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D008687"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D008687"
+    },
+    {
+     "fonte": "MTHSPL",
+     "id": "9100L32L2N"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C61612"
+    },
+    {
+     "fonte": "NDDF",
+     "id": "004534"
+    },
+    {
+     "fonte": "RCD",
+     "id": "x01Li"
+    },
+    {
+     "fonte": "RXNORM",
+     "id": "6809"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "372567009"
+    },
+    {
+     "fonte": "VANDF",
+     "id": "4023979"
+    }
+   ]
+  },
+  {
+   "texto": "850 miligramas",
+   "categoria": "Dosage",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 100,
+   "tamanho": 14,
+   "confianca": 0.93,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "às vezes ao dia",
+   "categoria": "Frequency",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 116,
+   "tamanho": 15,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "100 miligramas",
+   "categoria": "Dosage",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 140,
+   "tamanho": 14,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "pai",
+   "categoria": "FamilyRelation",
+   "subcategoria": null,
+   "normalizado": "Father (person)",
+   "offset": 16,
+   "tamanho": 3,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0015671"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000007055"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "0056872"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000004913"
+    },
+    {
+     "fonte": "CSP",
+     "id": "1124-5492"
+    },
+    {
+     "fonte": "HL7V3.0",
+     "id": "FTH"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U001738"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85047451"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LA10416-8"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D005220"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D005220"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C25174"
+    },
+    {
+     "fonte": "PSY",
+     "id": "19390"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "S-10130"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "66839005"
+    }
+   ]
+  },
+  {
+   "texto": "morreu",
+   "categoria": "Diagnosis",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 20,
+   "tamanho": 6,
+   "confianca": 0.97,
+   "assercao": {
+    "certeza": null,
+    "condicionalidade": null,
+    "associacao": "other"
+   },
+   "fontes": []
+  },
+  {
+   "texto": "farto",
+   "categoria": "Diagnosis",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 30,
+   "tamanho": 5,
+   "confianca": 0.97,
+   "assercao": {
+    "certeza": null,
+    "condicionalidade": null,
+    "associacao": "other"
+   },
+   "fontes": []
+  },
+  {
+   "texto": "muito",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 46,
+   "tamanho": 5,
+   "confianca": 0.56,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "nervoso",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Nervousness",
+   "offset": 52,
+   "tamanho": 7,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0027769"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000003354"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000008609"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "U000473"
+    },
+    {
+     "fonte": "CST",
+     "id": "NERVOUSNESS"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "R45.0"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "R45.0"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R45.0"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "799.21"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU052291"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "P01015"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LA16658-9"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10029216"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10029216"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10029216"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D001007"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D001007"
+    },
+    {
+     "fonte": "MTH",
+     "id": "U001710"
+    },
+    {
+     "fonte": "MTHICD9",
+     "id": "799.21"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "01345"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C74532"
+    },
+    {
+     "fonte": "NOC",
+     "id": "211303"
+    },
+    {
+     "fonte": "PSY",
+     "id": "33560"
+    },
+    {
+     "fonte": "RCD",
+     "id": "XE0ra"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-90130"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-92510"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0188"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0188"
+    }
+   ]
+  }
+ ],
+ "avaliacao_entidades": {
+  "turnos do paciente": {
+   "entidades": 13,
+   "corretas": 8,
+   "itens": 12,
+   "achados": 8,
+   "precisão": 0.6153846153846154,
+   "recall": 0.6666666666666666,
+   "faltaram": [
+    "sudorese fria",
+    "infarto (pai)",
+    "2× ao dia",
+    "AAS"
+   ],
+   "sobraram": [
+    "farto",
+    "frio",
+    "morreu",
+    "nervoso",
+    "às vezes ao dia"
+   ]
+  },
+  "consulta inteira (pares M+P)": {
+   "entidades": 16,
+   "corretas": 11,
+   "itens": 13,
+   "achados": 10,
+   "precisão": 0.6875,
+   "recall": 0.7692307692307693,
+   "faltaram": [
+    "infarto (pai)",
+    "2× ao dia",
+    "AAS"
+   ],
+   "sobraram": [
+    "farto",
+    "frio",
+    "morreu",
+    "nervoso",
+    "às vezes ao dia"
+   ]
+  }
+ },
+ "negacao": [],
+ "sentimento": {
+  "geral": {
+   "texto": "Doutor começou com uma dor forte no peito e faz 40 minutos uma pressão como se tivesse um peso em cima. Está indo para o braço esquerdo e para o queixo. Está sendo frio, um pouco de falta de ar, sim. Também sinto enjoo e tenho diabetes. Uso metformina. 850 miligramas, às vezes ao dia toma AS 100 miligramas. Dr enfarte, meu pai morreu de farto. Eu estou muito nervoso.",
+   "sentimento": "negative",
+   "positivo": 0.0,
+   "neutro": 0.02,
+   "negativo": 0.98
+  },
+  "por_turno": [
+   {
+    "texto": "Doutor começou com uma dor forte no peito e faz 40 minutos uma pressão como se tivesse um peso em cima. Está indo para o braço esquerdo e para o queixo.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.0,
+    "negativo": 1.0
+   },
+   {
+    "texto": "Está sendo frio, um pouco de falta de ar, sim. Também sinto enjoo e tenho diabetes. Uso metformina. 850 miligramas, às vezes ao dia toma AS 100 miligramas.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.17,
+    "negativo": 0.83
+   },
+   {
+    "texto": "Dr enfarte, meu pai morreu de farto. Eu estou muito nervoso.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.01,
+    "negativo": 0.99
+   }
+  ],
+  "esperado": "muito negativo (medo e ansiedade)",
+  "confere": true
+ },
+ "medidas_vocais": {
+  "paciente": {
+   "turnos": 3,
+   "dur_fala_s": 19.779937500000003,
+   "taxa_silabas_s": 6.7239848457559575,
+   "prop_pausas": 0.06774541122791718,
+   "pausa_media_s": 0.335,
+   "f0_var_st": 2.540559895841417,
+   "f0_mediana_hz": 124.33246058338699,
+   "intensidade_db": 55.76620530224345
+  },
+  "por_turno": [
+   {
+    "inicio_s": 3.71,
+    "fim_s": 10.629999999999999,
+    "dur_fala_s": 6.8999375,
+    "silabas": 56,
+    "taxa_silabas_s": 8.116015543619055,
+    "prop_pausas": 0.0,
+    "pausa_media_s": 0.0,
+    "n_pausas": 0,
+    "soma_pausas_s": 0.0,
+    "f0_var_st": 3.2513958438756196
+   },
+   {
+    "inicio_s": 13.59,
+    "fim_s": 23.709999999999997,
+    "dur_fala_s": 10.03,
+    "silabas": 58,
+    "taxa_silabas_s": 5.782652043868395,
+    "prop_pausas": 0.13359920239282155,
+    "pausa_media_s": 0.335,
+    "n_pausas": 4,
+    "soma_pausas_s": 1.34,
+    "f0_var_st": 1.6674706353280546
+   },
+   {
+    "inicio_s": 27.79,
+    "fim_s": 30.709999999999997,
+    "dur_fala_s": 2.85,
+    "silabas": 19,
+    "taxa_silabas_s": 6.666666666666666,
+    "prop_pausas": 0.0,
+    "pausa_media_s": 0.0,
+    "n_pausas": 0,
+    "soma_pausas_s": 0.0,
+    "f0_var_st": 2.270418629249506
+   }
+  ],
+  "referencia": "média de consulta_01_controle, consulta_02_dispneia_normal, consulta_03_fadiga_normal (outro texto, voz normal)",
+  "comparacao": {
+   "medidas": {
+    "taxa_silabas_s": {
+     "valor": 6.7239848457559575,
+     "referência": 5.537710587364077,
+     "diferença_%": 21.421745316534157,
+     "fora_do_limiar": true
+    },
+    "prop_pausas": {
+     "valor": 0.06774541122791718,
+     "referência": 0.07643809605699682,
+     "diferença_%": -11.372189101358384,
+     "fora_do_limiar": false
+    },
+    "pausa_media_s": {
+     "valor": 0.335,
+     "referência": 0.28105555555555556,
+     "diferença_%": 19.193516505238193,
+     "fora_do_limiar": false
+    },
+    "f0_var_st": {
+     "valor": 2.540559895841417,
+     "referência": 3.1009546282209297,
+     "diferença_%": -18.07168435421516,
+     "fora_do_limiar": false
+    },
+    "f0_mediana_hz": {
+     "valor": 124.33246058338699,
+     "referência": 127.74569767324402,
+     "diferença_%": -2.6718998385273425,
+     "fora_do_limiar": null
+    },
+    "intensidade_db": {
+     "valor": 55.76620530224345,
+     "referência": 52.77354763452153,
+     "diferença_dB": 2.9926576677219217,
+     "fora_do_limiar": null
+    }
+   },
+   "alterado": false,
+   "motivos": [
+    "taxa de fala 21% maior"
+   ]
+  },
+  "modelo_torgo": {
+   "p_media": 0.07597458382316091,
+   "p_turnos": [
+    0.008327815096514408,
+    0.17620667573712157,
+    0.04338926063584677
+   ]
+  }
+ },
+ "alertas": {
+  "nível": "urgente",
+  "disparos": [
+   {
+    "nível": "urgente",
+    "regra": "dor torácica com irradiação ou sudorese",
+    "motivo": "dor torácica (dor + local: peito); irradiação: braço"
+   }
+  ],
+  "reforço vocal": null
+ },
+ "alerta_esperado": "urgente",
+ "alerta_confere": true,
+ "conceitos_paciente": [
+  {
+   "texto": "dor",
+   "categoria": "SymptomOrSign",
+   "cui": "C0030193",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": [
+    "C0817096"
+   ]
+  },
+  {
+   "texto": "forte",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "peito",
+   "categoria": "BodyStructure",
+   "cui": "C0817096",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "40 minutos",
+   "categoria": "Time",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "pressão",
+   "categoria": "TreatmentName",
+   "cui": "C0033095",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "peso em cima",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "braço",
+   "categoria": "BodyStructure",
+   "cui": "C0446516",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "esquerdo",
+   "categoria": "Direction",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "frio",
+   "categoria": "SymptomOrSign",
+   "cui": "C0812387",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "pouco",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "falta de ar",
+   "categoria": "SymptomOrSign",
+   "cui": "C0013404",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "enjoo",
+   "categoria": "SymptomOrSign",
+   "cui": "C0027497",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "diabetes",
+   "categoria": "Diagnosis",
+   "cui": "C0011849",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "metformina",
+   "categoria": "MedicationName",
+   "cui": "C0025598",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "850 miligramas",
+   "categoria": "Dosage",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "às vezes ao dia",
+   "categoria": "Frequency",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "100 miligramas",
+   "categoria": "Dosage",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "pai",
+   "categoria": "FamilyRelation",
+   "cui": "C0015671",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "morreu",
+   "categoria": "Diagnosis",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "farto",
+   "categoria": "Diagnosis",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "muito",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "nervoso",
+   "categoria": "SymptomOrSign",
+   "cui": "C0027769",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  }
+ ]
+}

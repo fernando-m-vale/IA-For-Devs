@@ -1,0 +1,9 @@
+gravação,item,entidade,negado
+consulta_01_controle,irradiação para a perna,,—
+consulta_01_controle,formigamento,formigamento,não
+consulta_01_controle,fraqueza,fraqueza,não
+consulta_01_controle,febre,Febre,não
+consulta_01_controle,perda de peso,perda de peso,não
+consulta_01_controle,alteração urinária,,—
+consulta_02_dispneia,dor no peito (negada),Dor no,sim
+consulta_02_dispneia_normal,dor no peito (negada),Dor,não

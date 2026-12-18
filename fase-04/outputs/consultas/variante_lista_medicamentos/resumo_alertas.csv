@@ -1,0 +1,7 @@
+gravação,esperado,nível,regras,reforço vocal,confere
+consulta_01_controle,nenhum,nenhum,—,—,sim
+consulta_02_dispneia,alerta,alerta,dispneia + febre: dispneia (falta de ar) e febre (febre) relatadas pelo paciente,sinal vocal alterado vs. referência: taxa de fala 33% menor; proporção de pausas 0.22 vs 0.05; pausa média 0.39 vs 0.25,sim
+consulta_02_dispneia_normal,alerta,alerta,dispneia + febre: dispneia (falta de ar) e febre (febre) relatadas pelo paciente,—,sim
+consulta_03_fadiga,alerta,alerta,"possível cardiotoxicidade (Fase 3): inchadas, meio acelerado em uso de trastuzumabe",sinal vocal alterado vs. referência: taxa de fala 37% menor; proporção de pausas 0.18 vs 0.08; pausa média 0.51 vs 0.29,sim
+consulta_03_fadiga_normal,alerta,nenhum,—,—,não
+consulta_04_dor_toracica,urgente,urgente,dor torácica com irradiação ou sudorese: dor torácica (dor + local: peito); irradiação: braço,—,sim

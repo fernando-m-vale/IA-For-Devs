@@ -1,0 +1,1319 @@
+{
+ "gravacao": "consulta_02_dispneia",
+ "consulta": 2,
+ "duracao_s": 57.1,
+ "aviso": "Consulta encenada: o autor leu os dois papéis a partir de um roteiro. Demonstração do pipeline, sem valor clínico.",
+ "transcricao": [
+  {
+   "turno": 1,
+   "papel": "M",
+   "inicio_s": 1.3299999999999998,
+   "fim_s": 4.569999999999999,
+   "transcricao": "Boa tarde, o senhor parece cansado ou o que está acontecendo?",
+   "roteiro": "Boa tarde. O senhor parece cansado. O que está acontecendo?",
+   "wer": 0.1
+  },
+  {
+   "turno": 2,
+   "papel": "P",
+   "inicio_s": 5.35,
+   "fim_s": 16.189999999999998,
+   "transcricao": "Doutor. Por falta de ar. Há 3 dias. Piorou muito ontem à noite. Não consigo subir nem um lance de escadas.",
+   "roteiro": "Doutor, estou com falta de ar há três dias. Piorou muito ontem à noite. Não consigo subir nem um lance de escada.",
+   "wer": 0.13636363636363635
+  },
+  {
+   "turno": 3,
+   "papel": "M",
+   "inicio_s": 17.58,
+   "fim_s": 19.18,
+   "transcricao": "Tem tosse, dor no peito.",
+   "roteiro": "Tem tosse? Dor no peito?",
+   "wer": 0.0
+  },
+  {
+   "turno": 4,
+   "papel": "P",
+   "inicio_s": 20.15,
+   "fim_s": 30.43,
+   "transcricao": "Tosse seca bastante. Dor no peito, não. Mas sinto um aperto quando respiro fundo. E tive febre ontem. 38 e meia.",
+   "roteiro": "Tosse seca, bastante. Dor no peito não, mas sinto um aperto quando respiro fundo. E tive febre ontem, trinta e oito e meio.",
+   "wer": 0.047619047619047616
+  },
+  {
+   "turno": 5,
+   "papel": "M",
+   "inicio_s": 31.68,
+   "fim_s": 33.16,
+   "transcricao": "O senhor usa algum remédio?",
+   "roteiro": "O senhor usa algum remédio?",
+   "wer": 0.0
+  },
+  {
+   "turno": 6,
+   "papel": "P",
+   "inicio_s": 34.059999999999995,
+   "fim_s": 45.35,
+   "transcricao": "Os losartana. 50 miligramas. Para pressão? E o médico tinha passado. Sabotamol. Mas não está adiantando.",
+   "roteiro": "Uso losartana cinquenta miligramas para pressão. E o médico tinha passado salbutamol, mas não está adiantando.",
+   "wer": 0.125
+  },
+  {
+   "turno": 7,
+   "papel": "M",
+   "inicio_s": 47.62,
+   "fim_s": 51.739999999999995,
+   "transcricao": "Vou medir sua saturação agora pode ser necessário fazer um raio x ou Torres.",
+   "roteiro": "Vou medir sua saturação agora. Pode ser necessário fazer um raio-x do tórax.",
+   "wer": 0.14285714285714285
+  },
+  {
+   "turno": 8,
+   "papel": "P",
+   "inicio_s": 53.36,
+   "fim_s": 56.55,
+   "transcricao": "Estou com medo, doutor. Nunca fiquei assim.",
+   "roteiro": "Estou com medo, doutor. Nunca fiquei assim.",
+   "wer": 0.0
+  }
+ ],
+ "wer": {
+  "palavras_roteiro": 100,
+  "substituições": 7,
+  "remoções": 1,
+  "inserções": 1,
+  "WER": 0.09
+ },
+ "entidades_paciente": [
+  {
+   "texto": "falta de ar",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Dyspnea",
+   "offset": 12,
+   "tamanho": 11,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0013404"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000005442"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00182"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1015304"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000004216"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "266"
+    },
+    {
+     "fonte": "CSP",
+     "id": "2596-2296"
+    },
+    {
+     "fonte": "CST",
+     "id": "DYSPNEA"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U001014"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0002094"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10AE",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10AMAE",
+     "id": "R06.0"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R06.02"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "786.05"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "267036007"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "R02"
+    },
+    {
+     "fonte": "ICPC2EENG",
+     "id": "R02"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU024507"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "R02007"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "R02"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U001486"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85040344"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP115812-2"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10013968"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10013968"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10013968"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "115876"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "3077"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D004417"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D004417"
+    },
+    {
+     "fonte": "MTH",
+     "id": "U000486"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "00495"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C2998"
+    },
+    {
+     "fonte": "NOC",
+     "id": "042109"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU037132"
+    },
+    {
+     "fonte": "PDQ",
+     "id": "CDR0000598319"
+    },
+    {
+     "fonte": "PSY",
+     "id": "15680"
+    },
+    {
+     "fonte": "RCD",
+     "id": "XE0qq"
+    },
+    {
+     "fonte": "RCDAE",
+     "id": "XE0qq"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-75040"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-20040"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "267036007"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0514"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0514"
+    }
+   ]
+  },
+  {
+   "texto": "Há 3 dias",
+   "categoria": "Time",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 25,
+   "tamanho": 9,
+   "confianca": 0.93,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "Piorou",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 36,
+   "tamanho": 6,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "muito",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 43,
+   "tamanho": 5,
+   "confianca": 0.73,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "ontem à noite",
+   "categoria": "Time",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 49,
+   "tamanho": 13,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "Tosse seca",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Dry cough",
+   "offset": 0,
+   "tamanho": 10,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0850149"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1015608"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000024155"
+    },
+    {
+     "fonte": "CST",
+     "id": "COUGH INC"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U000881"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0031246"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "R05006"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10013773"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10011229"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10011229"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "254"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C173623"
+    },
+    {
+     "fonte": "NOC",
+     "id": "040825"
+    },
+    {
+     "fonte": "RCD",
+     "id": "1712."
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-24116"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "11833005"
+    }
+   ]
+  },
+  {
+   "texto": "bastante",
+   "categoria": "ConditionQualifier",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 11,
+   "tamanho": 8,
+   "confianca": 0.61,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "Dor no",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 21,
+   "tamanho": 6,
+   "confianca": 0.87,
+   "assercao": {
+    "certeza": "negative",
+    "condicionalidade": null,
+    "associacao": null
+   },
+   "fontes": []
+  },
+  {
+   "texto": "peito",
+   "categoria": "BodyStructure",
+   "subcategoria": null,
+   "normalizado": "Chest",
+   "offset": 28,
+   "tamanho": 5,
+   "confianca": 0.67,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0817096"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000007432"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1007001"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000049411"
+    },
+    {
+     "fonte": "CSP",
+     "id": "0468-8763"
+    },
+    {
+     "fonte": "CST",
+     "id": "BODY/THOR"
+    },
+    {
+     "fonte": "FMA",
+     "id": "9576"
+    },
+    {
+     "fonte": "HL7V2.5",
+     "id": "CHES"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U006352"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85023136"
+    },
+    {
+     "fonte": "LNC",
+     "id": "LP7138-3"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D013909"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D013909"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C25389"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU000077"
+    },
+    {
+     "fonte": "PSY",
+     "id": "52960"
+    },
+    {
+     "fonte": "RCD",
+     "id": "Xa8T5"
+    },
+    {
+     "fonte": "SNM",
+     "id": "T-Y2100"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "T-D3000"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "51185008"
+    },
+    {
+     "fonte": "UWDA",
+     "id": "9576"
+    }
+   ]
+  },
+  {
+   "texto": "aperto",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 53,
+   "tamanho": 6,
+   "confianca": 0.97,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "febre",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": "Fever",
+   "offset": 89,
+   "tamanho": 5,
+   "confianca": 0.98,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0015967"
+    },
+    {
+     "fonte": "AIR",
+     "id": "FEVER"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000004396"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00751"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "1017166"
+    },
+    {
+     "fonte": "CCSR_ICD10CM",
+     "id": "SYM002"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000005010"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "300"
+    },
+    {
+     "fonte": "CSP",
+     "id": "2871-4310"
+    },
+    {
+     "fonte": "CST",
+     "id": "FEVER"
+    },
+    {
+     "fonte": "DXP",
+     "id": "U001483"
+    },
+    {
+     "fonte": "GO",
+     "id": "GO:0001660"
+    },
+    {
+     "fonte": "HPO",
+     "id": "HP:0001945"
+    },
+    {
+     "fonte": "ICD10",
+     "id": "R50.9"
+    },
+    {
+     "fonte": "ICD10AM",
+     "id": "R50.9"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "R50.9"
+    },
+    {
+     "fonte": "ICD9CM",
+     "id": "780.60"
+    },
+    {
+     "fonte": "ICNP",
+     "id": "50177009"
+    },
+    {
+     "fonte": "ICPC",
+     "id": "A03"
+    },
+    {
+     "fonte": "ICPC2EENG",
+     "id": "A03"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU041751"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "A03002"
+    },
+    {
+     "fonte": "ICPCPOR",
+     "id": "A03"
+    },
+    {
+     "fonte": "LCH",
+     "id": "U001776"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85047994"
+    },
+    {
+     "fonte": "LNC",
+     "id": "MTHU013518"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10005911"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10037660"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10037660"
+    },
+    {
+     "fonte": "MEDCIN",
+     "id": "6005"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "511"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D005334"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D005334"
+    },
+    {
+     "fonte": "MTHICD9",
+     "id": "780.60"
+    },
+    {
+     "fonte": "NANDA-I",
+     "id": "01128"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C3038"
+    },
+    {
+     "fonte": "NOC",
+     "id": "070307"
+    },
+    {
+     "fonte": "OMIM",
+     "id": "MTHU005439"
+    },
+    {
+     "fonte": "OMS",
+     "id": "50.03"
+    },
+    {
+     "fonte": "PCDS",
+     "id": "PRB_11020.02"
+    },
+    {
+     "fonte": "PDQ",
+     "id": "CDR0000775882"
+    },
+    {
+     "fonte": "PSY",
+     "id": "19660"
+    },
+    {
+     "fonte": "QMR",
+     "id": "Q0200115"
+    },
+    {
+     "fonte": "RCD",
+     "id": "X76Df"
+    },
+    {
+     "fonte": "SNM",
+     "id": "F-03003"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "F-03003"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "386661006"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0725"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0725"
+    }
+   ]
+  },
+  {
+   "texto": "ontem",
+   "categoria": "Time",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 95,
+   "tamanho": 5,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "38",
+   "categoria": "MeasurementValue",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 102,
+   "tamanho": 2,
+   "confianca": 0.76,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "losartana",
+   "categoria": "MedicationName",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 3,
+   "tamanho": 9,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "50 miligramas",
+   "categoria": "Dosage",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 14,
+   "tamanho": 13,
+   "confianca": 0.99,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "médico",
+   "categoria": "HealthcareProfession",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 47,
+   "tamanho": 6,
+   "confianca": 0.58,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "tinha",
+   "categoria": "Diagnosis",
+   "subcategoria": null,
+   "normalizado": "Tinea",
+   "offset": 54,
+   "tamanho": 5,
+   "confianca": 1.0,
+   "assercao": null,
+   "fontes": [
+    {
+     "fonte": "UMLS",
+     "id": "C0040247"
+    },
+    {
+     "fonte": "AOD",
+     "id": "0000023181"
+    },
+    {
+     "fonte": "BI",
+     "id": "BI00616"
+    },
+    {
+     "fonte": "CCPSS",
+     "id": "0006114"
+    },
+    {
+     "fonte": "CHV",
+     "id": "0000012299"
+    },
+    {
+     "fonte": "COSTAR",
+     "id": "736"
+    },
+    {
+     "fonte": "CSP",
+     "id": "1988-5318"
+    },
+    {
+     "fonte": "ICD10CM",
+     "id": "B35.9"
+    },
+    {
+     "fonte": "ICPC2ICD10ENG",
+     "id": "MTHU074268"
+    },
+    {
+     "fonte": "ICPC2P",
+     "id": "S74009"
+    },
+    {
+     "fonte": "LCH_NW",
+     "id": "sh85114145"
+    },
+    {
+     "fonte": "MDR",
+     "id": "10060889"
+    },
+    {
+     "fonte": "MDRBPO",
+     "id": "10060889"
+    },
+    {
+     "fonte": "MDRPOR",
+     "id": "10060889"
+    },
+    {
+     "fonte": "MEDLINEPLUS",
+     "id": "1228"
+    },
+    {
+     "fonte": "MSH",
+     "id": "D014005"
+    },
+    {
+     "fonte": "MSHPOR",
+     "id": "D014005"
+    },
+    {
+     "fonte": "MTH",
+     "id": "737"
+    },
+    {
+     "fonte": "MTHICD9",
+     "id": "110.9"
+    },
+    {
+     "fonte": "NCI",
+     "id": "C112181"
+    },
+    {
+     "fonte": "RCD",
+     "id": "XE0S9"
+    },
+    {
+     "fonte": "SNM",
+     "id": "D-0575"
+    },
+    {
+     "fonte": "SNMI",
+     "id": "DE-45000"
+    },
+    {
+     "fonte": "SNOMEDCT_US",
+     "id": "47382004"
+    },
+    {
+     "fonte": "WHO",
+     "id": "0009"
+    },
+    {
+     "fonte": "WHOPOR",
+     "id": "0009"
+    }
+   ]
+  },
+  {
+   "texto": "Sabotamol",
+   "categoria": "MedicationName",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 69,
+   "tamanho": 9,
+   "confianca": 0.95,
+   "assercao": null,
+   "fontes": []
+  },
+  {
+   "texto": "adiantando",
+   "categoria": "SymptomOrSign",
+   "subcategoria": null,
+   "normalizado": null,
+   "offset": 93,
+   "tamanho": 10,
+   "confianca": 0.58,
+   "assercao": {
+    "certeza": "negative",
+    "condicionalidade": null,
+    "associacao": null
+   },
+   "fontes": []
+  }
+ ],
+ "avaliacao_entidades": {
+  "turnos do paciente": {
+   "entidades": 11,
+   "corretas": 7,
+   "itens": 9,
+   "achados": 7,
+   "precisão": 0.6363636363636364,
+   "recall": 0.7777777777777778,
+   "faltaram": [
+    "salbutamol",
+    "hipertensão (\"pressão\")"
+   ],
+   "sobraram": [
+    "Piorou",
+    "Sabotamol",
+    "adiantando",
+    "tinha"
+   ]
+  },
+  "consulta inteira (pares M+P)": {
+   "entidades": 18,
+   "corretas": 11,
+   "itens": 11,
+   "achados": 9,
+   "precisão": 0.6111111111111112,
+   "recall": 0.8181818181818182,
+   "faltaram": [
+    "salbutamol",
+    "hipertensão (\"pressão\")"
+   ],
+   "sobraram": [
+    "Piorou",
+    "Sabotamol",
+    "Torres",
+    "adiantando",
+    "cansado",
+    "medir",
+    "tinha"
+   ]
+  }
+ },
+ "negacao": [
+  {
+   "item": "dor no peito (negada)",
+   "entidade": "Dor no",
+   "negado": "sim"
+  }
+ ],
+ "sentimento": {
+  "geral": {
+   "texto": "Doutor. Por falta de ar. Há 3 dias. Piorou muito ontem à noite. Não consigo subir nem um lance de escadas. Tosse seca bastante. Dor no peito, não. Mas sinto um aperto quando respiro fundo. E tive febre ontem. 38 e meia. Os losartana. 50 miligramas. Para pressão? E o médico tinha passado. Sabotamol. Mas não está adiantando. Estou com medo, doutor. Nunca fiquei assim.",
+   "sentimento": "negative",
+   "positivo": 0.0,
+   "neutro": 0.09,
+   "negativo": 0.91
+  },
+  "por_turno": [
+   {
+    "texto": "Doutor. Por falta de ar. Há 3 dias. Piorou muito ontem à noite. Não consigo subir nem um lance de escadas.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.2,
+    "negativo": 0.8
+   },
+   {
+    "texto": "Tosse seca bastante. Dor no peito, não. Mas sinto um aperto quando respiro fundo. E tive febre ontem. 38 e meia.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.01,
+    "negativo": 0.98
+   },
+   {
+    "texto": "Os losartana. 50 miligramas. Para pressão? E o médico tinha passado. Sabotamol. Mas não está adiantando.",
+    "sentimento": "neutral",
+    "positivo": 0.02,
+    "neutro": 0.94,
+    "negativo": 0.04
+   },
+   {
+    "texto": "Estou com medo, doutor. Nunca fiquei assim.",
+    "sentimento": "negative",
+    "positivo": 0.0,
+    "neutro": 0.01,
+    "negativo": 0.99
+   }
+  ],
+  "esperado": "negativo (medo)",
+  "confere": true
+ },
+ "medidas_vocais": {
+  "paciente": {
+   "turnos": 4,
+   "dur_fala_s": 35.5199375,
+   "taxa_silabas_s": 3.4909971336520513,
+   "prop_pausas": 0.22043957706851258,
+   "pausa_media_s": 0.3915,
+   "f0_var_st": 2.4571416979773453,
+   "f0_mediana_hz": 114.74135750593798,
+   "intensidade_db": 44.38606934326639
+  },
+  "por_turno": [
+   {
+    "inicio_s": 5.35,
+    "fim_s": 16.189999999999998,
+    "dur_fala_s": 10.8399375,
+    "silabas": 33,
+    "taxa_silabas_s": 3.0442979952605818,
+    "prop_pausas": 0.22509354874047938,
+    "pausa_media_s": 0.4066666666666667,
+    "n_pausas": 6,
+    "soma_pausas_s": 2.44,
+    "f0_var_st": 2.5889313481983494
+   },
+   {
+    "inicio_s": 20.15,
+    "fim_s": 30.43,
+    "dur_fala_s": 10.28,
+    "silabas": 40,
+    "taxa_silabas_s": 3.891050583657588,
+    "prop_pausas": 0.17315175097276264,
+    "pausa_media_s": 0.29666666666666663,
+    "n_pausas": 6,
+    "soma_pausas_s": 1.7799999999999998,
+    "f0_var_st": 2.141899401774812
+   },
+   {
+    "inicio_s": 34.059999999999995,
+    "fim_s": 45.35,
+    "dur_fala_s": 11.22,
+    "silabas": 38,
+    "taxa_silabas_s": 3.3868092691622103,
+    "prop_pausas": 0.24509803921568626,
+    "pausa_media_s": 0.4583333333333333,
+    "n_pausas": 6,
+    "soma_pausas_s": 2.75,
+    "f0_var_st": 2.131383979143978
+   },
+   {
+    "inicio_s": 53.36,
+    "fim_s": 56.55,
+    "dur_fala_s": 3.18,
+    "silabas": 13,
+    "taxa_silabas_s": 4.088050314465408,
+    "prop_pausas": 0.27044025157232704,
+    "pausa_media_s": 0.43000000000000005,
+    "n_pausas": 2,
+    "soma_pausas_s": 0.8600000000000001,
+    "f0_var_st": 3.642369522424116
+   }
+  ],
+  "referencia": "consulta_02_dispneia_normal (mesmo texto, voz normal)",
+  "comparacao": {
+   "medidas": {
+    "taxa_silabas_s": {
+     "valor": 3.4909971336520513,
+     "referência": 5.248397435897436,
+     "diferença_%": -33.48451262904184,
+     "fora_do_limiar": true
+    },
+    "prop_pausas": {
+     "valor": 0.22043957706851258,
+     "referência": 0.05088141025641025,
+     "diferença_%": 333.241877451187,
+     "fora_do_limiar": true
+    },
+    "pausa_media_s": {
+     "valor": 0.3915,
+     "referência": 0.25399999999999995,
+     "diferença_%": 54.133858267716576,
+     "fora_do_limiar": true
+    },
+    "f0_var_st": {
+     "valor": 2.4571416979773453,
+     "referência": 2.8805294651312012,
+     "diferença_%": -14.69826197853427,
+     "fora_do_limiar": false
+    },
+    "f0_mediana_hz": {
+     "valor": 114.74135750593798,
+     "referência": 127.28896254415044,
+     "diferença_%": -9.857575069684687,
+     "fora_do_limiar": null
+    },
+    "intensidade_db": {
+     "valor": 44.38606934326639,
+     "referência": 54.84633332243327,
+     "diferença_dB": -10.460263979166875,
+     "fora_do_limiar": null
+    }
+   },
+   "alterado": true,
+   "motivos": [
+    "taxa de fala 33% menor",
+    "proporção de pausas 0.22 vs 0.05",
+    "pausa média 0.39 vs 0.25"
+   ]
+  },
+  "modelo_torgo": {
+   "p_media": 0.6679324620962189,
+   "p_turnos": [
+    0.7957693758293974,
+    0.5860549495342352,
+    0.7574904726868321,
+    0.5324150503344112
+   ]
+  }
+ },
+ "alertas": {
+  "nível": "alerta",
+  "disparos": [
+   {
+    "nível": "alerta",
+    "regra": "dispneia + febre",
+    "motivo": "dispneia (falta de ar) e febre (febre) relatadas pelo paciente"
+   }
+  ],
+  "reforço vocal": "sinal vocal alterado vs. referência: taxa de fala 33% menor; proporção de pausas 0.22 vs 0.05; pausa média 0.39 vs 0.25"
+ },
+ "alerta_esperado": "alerta",
+ "alerta_confere": true,
+ "conceitos_paciente": [
+  {
+   "texto": "falta de ar",
+   "categoria": "SymptomOrSign",
+   "cui": "C0013404",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Há 3 dias",
+   "categoria": "Time",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Piorou",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "muito",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "ontem à noite",
+   "categoria": "Time",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Tosse seca",
+   "categoria": "SymptomOrSign",
+   "cui": "C0850149",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "bastante",
+   "categoria": "ConditionQualifier",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Dor no",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": true,
+   "sitios": [
+    "C0817096"
+   ]
+  },
+  {
+   "texto": "peito",
+   "categoria": "BodyStructure",
+   "cui": "C0817096",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "aperto",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "febre",
+   "categoria": "SymptomOrSign",
+   "cui": "C0015967",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "ontem",
+   "categoria": "Time",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "38",
+   "categoria": "MeasurementValue",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "losartana",
+   "categoria": "MedicationName",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "50 miligramas",
+   "categoria": "Dosage",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "médico",
+   "categoria": "HealthcareProfession",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "tinha",
+   "categoria": "Diagnosis",
+   "cui": "C0040247",
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "Sabotamol",
+   "categoria": "MedicationName",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": false,
+   "sitios": []
+  },
+  {
+   "texto": "adiantando",
+   "categoria": "SymptomOrSign",
+   "cui": null,
+   "origem": "TA4H",
+   "negado": true,
+   "sitios": []
+  }
+ ]
+}

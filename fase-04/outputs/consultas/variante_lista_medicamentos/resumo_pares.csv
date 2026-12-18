@@ -1,0 +1,13 @@
+par,medida,alterada,normal,diferença
+consulta_02_dispneia,taxa de fala,3.4909971336520513,5.248397435897436,-33%
+consulta_02_dispneia,proporção de pausas,0.22043957706851258,0.05088141025641025,+333%
+consulta_02_dispneia,pausa média,0.3915,0.25399999999999995,+54%
+consulta_02_dispneia,variação de F0,2.4571416979773453,2.8805294651312012,-15%
+consulta_02_dispneia,"F0 mediana (Hz, extra)",114.74135750593798,127.28896254415044,-10%
+consulta_02_dispneia,"intensidade (dB, extra)",44.38606934326639,54.84633332243327,-10.5 dB
+consulta_03_fadiga,taxa de fala,3.8078639713824383,6.037567084078712,-37%
+consulta_03_fadiga,proporção de pausas,0.17838378142860806,0.07692307692307693,+132%
+consulta_03_fadiga,pausa média,0.5075,0.2866666666666667,+77%
+consulta_03_fadiga,variação de F0,3.0501573789037693,3.2716071071195127,-7%
+consulta_03_fadiga,"F0 mediana (Hz, extra)",104.58558523467019,139.32083088633408,-25%
+consulta_03_fadiga,"intensidade (dB, extra)",44.364907499963834,53.4333610880971,-9.1 dB

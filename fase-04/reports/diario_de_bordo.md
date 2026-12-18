@@ -1014,3 +1014,243 @@ proporção de pausas, duração média das pausas e variação de F0 em semiton
 - LOSO sem o falante de teste no treino.
 
 Total do projeto: 26 testes passando.
+
+### 3.9 Consultas gravadas: pipeline de áudio (18/12/2026)
+
+Scripts `src/consultas.py` (pipeline, regras e relatórios) e `src/consultas_azure.py` (chamadas ao
+Azure, com cache). Testes em `tests/test_consultas.py`. Roteiros e gabarito em
+`reports/roteiros_consultas.md`; resumo em `outputs/consultas/resumo.md`, relatórios por gravação
+em `outputs/consultas/<gravação>/relatorio.{json,md}`.
+
+**Origem das gravações:**
+
+- O autor gravou as 6 consultas encenadas, lendo **os dois papéis** (médico e paciente).
+- Não há separação de falantes, e nem faria sentido: é a mesma voz.
+- A voz do autor foi enviada ao Azure (Speech to Text) **com o seu consentimento**.
+- Os áudios ficam em `data/raw/consultas/`, fora do git, assim como os WAV convertidos e as
+  respostas brutas do Azure (cache em `data/processed/consultas/`).
+- As transcrições entram nos relatórios: são a leitura de um roteiro fictício.
+- As chaves vêm só do `.env`. Em erro, o código mostra o código e a mensagem do serviço, com as
+  chaves mascaradas.
+
+**Etapas:**
+
+1. **Conversão:** `.m4a` → WAV 16 kHz mono com PyAV (dependência nova `av`, que dispensa o
+   ffmpeg no sistema).
+2. **Speech to Text pt-BR:** reconhecimento contínuo, saída detalhada, timestamps por palavra.
+3. **Turnos:** a transcrição é alinhada ao roteiro com alinhamento de Levenshtein sobre palavras
+   normalizadas: minúsculas, sem pontuação, sem as anotações `[respira]` e com números por extenso
+   viram algarismos ("oitocentos e cinquenta" = "850", "três" = "3").
+   - Cada palavra transcrita herda o turno da palavra do roteiro com que foi alinhada; as
+     inserções herdam o turno anterior.
+   - As palavras com tempo (forma léxica) dão as janelas de áudio do paciente.
+   - O texto de exibição, com pontuação e algarismos, dá o texto de cada turno.
+4. **Text Analytics for Health (pt):**
+   - nos turnos do paciente;
+   - em pares pergunta do médico + resposta do paciente, para avaliar a negação e os itens ditos
+     pelo médico.
+5. **Sentimento (pt-BR):** por turno do paciente e geral (os turnos do paciente juntos).
+6. **Medidas acústicas só nas janelas do paciente:** as 4 do modelo do TORGO, com o mesmo
+   detector de fala (ruído de fundo estimado na gravação inteira) e sílabas por grupos vocálicos
+   em português. A intensidade e a F0 mediana entram como extras, porque o gabarito as menciona.
+7. **Alertas por regra sobre conceitos UMLS** e relatório por gravação.
+
+### 3.10 Transcrição: WER contra o roteiro
+
+| Gravação | Duração | WER | WER do paciente |
+|---|---|---|---|
+| 01 controle | 52 s | 9,0% | 9,0% |
+| 02 dispneia | 57 s | 9,0% | 9,1% |
+| 02 dispneia normal | 44 s | 8,0% | 10,6% |
+| 03 fadiga | 58 s | 12,7% | 13,5% |
+| 03 fadiga normal | 43 s | 10,0% | 9,5% |
+| 04 dor torácica | 31 s | 20,0% | 24,7% |
+
+A voz alterada quase não piora a transcrição (9,0% × 8,0%; 12,7% × 10,0%). A consulta 4, lida
+rápida e atropelada, é a pior.
+
+O que realmente importa são os **nomes de medicamento**: 5 de 7 saíram errados.
+
+| Roteiro | Transcrição |
+|---|---|
+| trastuzumabe | "zamab", "tusababi" |
+| ondansetrona | "dancetrona" |
+| metformina | "mediformina" |
+| AAS | "AS" |
+| salbutamol | "Sabotamol" |
+
+Outros erros com efeito clínico:
+
+- "Estou suando frio" → "Está sendo frio";
+- "infarto" → "enfarte" e "farto".
+
+### 3.11 Entidades (TA4H) contra o gabarito
+
+O que o TA4H devolve em português:
+
+- **Normaliza para UMLS** os termos clínicos: falta de ar → C0013404, febre, tosse seca,
+  metformina, trastuzumabe, diabetes.
+- **Não normaliza** as expressões coloquiais: "suando frio", "coração meio acelerado",
+  "inchadas", "peso em cima".
+- **Normaliza errado** o "AAS", que vira "AASS protein".
+- **"Dor no peito"** vem como Pain + local do corpo Chest, ligados por uma relação, e não como o
+  conceito "dor torácica".
+
+Precisão e recall, sem e com a lista de medicamentos (seção 3.14). O escopo `paciente` cobre só
+os turnos do paciente e os itens ditos por ele.
+
+| Gravação | Precisão (paciente) | Recall (paciente) | Recall (consulta inteira) |
+|---|---|---|---|
+| 01 controle | 0,75 | 1,00 | 0,91 |
+| 02 dispneia | 0,64 → 0,73 | 0,78 → 0,89 | 0,82 → 0,91 |
+| 03 fadiga | 0,62 | 0,75 | 0,73 → 0,82 |
+| 04 dor torácica | 0,54 → 0,62 | 0,58 → 0,67 | 0,69 → 0,77 |
+
+- **O que faltou:** quase sempre o efeito de um erro de transcrição (ondansetrona, AAS, sudorese,
+  infarto) ou uma expressão vaga ("quando o enjoo vem", que deveria ser "se necessário").
+- **O que sobrou** (baixa a precisão): "dormindo bem", "comendo normal" e "Está bem", marcados
+  como sintomas, além de qualificadores.
+- **Gabarito:** acrescentei itens que estão no roteiro mas não na lista do gabarito (distensão
+  muscular, hipertensão via "pressão", saturação, raio-x, quimioterapia). Estão marcados no
+  código como `acrescentado=True`, para não punir uma extração correta.
+
+**Negação:**
+
+- Consulta 1, nos pares pergunta-resposta: formigamento, fraqueza, febre e perda de peso são
+  encontrados, mas **nenhum** sai como negado. O "não" vem na resposta ("Não, fica só nas
+  costas", "Nada disso"), e o TA4H só nega dentro da mesma frase. "Irradiação para a perna" e
+  "alteração urinária" (transcrita como "alteração paulinar") nem viram entidade.
+- Consulta 2: "Dor no peito, não" sai negado na versão ofegante. Na versão normal, o Azure pontuou
+  "Dor no peito? Não, mas…", e o TA4H **não** negou. A negação depende da pontuação devolvida pela
+  transcrição.
+- Consequência: as regras usam só os sintomas dos turnos do paciente. Os sintomas perguntados
+  pelo médico ficam fora, porque o TA4H não os marcaria como negados.
+
+### 3.12 Sentimento
+
+| Gravação | Esperado | Geral | neg / neu / pos | Confere |
+|---|---|---|---|---|
+| 01 controle | neutro ou levemente positivo | misto | 0,50 / 0,06 / 0,44 | não |
+| 02 dispneia | negativo | negativo | 0,91 / 0,09 / 0,00 | sim |
+| 03 fadiga | negativo | negativo | 0,97 / 0,03 / 0,00 | sim |
+| 04 dor torácica | muito negativo | negativo | 0,99 / 0,01 / 0,00 | sim |
+
+- Na consulta 1, os três primeiros turnos do paciente saem "mistos", porque relatar dor conta como
+  negativo. Só o "Combinado, doutor. Obrigado." sai positivo.
+- A versão normal da consulta 3 sai mista, porque o último turno ("Só queria voltar a ter um pouco
+  de energia") é lido como positivo.
+- O sentimento mede o tom do texto, não a gravidade: serve de contexto, não de critério de alerta.
+
+### 3.13 Medidas vocais do paciente
+
+**Pares** (mesmo texto, mesmo microfone, voz alterada × normal):
+
+| Medida | 02 dispneia × normal | 03 fadiga × normal |
+|---|---|---|
+| taxa de fala (sílabas/s) | 3,49 × 5,25 (−33%) | 3,81 × 6,04 (−37%) |
+| proporção de pausas | 0,22 × 0,05 (+333%) | 0,18 × 0,08 (+132%) |
+| pausa média (s) | 0,39 × 0,25 (+54%) | 0,51 × 0,29 (+77%) |
+| variação de F0 (semitons) | 2,46 × 2,88 (−15%) | 3,05 × 3,27 (−7%) |
+| F0 mediana (extra) | −10% | −25% |
+| intensidade (extra) | −10,5 dB | −9,1 dB |
+
+- **Dispneia:** como o roteiro previa, mais pausas e fala mais lenta.
+- **Fadiga:** fala mais lenta e voz mais baixa. A variação de F0 ("voz monótona") caiu só 7%,
+  abaixo do limiar de 20%.
+- **Regra de "alterado":** pelo menos 2 das 4 medidas fora do limiar, com limiares definidos
+  antes de rodar:
+  - taxa ±15%;
+  - proporção de pausas ±0,05;
+  - pausa média ±0,10 s;
+  - variação de F0 ±20%.
+
+  Os dois pares saem alterados em 3 medidas.
+- **Gravações sem par:** a referência é a média das outras gravações normais do autor, com outro
+  texto.
+  - A consulta 1 sai sem alteração.
+  - A consulta 4 tem taxa de fala 22% maior (6,8 × 5,5 sílabas/s), mas é só 1 medida, então sai
+    sem alteração.
+  - O tom "mais agudo" do roteiro não apareceu: a F0 ficou 3% abaixo da referência.
+- **Modelo do TORGO** (demonstração): P(disartria) média nos turnos de 0,67 (dispneia) e 0,65
+  (fadiga), contra 0,10–0,23 nas gravações normais e 0,07 na consulta 4. Ele separa "lento e com
+  pausas" de "normal", mas:
+  - foi treinado em inglês, com outra contagem de sílabas;
+  - a fala em português normal fica em 5,2–6,0 sílabas/s (no TORGO típico, 4,7);
+  - o que ele detecta aqui é a alteração encenada, não disartria.
+
+### 3.14 Alertas
+
+As regras operam sobre CUIs:
+
+- **dor torácica** = Pain (C0030193) com local Chest (C0817096) pela relação do TA4H, ou o CUI
+  de dor torácica;
+- **urgente** = dor torácica + irradiação (braço, mandíbula ou queixo na mesma fala) ou sudorese;
+- **alerta** = dispneia (C0013404) + febre (C0015967);
+- **alerta** = palpitação (C0030252) ou edema/inchaço com trastuzumabe (C0728747) em uso;
+- **reforço** = sinal vocal alterado (se não houver outra regra, vira "observação").
+
+Os sintomas vêm só dos turnos do paciente e sem os negados. Os medicamentos em uso vêm de qualquer
+turno: na consulta 3 quem diz "trastuzumabe" é a médica, e a paciente confirma.
+
+Um **complemento local** dá código UMLS só às entidades que o TA4H **detectou** mas não normalizou:
+
+- "suando" → sudorese;
+- "coração acelerado" → palpitação;
+- "inchadas" → inchaço;
+- "queixo";
+- "cansada" → fadiga.
+
+Ele não procura nada no texto livre, e o relatório indica a origem de cada conceito (TA4H ou
+complemento).
+
+| Gravação | Esperado | Sem lista | Com lista de medicamentos | Motivo |
+|---|---|---|---|---|
+| 01 controle | nenhum | **nenhum** | **nenhum** | — |
+| 02 dispneia | alerta | **alerta** | **alerta** | falta de ar + febre; reforço vocal (taxa −33%, pausas 0,22 × 0,05, pausa média 0,39 × 0,25 s) |
+| 03 fadiga | alerta | observação | **alerta** | com lista: "inchadas, meio acelerado em uso de trastuzumabe"; reforço vocal |
+| 04 dor torácica | urgente | **urgente** | **urgente** | dor + local peito; irradiação: braço |
+
+- **Consulta 3 sem lista:** a palpitação e o inchaço foram detectados, mas o Azure transcreveu
+  "trastuzumabe" como "zamab". Sem o medicamento, a regra de cardiotoxicidade não dispara, e sobra
+  só o reforço vocal ("observação").
+- **Variante com lista de frases** (phrase list do Azure Speech): 40 medicamentos comuns, que
+  incluem os 7 dos roteiros. Com ela, trastuzumabe, metformina e salbutamol passam a ser
+  reconhecidos; ondansetrona e AAS continuam errados. O WER cai pouco (por exemplo, 20,0% →
+  18,9% na consulta 4), mas a consulta 3 passa a disparar o alerta.
+
+  A variante é **otimista**, porque a lista contém os nomes certos. Num serviço real, ela viria
+  do formulário do hospital ou da prescrição do paciente (os registros que a Fase 3 já usa).
+  Recomendação: usar a prescrição do paciente como lista de frases.
+- **Consulta 4:** a sudorese se perdeu na transcrição ("Está sendo frio"); a irradiação para o
+  braço bastou para o nível urgente.
+- **Versões `_normal`:** a 02 normal dá alerta pelo texto. A 03 normal não dá alerta em nenhuma
+  das duas versões, porque o trastuzumabe virou "tusababi" até com a lista.
+
+### 3.15 Ressalvas
+
+- **Demonstração, sem valor clínico:** são 4 consultas encenadas, de um único falante que leu um
+  roteiro.
+- **Ajustes feitos depois de olhar os resultados**, como na lição das quedas (seção 2.12):
+  - o complemento "acelerado" com local coração → palpitação;
+  - a variante com lista de medicamentos.
+
+  O resultado principal é o sem lista, e as duas versões estão nos relatórios.
+- **Referências da voz:** as consultas 1 e 4 não têm par, então a referência tem outro texto.
+  Os pares (mesmo texto) são a comparação limpa.
+- **Contagem de sílabas:** a heurística de grupos vocálicos subconta hiatos ("dia" = 1). O
+  efeito é o mesmo nas duas gravações de um par, mas não na comparação com o TORGO.
+- **Regras simples:** não cobrem casos como febre sem dispneia ou dor torácica sem irradiação nem
+  sudorese.
+
+### 3.16 Testes
+
+`tests/test_consultas.py` (14 testes):
+
+- números por extenso, tokens e WER;
+- turnos por alinhamento e sílabas;
+- casamento com o gabarito;
+- regras: dor torácica com irradiação; dor no peito negada; dor sem local peito; dispneia +
+  febre; cardiotoxicidade só com trastuzumabe; sinal vocal sozinho vira "observação";
+- limiares da voz e leitura dos roteiros.
+
+Total do projeto: 40 testes passando.

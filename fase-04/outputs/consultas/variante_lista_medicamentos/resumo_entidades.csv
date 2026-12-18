@@ -1,0 +1,13 @@
+gravação,escopo,entidades,corretas,precisão,itens,achados,recall,faltaram
+consulta_01_controle,paciente,8,6,0.75,4,4,1.0,
+consulta_01_controle,consulta inteira,19,15,0.7894736842105263,11,10,0.9090909090909091,alteração urinária
+consulta_02_dispneia,paciente,11,8,0.7272727272727273,9,8,0.8888888888888888,"hipertensão (""pressão"")"
+consulta_02_dispneia,consulta inteira,18,12,0.6666666666666666,11,10,0.9090909090909091,"hipertensão (""pressão"")"
+consulta_02_dispneia_normal,paciente,11,9,0.8181818181818182,9,9,1.0,
+consulta_02_dispneia_normal,consulta inteira,17,13,0.7647058823529411,11,11,1.0,
+consulta_03_fadiga,paciente,13,8,0.6153846153846154,8,6,0.75,ondansetrona; se necessário
+consulta_03_fadiga,consulta inteira,16,10,0.625,11,9,0.8181818181818182,ondansetrona; se necessário
+consulta_03_fadiga_normal,paciente,16,9,0.5625,8,6,0.75,ondansetrona; se necessário
+consulta_03_fadiga_normal,consulta inteira,18,10,0.5555555555555556,11,8,0.7272727272727273,ondansetrona; se necessário; trastuzumabe
+consulta_04_dor_toracica,paciente,13,8,0.6153846153846154,12,8,0.6666666666666666,sudorese fria; infarto (pai); 2× ao dia; AAS
+consulta_04_dor_toracica,consulta inteira,16,11,0.6875,13,10,0.7692307692307693,infarto (pai); 2× ao dia; AAS

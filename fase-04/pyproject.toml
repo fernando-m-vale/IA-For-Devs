@@ -7,7 +7,7 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["ultralytics (>=8.4.238,<9.0.0)", "opencv-python (>=5.1.0.95,<6.0.0.0)", "pandas (>=3.1.2,<4.0.0)", "numpy (>=2.5.5,<3.0.0)", "scikit-learn (>=1.10.0,<2.0.0)", "librosa (>=1.0.1,<2.0.0)", "praat-parselmouth (>=0.4.7,<0.5.0)", "matplotlib (>=3.11.2,<4.0.0)", "python-dotenv (>=1.2.4,<2.0.0)", "datasets (>=5.2.0,<6.0.0)", "azure-cognitiveservices-speech (>=1.53.1,<2.0.0)", "azure-ai-textanalytics (>=5.4.0,<6.0.0)", "requests (>=2.34.2,<3.0.0)"]
+dependencies = ["ultralytics (>=8.4.238,<9.0.0)", "opencv-python (>=5.1.0.95,<6.0.0.0)", "pandas (>=3.1.2,<4.0.0)", "numpy (>=2.5.5,<3.0.0)", "scikit-learn (>=1.10.0,<2.0.0)", "librosa (>=1.0.1,<2.0.0)", "praat-parselmouth (>=0.4.7,<0.5.0)", "matplotlib (>=3.11.2,<4.0.0)", "python-dotenv (>=1.2.4,<2.0.0)", "datasets (>=5.2.0,<6.0.0)", "azure-cognitiveservices-speech (>=1.53.1,<2.0.0)", "azure-ai-textanalytics (>=5.4.0,<6.0.0)", "requests (>=2.34.2,<3.0.0)", "av (>=19.1.0,<20.0.0)"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

@@ -1,0 +1,36 @@
+{
+ "alertas": [],
+ "estado_final": {
+  "paciente": "D",
+  "t": 44.0,
+  "nivel": "nenhum",
+  "evidencias": [
+   {
+    "id": "fisioterapia",
+    "modalidade": "vídeo",
+    "tipo": "fisioterapia",
+    "nivel": "nenhum",
+    "desde": 20.0,
+    "ate": 44.0,
+    "origem": "Etapa 2 (salvo): previsões calibradas, vídeo PM_000",
+    "resumo": "PM_000: 0 de 2 repetições avaliadas previstas incorretas",
+    "evento": "D-0037",
+    "dados": {}
+   }
+  ],
+  "medicamentos_ativos": [
+   {
+    "drug": "Heparin",
+    "dose": "5000 UNIT",
+    "via": "SC",
+    "inicio": 1.3166666666666667,
+    "fim": 116.31666666666666,
+    "classe": "anticoagulante",
+    "inserida": false,
+    "evento": "D-0001"
+   }
+  ],
+  "regras_ativas": [],
+  "alertas": 0
+ }
+}

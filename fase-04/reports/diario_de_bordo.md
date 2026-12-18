@@ -1492,3 +1492,226 @@ minha, não clínica:
 - casa decimal, mudança ≥ 3x, registro do histórico e exceção da insulina.
 
 Total do projeto: 49 testes passando.
+
+
+## 5. Fusão multimodal e fluxo de alerta (Etapa 5a, 18/12/2026)
+
+Ainda sem interface. Nesta etapa entram:
+
+- um simulador que reproduz uma estadia hora a hora;
+- a fusão das quatro modalidades por paciente;
+- um fluxo de alerta com confirmação e escalonamento, persistido em SQLite.
+
+Os pacientes usados aqui são **composições**: uma estadia real do MIMIC-IV Demo mais gravações e
+vídeos de outras pessoas. Não são pacientes reais.
+
+Arquivos:
+
+- `src/simulador.py`, `src/fusao.py`, `src/fluxo_alerta.py`;
+- `src/confirmar_alerta.py` (CLI separada);
+- `src/pacientes_integrados.py` (escolha das estadias e gabarito);
+- `src/fusao_avaliacao.py`, `src/demo_fluxo.py`;
+- `data/processed/pacientes_integrados.yaml` (versionado, apesar da pasta);
+- saídas em `outputs/fusao/`.
+
+### 5.1 Ajustes da Etapa 4 (PÓS-HOC)
+
+Os dois ajustes foram decididos **depois** de ver os resultados de teste da Etapa 4. Por isso as
+melhoras abaixo são otimistas.
+
+**Prescrições.** Flush e infusão contínua (`IV DRIP`) saem das regras de dose. Função
+`excluida_rx`, em `src/anomalias.py`. Motivo: na amostra revisada, 10 de 25 sinalizações eram
+flush de soro e 5 eram bolsas de infusão.
+
+| Prescrições de teste (3.698) | Avaliadas | Sinalizadas | % |
+|---|---|---|---|
+| antes (Etapa 4) | 3.698 | 137 | 3,7% |
+| depois | 3.292 (406 fora das regras) | 62 | 1,9% das avaliadas (1,7% de todas) |
+
+- Recall dos erros injetados onde a regra continua valendo: 10x 0,84; 0,1x 0,87; 3x 0,64. Antes,
+  sobre todas: 0,85; 0,87; 0,65.
+- Erros injetados em flush ou infusão deixam de ser checados. Por isso o recall sobre todas as
+  prescrições cai para 0,75 / 0,78 / 0,57.
+- Infusões deveriam ser checadas pela taxa (`inputevents`). Isso não foi feito.
+- Tabelas: `outputs/anomalias/prescricoes.md` (seção do ajuste), `prescricoes_antes_depois.csv` e
+  `prescricoes_recall_ajuste.csv`.
+
+**Sinais vitais.** O critério de alerta passa a ser "2 camadas" (estado com pelo menos duas de
+NEWS2, z robusto e Isolation Forest). Uma camada vira "observação". Função `nivel_vitais`.
+
+- Na tabela de teste da Etapa 4, "2 camadas" teve o maior recall acima do acaso (0,39), com 1,10
+  falso alarme por paciente-dia.
+- Escolher olhando o teste é exatamente o que torna o ajuste pós-hoc.
+
+### 5.2 Simulador
+
+`Simulador(paciente, cfg)` produz os eventos em ordem de tempo simulado (t = horas desde a entrada
+na UTI), já passados pelos detectores incrementais da Etapa 4, sem reimplementar nada:
+
+| Modalidade | Fonte | Detector |
+|---|---|---|
+| sinais vitais | `chartevents`, uma por hora | `MonitorVitais` (NEWS2, z, Isolation Forest, `nivel_vitais`) |
+| prescrição | `prescriptions` da internação, mais as inseridas pela composição | `MonitorPrescricoes` (com o ajuste) |
+| consulta | `outputs/consultas/<gravação>/relatorio.json` da Etapa 3 | regras da Etapa 3 (nível + CUIs não negados) |
+| vídeo | `outputs/relatorios/fall-01` (queda) e previsões calibradas do REHAB24-6 (fisioterapia) | Etapa 2 |
+
+- **Prescrições.** As anteriores à UTI entram como histórico (alimentam a regra de 3x, mas não
+  viram evidência). As ativas na entrada aparecem em t = 0.
+- **Consulta.** O resultado fica disponível no fim da gravação, cerca de 1 min depois do início.
+- **`--azure-ao-vivo`.** Roda o pipeline da Etapa 3 de novo (STT, TA4H, sentimento e medidas
+  vocais), com as chaves lidas do `.env`.
+- **Relógio.** `--velocidade` = segundos simulados por segundo real (0 = máximo).
+  `--velocidade-pendente` vale enquanto houver alerta aguardando confirmação, para dar tempo de
+  confirmar de outro processo.
+- **Prazos com velocidade 0.** O relógio para exatamente em cada prazo de escalonamento, em vez de
+  pular para o próximo evento.
+
+### 5.3 Pacientes integrados e escolha das estadias
+
+Critérios aplicados por `src/pacientes_integrados.py`:
+
+- cada estadia candidata (teste primeiro, depois validação) é simulada só com dados reais;
+- entre as que atendem ao critério, fica a mais curta;
+- tabela completa em `outputs/fusao/escolha_estadias.md`.
+
+| Paciente | Estadia (grupo) | Critério | Composição |
+|---|---|---|---|
+| A deterioração respiratória | 33281088 (teste), simulada até 67 h | primeira hora ≥ 36 com sinais vitais em alerta e SpO2 alterada (h* = 43), sem SpO2 alterada nas 8 h anteriores e sem alerta antes | consulta 02 (dispneia) em h* − 4 |
+| B cardiotoxicidade | 35065627 (teste), 41 h | estável: nenhum alerta da fusão com os dados reais | trastuzumabe 420 mg IV **inserido** na hora 4; consulta 03 na hora 30 |
+| C queda | 36734659 (teste), 15 h | heparina SC real ativa (início 1,5 h); sem alerta antes da queda | fall-01 na hora 6 |
+| D controle | 38559363 (teste), 44 h | estável (mesmo critério de B) | consulta 01 na hora 12; fisioterapia PM_000 (todas as repetições corretas) na hora 20 |
+
+- **Critérios exigentes.** Das 74 estadias de teste e validação, só **1** atende ao critério de A e
+  só 6 são estáveis.
+- **Janela de A.** A estadia tem 387 h e mais 14 alertas reais depois da janela simulada.
+- **PM_000.** Tem 5 repetições: 3 são de calibração e só 2 são avaliadas.
+- **Gabarito.** Foi escrito no YAML antes de rodar a fusão, com nível, regra e janela de horário de
+  cada alerta esperado.
+
+### 5.4 Fusão (`src/fusao.py`)
+
+**Estado por paciente.** Nível atual, evidências ativas (modalidade, horário, origem, validade,
+evento de origem), medicamentos ativos com classe (anticoagulante, cardiotóxico) e regras
+cruzadas valendo. O estado pode ser consultado a qualquer momento com `Fusao.estado(paciente)`.
+
+**Níveis.** nenhum < observação < alerta < urgente. Um **alerta novo só sai quando o nível sobe
+para alerta ou urgente**.
+
+| Evidência | Nível | Validade |
+|---|---|---|
+| sinais vitais | 2 camadas = alerta; 1 = observação; maior nível das últimas 2 h (histerese) | 2 h |
+| SpO2 alterada | NEWS2 de SpO2 = 3 (SpO2 ≤ 91%) ou z de SpO2 acima do limiar | 2 h |
+| prescrição sinalizada | casa decimal = alerta; demais = observação | 24 h |
+| consulta | nível da Etapa 3 + CUIs dos sintomas | 24 h |
+| queda | níveis da Etapa 2: um sensor ("verificar") = alerta; vídeo E acelerômetro = urgente | 24 h |
+| fisioterapia | ≥ metade das repetições incorretas = observação | 24 h |
+
+**Regras cruzadas:**
+
+- **R1:** palpitação ou edema na consulta, com trastuzumabe ou antraciclina **ativos** na
+  prescrição → alerta.
+- **R2:** queda com anticoagulante ativo → urgente. Heparina de flush, de priming de CRRT e de IABP
+  não conta.
+- **R3:** dispneia na consulta com SpO2 alterada → um nível acima do maior dos dois.
+
+O que a fusão acrescenta, caso a caso:
+
+- **B.** Na Etapa 3, a consulta 03 sozinha ficou em "observação": o STT transcreveu trastuzumabe
+  como "zamab". Aqui o medicamento vem da prescrição, que foi **inserida** pela composição; é ela
+  que faz R1 disparar.
+- **C.** fall-01 foi detectada por vídeo **e** acelerômetro, então já seria urgente pela Etapa 2.
+  R2 acrescenta o motivo (risco de sangramento), não o nível. A subida a partir de "verificar"
+  (um sensor) está coberta por teste.
+
+### 5.5 Fluxo de alerta (`src/fluxo_alerta.py`)
+
+LangGraph 1.3.5, com `SqliteSaver` (langgraph-checkpoint-sqlite 3.2.0) em
+`data/processed/fluxo_alertas.sqlite` (fora do git). Um thread por alerta:
+
+`receber → aguardar (interrupt) → confirmar → FIM`, ou `aguardar → escalonar → aguardar …`
+
+- **Prazos** em minutos simulados: urgente 10, alerta 30. A cadeia é enfermagem do leito → médico
+  plantonista → coordenação médica. Esgotado o último nível, o fluxo termina "sem resposta".
+- **Nó `aguardar`.** Não tem efeitos antes do `interrupt`, porque o nó é reexecutado do início
+  quando o fluxo é retomado.
+- **Trilha de auditoria.** Fica no próprio estado (reducer de lista), salva a cada checkpoint. Cada
+  registro guarda o evento, o horário simulado e o real, o PID do processo que o gravou, quem e a
+  conduta.
+- **Relógio compartilhado.** Uma tabela `relogio` no mesmo banco guarda o relógio simulado, para a
+  CLI registrar o "quando" simulado da confirmação.
+- **Confirmação por outro processo.** `src/confirmar_alerta.py --fluxo <id> --quem … --conduta …`
+  abre o mesmo SQLite e retoma o thread com `Command(resume=…)`. `--listar` mostra os pendentes e
+  `--trilha` mostra a auditoria.
+
+### 5.6 Avaliação: gabarito × obtido
+
+`src/fusao_avaliacao.py`, velocidade máxima, sem fluxo. Arquivos: `outputs/fusao/avaliacao.md`,
+`linha_do_tempo_<P>.md` e `linhas_do_tempo.png`.
+
+| Paciente | Previsto | Obtido | Latência desde o evento de origem |
+|---|---|---|---|
+| A | alerta (consulta: dispneia + febre), 39–39,1 h | alerta em 39,016 h | 57 s (duração da gravação) |
+| A | urgente (R3), 43–44 h | urgente em 43 h | 0 h (resolução horária) |
+| A | — | **urgente em 47 h (não previsto)** | — |
+| B | alerta (R1), 30–30,1 h | alerta em 30,016 h | 58 s |
+| C | urgente (R2), 6–6,1 h | urgente em 6,001 h | 1 s (do início da queda no vídeo ao alarme) |
+| D | nenhum alerta | nenhum alerta | — |
+
+- **Resultado.** 4 de 4 alertas previstos saíram no nível e na janela certos, com a regra certa.
+  D não gerou alerta (também há teste para isso).
+- **Processamento.** Do evento ao alerta, menos de 20 ms em tempo real.
+- **Alerta não previsto em A.** Na hora 46 a SpO2 tinha se recuperado e o nível caiu para alerta.
+  Na hora 47 a SpO2 caiu de novo para 89%, e o nível voltou a subir.
+  - É uma nova dessaturação **real**, e a regra "alerta novo quando o nível sobe" faz o que diz.
+  - O gabarito não a previa.
+  - Um período refratário (não repetir o mesmo motivo por X horas) evitaria a repetição. Não foi
+    aplicado, porque seria mudar a regra depois de ver o resultado. Fica para decisão.
+
+### 5.7 Demonstração da confirmação em outro processo
+
+`src/demo_fluxo.py`, registrada em `outputs/fusao/demo_confirmacao.md`. O orquestrador inicia o
+simulador de A como **processo separado** (2 h simuladas por segundo; 1 min simulado por segundo
+com alerta pendente) e observa o banco.
+
+- **Alerta 1** (alerta, t = 39,02 h). Confirmado por um processo **novo** da CLI ("Enf. Ana"), 4 min
+  simulados depois.
+- **Alerta 2** (urgente, t = 43 h). Sem confirmação:
+  - escalonado para o plantonista em 43,17 h;
+  - para a coordenação em 43,33 h;
+  - "sem resposta" em 43,5 h.
+- **Alerta 3** (urgente, t = 47 h). Confirmado por outro processo da CLI ("Dr. Bruno"), 3 min
+  simulados depois.
+- **Depois do simulador.** Outros processos da CLI leram as três trilhas do banco depois que o
+  simulador terminou. Os PIDs nos registros mostram quem gravou cada passo: o simulador nos passos
+  de recebimento e escalonamento, a CLI nas confirmações.
+
+### 5.8 Ressalvas
+
+- **Gabarito.** Os pacientes são composições e o gabarito foi escrito por mim, conhecendo as
+  regras. A avaliação confere a implementação, não a validade clínica.
+- **Concorrência.**
+  - Simulador e CLI podem retomar o mesmo thread ao mesmo tempo: prazo vencendo no instante da
+    confirmação.
+  - O simulador confere o estado logo antes de escalonar, mas não há trava. Fica uma janela pequena
+    de corrida; o SQLite está em modo WAL.
+- **PID no Windows.** O `Popen` devolve o PID do lançador do venv, não o do interpretador. O
+  relatório usa o PID impresso pelo próprio simulador.
+- **`--azure-ao-vivo`.** Foi testado sem rede: mesmo caminho de código, com a transcrição e os
+  resultados do Language em cache. A chamada real ao Azure não foi refeita nesta etapa.
+- **Arbitrários.** Prazos, cadeia e validades das evidências foram escolhidos por mim, sem
+  referência clínica.
+
+### 5.9 Testes
+
+`tests/test_fusao.py` (14 testes):
+
+- ajustes da Etapa 4: flush e infusão fora das regras; `nivel_vitais`;
+- regras R1, R2 e R3;
+- alerta só na subida; observação não gera alerta; evidência expira;
+- fluxo: escalonamento até "sem resposta";
+- fluxo: confirmação por **outro processo** (subprocesso da CLI);
+- relógio parando nos prazos;
+- D sem alerta e gabarito de A, B e C com o MIMIC;
+- caminho `--azure-ao-vivo` com cache.
+
+Total do projeto: 63 testes passando.

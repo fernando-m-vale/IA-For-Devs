@@ -1,0 +1,320 @@
+{
+ "alertas": [
+  {
+   "id": "A-alerta1",
+   "paciente": "A",
+   "t": 39.015861111111114,
+   "relogio": "2140-01-25 09:08",
+   "nivel": "alerta",
+   "nivel_anterior": "observação",
+   "motivos": [
+    "consulta: consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada"
+   ],
+   "regras": [],
+   "evento_gatilho": {
+    "id": "A-0088",
+    "modalidade": "consulta",
+    "tipo": "consulta gravada",
+    "origem": "Etapa 3 (salvo): outputs/consultas/consulta_02_dispneia"
+   },
+   "evidencias": [
+    {
+     "id": "vitais",
+     "modalidade": "sinais vitais",
+     "tipo": "estado das camadas",
+     "nivel": "observação",
+     "desde": 38.0,
+     "ate": 41.0,
+     "origem": "MIMIC-IV Demo chartevents, stay 33281088",
+     "resumo": "1 camada(s) em alarme (NEWS2); NEWS2 8 (alto)",
+     "evento": "A-0087",
+     "dados": {
+      "camadas": [
+       "NEWS2"
+      ],
+      "news2": 8
+     }
+    },
+    {
+     "id": "consulta",
+     "modalidade": "consulta",
+     "tipo": "áudio",
+     "nivel": "alerta",
+     "desde": 39.015861111111114,
+     "ate": 63.015861111111114,
+     "origem": "Etapa 3 (salvo): outputs/consultas/consulta_02_dispneia",
+     "resumo": "consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada",
+     "evento": "A-0088",
+     "dados": {
+      "cuis": [
+       "C0013404",
+       "C0015967",
+       "C0040247",
+       "C0817096",
+       "C0850149"
+      ],
+      "sintomas": [
+       "Tosse seca",
+       "falta de ar",
+       "febre"
+      ],
+      "textos_por_cui": {
+       "C0013404": [
+        "falta de ar"
+       ],
+       "C0850149": [
+        "Tosse seca"
+       ],
+       "C0817096": [
+        "peito"
+       ],
+       "C0015967": [
+        "febre"
+       ],
+       "C0040247": [
+        "tinha"
+       ]
+      }
+     }
+    }
+   ],
+   "latencia_processamento_ms": 0.12
+  },
+  {
+   "id": "A-alerta2",
+   "paciente": "A",
+   "t": 43.0,
+   "relogio": "2140-01-25 13:08",
+   "nivel": "urgente",
+   "nivel_anterior": "alerta",
+   "motivos": [
+    "regra R3 dispneia + SpO2: dispneia relatada na consulta e SpO2 90% nos sinais vitais (sobe de alerta para urgente)",
+    "sinais vitais: 2 camada(s) em alarme (NEWS2, z); NEWS2 11 (alto), |z| 5.4 em SpO2",
+    "consulta: consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada"
+   ],
+   "regras": [
+    "R3 dispneia + SpO2"
+   ],
+   "evento_gatilho": {
+    "id": "A-0093",
+    "modalidade": "sinais vitais",
+    "tipo": "medidas da hora",
+    "origem": "MIMIC-IV Demo chartevents, stay 33281088"
+   },
+   "evidencias": [
+    {
+     "id": "vitais",
+     "modalidade": "sinais vitais",
+     "tipo": "estado das camadas",
+     "nivel": "alerta",
+     "desde": 38.0,
+     "ate": 45.0,
+     "origem": "MIMIC-IV Demo chartevents, stay 33281088",
+     "resumo": "2 camada(s) em alarme (NEWS2, z); NEWS2 11 (alto), |z| 5.4 em SpO2",
+     "evento": "A-0093",
+     "dados": {
+      "camadas": [
+       "NEWS2",
+       "z"
+      ],
+      "news2": 11
+     }
+    },
+    {
+     "id": "consulta",
+     "modalidade": "consulta",
+     "tipo": "áudio",
+     "nivel": "alerta",
+     "desde": 39.015861111111114,
+     "ate": 63.015861111111114,
+     "origem": "Etapa 3 (salvo): outputs/consultas/consulta_02_dispneia",
+     "resumo": "consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada",
+     "evento": "A-0088",
+     "dados": {
+      "cuis": [
+       "C0013404",
+       "C0015967",
+       "C0040247",
+       "C0817096",
+       "C0850149"
+      ],
+      "sintomas": [
+       "Tosse seca",
+       "falta de ar",
+       "febre"
+      ],
+      "textos_por_cui": {
+       "C0013404": [
+        "falta de ar"
+       ],
+       "C0850149": [
+        "Tosse seca"
+       ],
+       "C0817096": [
+        "peito"
+       ],
+       "C0015967": [
+        "febre"
+       ],
+       "C0040247": [
+        "tinha"
+       ]
+      }
+     }
+    },
+    {
+     "id": "spo2",
+     "modalidade": "sinais vitais",
+     "tipo": "SpO2 alterada",
+     "nivel": "observação",
+     "desde": 43.0,
+     "ate": 45.0,
+     "origem": "MIMIC-IV Demo chartevents, stay 33281088",
+     "resumo": "SpO2 90%",
+     "evento": "A-0093",
+     "dados": {
+      "spo2": 90.0
+     }
+    }
+   ],
+   "latencia_processamento_ms": 12.5
+  },
+  {
+   "id": "A-alerta3",
+   "paciente": "A",
+   "t": 47.0,
+   "relogio": "2140-01-25 17:08",
+   "nivel": "urgente",
+   "nivel_anterior": "alerta",
+   "motivos": [
+    "regra R3 dispneia + SpO2: dispneia relatada na consulta e SpO2 89% nos sinais vitais (sobe de alerta para urgente)",
+    "sinais vitais: 2 camada(s) em alarme (NEWS2, z); NEWS2 11 (alto), |z| 7.8 em FC",
+    "consulta: consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada"
+   ],
+   "regras": [
+    "R3 dispneia + SpO2"
+   ],
+   "evento_gatilho": {
+    "id": "A-0098",
+    "modalidade": "sinais vitais",
+    "tipo": "medidas da hora",
+    "origem": "MIMIC-IV Demo chartevents, stay 33281088"
+   },
+   "evidencias": [
+    {
+     "id": "vitais",
+     "modalidade": "sinais vitais",
+     "tipo": "estado das camadas",
+     "nivel": "alerta",
+     "desde": 38.0,
+     "ate": 49.0,
+     "origem": "MIMIC-IV Demo chartevents, stay 33281088",
+     "resumo": "2 camada(s) em alarme (NEWS2, z); NEWS2 11 (alto), |z| 7.8 em FC",
+     "evento": "A-0098",
+     "dados": {
+      "camadas": [
+       "NEWS2",
+       "z"
+      ],
+      "news2": 11
+     }
+    },
+    {
+     "id": "consulta",
+     "modalidade": "consulta",
+     "tipo": "áudio",
+     "nivel": "alerta",
+     "desde": 39.015861111111114,
+     "ate": 63.015861111111114,
+     "origem": "Etapa 3 (salvo): outputs/consultas/consulta_02_dispneia",
+     "resumo": "consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada",
+     "evento": "A-0088",
+     "dados": {
+      "cuis": [
+       "C0013404",
+       "C0015967",
+       "C0040247",
+       "C0817096",
+       "C0850149"
+      ],
+      "sintomas": [
+       "Tosse seca",
+       "falta de ar",
+       "febre"
+      ],
+      "textos_por_cui": {
+       "C0013404": [
+        "falta de ar"
+       ],
+       "C0850149": [
+        "Tosse seca"
+       ],
+       "C0817096": [
+        "peito"
+       ],
+       "C0015967": [
+        "febre"
+       ],
+       "C0040247": [
+        "tinha"
+       ]
+      }
+     }
+    },
+    {
+     "id": "spo2",
+     "modalidade": "sinais vitais",
+     "tipo": "SpO2 alterada",
+     "nivel": "observação",
+     "desde": 47.0,
+     "ate": 49.0,
+     "origem": "MIMIC-IV Demo chartevents, stay 33281088",
+     "resumo": "SpO2 89%",
+     "evento": "A-0098",
+     "dados": {
+      "spo2": 89.0
+     }
+    }
+   ],
+   "latencia_processamento_ms": 14.1
+  }
+ ],
+ "estado_final": {
+  "paciente": "A",
+  "t": 67.0,
+  "nivel": "observação",
+  "evidencias": [
+   {
+    "id": "vitais",
+    "modalidade": "sinais vitais",
+    "tipo": "estado das camadas",
+    "nivel": "observação",
+    "desde": 64.0,
+    "ate": 69.0,
+    "origem": "MIMIC-IV Demo chartevents, stay 33281088",
+    "resumo": "1 camada(s) em alarme (NEWS2); NEWS2 7 (alto)",
+    "evento": "A-0122",
+    "dados": {
+     "camadas": [
+      "NEWS2"
+     ],
+     "news2": 7
+    }
+   }
+  ],
+  "medicamentos_ativos": [
+   {
+    "drug": "Heparin",
+    "dose": "3900 UNIT",
+    "via": "IV",
+    "inicio": 48.86666666666667,
+    "fim": 71.86666666666666,
+    "classe": "anticoagulante",
+    "inserida": false,
+    "evento": "A-0101"
+   }
+  ],
+  "regras_ativas": [],
+  "alertas": 3
+ }
+}

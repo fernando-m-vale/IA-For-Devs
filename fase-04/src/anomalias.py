@@ -175,16 +175,44 @@ class MonitorVitais:
         }
         alarmes["qualquer"] = alarmes["NEWS2"] or alarmes["z"] or alarmes["IF"]
         self.estado_ant = est
+        spo2 = g["SpO2"]
+        spo2_alterada = bool((spo2 is not None and n2["componentes"].get("SpO2", 0) == 3)
+                             or (est["z"] and zs.get("SpO2") is not None and abs(zs["SpO2"]) >= self.lim.z))
         motivo_z = max(zs, key=lambda k: abs(zs[k])) if zs else None
         return {"t": t, "news2": n2["escore"], "nivel": n2["nivel"], "componentes": n2["componentes"],
                 "ausentes": n2["ausentes"], "z": zs, "zmax": zmax, "sinal_z": motivo_z,
-                "floresta": pont, "estado": est, "alarmes": alarmes}
+                "floresta": pont, "estado": est, "alarmes": alarmes, "nivel_vitais": nivel_vitais(est),
+                "spo2": spo2, "spo2_alterada": spo2_alterada}
+
+
+def nivel_vitais(estado: dict) -> str:
+    """Ajuste registrado na Etapa 5 (pós-hoc em relação à Etapa 4): o critério de ALERTA de sinais
+    vitais é o estado "2 camadas" (melhor recall acima do acaso com ~1 falso alarme/paciente-dia);
+    uma camada só vira "observação"."""
+    if estado["2 camadas"]:
+        return "alerta"
+    if estado["NEWS2"] > 0 or estado["z"] or estado["IF"]:
+        return "observação"
+    return "nenhum"
 
 
 # ================================================================ prescrições
 
 ESCALA_MOVEL = ("insulin",)   # dose ajustada por glicemia a cada aplicação: fora da regra de 3x
 DECIMAL = (8.0, 12.5)          # razão compatível com erro de casa decimal (10x ou 0,1x)
+
+
+VIAS_INFUSAO = ("IV DRIP",)    # infusão contínua: o campo de dose é o conteúdo da bolsa, não a taxa
+
+
+def excluida_rx(drug: str, via: str) -> str | None:
+    """Ajuste registrado na Etapa 5 (pós-hoc, decidido DEPOIS de revisar a amostra da Etapa 4):
+    flush (volume de lavagem de cateter) e infusão contínua ficam fora das regras de dose."""
+    if "flush" in str(drug).lower():
+        return "flush"
+    if str(via).strip().upper() in VIAS_INFUSAO:
+        return "infusão contínua"
+    return None
 
 
 def chave_rx(drug: str, unidade: str, via: str) -> tuple:
@@ -222,12 +250,15 @@ class MonitorPrescricoes:
     """Avalia cada prescrição nova, na ordem do tempo, contra a faixa típica e o histórico do
     próprio paciente (só prescrições anteriores)."""
 
-    def __init__(self, faixas: dict, margem: float = 2.0, fator_mudanca: float = 3.0):
-        self.faixas, self.margem, self.fator = faixas, margem, fator_mudanca
+    def __init__(self, faixas: dict, margem: float = 2.0, fator_mudanca: float = 3.0, excluir: bool = True):
+        self.faixas, self.margem, self.fator, self.excluir = faixas, margem, fator_mudanca, excluir
         self.anterior: dict = {}
 
     def avaliar(self, paciente, drug: str, unidade: str, via: str, dose: float, registrar: bool = True) -> dict:
         k = chave_rx(drug, unidade, via)
+        motivo = excluida_rx(drug, via) if self.excluir else None
+        if motivo:
+            return {"chave": k, "alertas": [], "sinalizada": False, "excluida": motivo}
         alertas = []
         fx = self.faixas.get(k)
         if fx is not None:
@@ -252,4 +283,4 @@ class MonitorPrescricoes:
                                 "motivo": f"{dose:g} vs mediana do medicamento {fx.mediana:g} (×{r:.2g})"})
         if registrar:
             self.anterior[(paciente, k)] = dose
-        return {"chave": k, "alertas": alertas, "sinalizada": bool(alertas)}
+        return {"chave": k, "alertas": alertas, "sinalizada": bool(alertas), "excluida": None}

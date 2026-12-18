@@ -1,0 +1,89 @@
+{
+ "alertas": [
+  {
+   "id": "C-alerta1",
+   "paciente": "C",
+   "t": 6.001029722222222,
+   "relogio": "2192-05-12 15:31",
+   "nivel": "urgente",
+   "nivel_anterior": "nenhum",
+   "motivos": [
+    "vídeo: queda detectada por vídeo e acelerômetro (fall-01; nível da Etapa 2: urgente)",
+    "regra R2 queda + anticoagulante: queda com anticoagulante ativo (Heparin SC): risco de sangramento"
+   ],
+   "regras": [
+    "R2 queda + anticoagulante"
+   ],
+   "evento_gatilho": {
+    "id": "C-0028",
+    "modalidade": "vídeo",
+    "tipo": "queda",
+    "origem": "Etapa 2 (salvo): outputs/relatorios/fall-01"
+   },
+   "evidencias": [
+    {
+     "id": "queda",
+     "modalidade": "vídeo",
+     "tipo": "queda",
+     "nivel": "urgente",
+     "desde": 6.001029722222222,
+     "ate": 30.00102972222222,
+     "origem": "Etapa 2 (salvo): outputs/relatorios/fall-01",
+     "resumo": "queda detectada por vídeo e acelerômetro (fall-01; nível da Etapa 2: urgente)",
+     "evento": "C-0028",
+     "dados": {
+      "sensores": [
+       "vídeo",
+       "acelerômetro"
+      ]
+     }
+    }
+   ],
+   "latencia_processamento_ms": 0.07
+  }
+ ],
+ "estado_final": {
+  "paciente": "C",
+  "t": 15.0,
+  "nivel": "urgente",
+  "evidencias": [
+   {
+    "id": "queda",
+    "modalidade": "vídeo",
+    "tipo": "queda",
+    "nivel": "urgente",
+    "desde": 6.001029722222222,
+    "ate": 30.00102972222222,
+    "origem": "Etapa 2 (salvo): outputs/relatorios/fall-01",
+    "resumo": "queda detectada por vídeo e acelerômetro (fall-01; nível da Etapa 2: urgente)",
+    "evento": "C-0028",
+    "dados": {
+     "sensores": [
+      "vídeo",
+      "acelerômetro"
+     ]
+    }
+   }
+  ],
+  "medicamentos_ativos": [
+   {
+    "drug": "Heparin",
+    "dose": "5000 UNIT",
+    "via": "SC",
+    "inicio": 1.4833333333333334,
+    "fim": 373.48333333333335,
+    "classe": "anticoagulante",
+    "inserida": false,
+    "evento": "C-0008"
+   }
+  ],
+  "regras_ativas": [
+   {
+    "regra": "R2 queda + anticoagulante",
+    "nivel": "urgente",
+    "motivo": "queda com anticoagulante ativo (Heparin SC): risco de sangramento"
+   }
+  ],
+  "alertas": 1
+ }
+}

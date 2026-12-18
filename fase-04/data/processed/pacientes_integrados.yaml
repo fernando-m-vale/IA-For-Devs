@@ -1,0 +1,111 @@
+# Gerado por src/pacientes_integrados.py (escolha das estadias e gabarito).
+aviso: 'COMPOSIÇÕES para demonstração: cada paciente junta uma estadia real do MIMIC-IV Demo com gravações encenadas
+  pelo autor e vídeos de outras pessoas (UR Fall, REHAB24-6). Não são pacientes reais nem casos clínicos.'
+pacientes:
+  A:
+    nome: A — deterioração respiratória
+    composicao: true
+    estadia:
+      stay_id: 33281088
+      subject_id: 10039708
+      hadm_id: 28258130
+      grupo_etapa4: teste
+      horas: 387.0
+    criterio: 'primeira hora (>= 36) com sinais vitais em alerta (2 camadas) e SpO2 alterada: h* = 43; sem SpO2
+      alterada nas 8 h anteriores e sem alerta antes de h*'
+    ate_h: 67.0
+    nota_janela: estadia de 387 h; simulada até h* + 24 h. Depois disso ela tem 14 alertas reais (fora da demonstração)
+    consultas:
+    - gravacao: consulta_02_dispneia
+      hora: 39.0
+    videos: []
+    prescricoes_inseridas: []
+    gabarito:
+      alertas:
+      - nivel: alerta
+        regra: consulta (dispneia + febre)
+        de_h: 39.0
+        ate_h: 39.1
+        evento_referencia: fim da consulta 02
+        ref_h: null
+      - nivel: urgente
+        regra: R3 dispneia + SpO2
+        de_h: 43.0
+        ate_h: 44.0
+        evento_referencia: primeira hora com SpO2 alterada (dado real)
+        ref_h: 43.0
+  B:
+    nome: B — cardiotoxicidade
+    composicao: true
+    estadia:
+      stay_id: 35065627
+      subject_id: 10021487
+      hadm_id: 27660781
+      grupo_etapa4: teste
+      horas: 41.0
+    criterio: 'estadia estável: nenhum alerta da fusão com os dados reais (sinais vitais e prescrições), >= 36 h'
+    consultas:
+    - gravacao: consulta_03_fadiga
+      hora: 30.0
+    videos: []
+    prescricoes_inseridas:
+    - hora: 4.0
+      drug: Trastuzumab
+      dose: 420
+      unidade: mg
+      via: IV
+      duracao_h: 504
+      nota: 'INSERIDA: dose de manutenção a cada 21 dias (6 mg/kg, 70 kg)'
+    gabarito:
+      alertas:
+      - nivel: alerta
+        regra: R1 sintoma cardíaco + cardiotóxico
+        de_h: 30.0
+        ate_h: 30.1
+        evento_referencia: fim da consulta 03
+        ref_h: null
+  C:
+    nome: C — queda em uso de anticoagulante
+    composicao: true
+    estadia:
+      stay_id: 36734659
+      subject_id: 10015860
+      hadm_id: 24698912
+      grupo_etapa4: teste
+      horas: 15.0
+    criterio: 'anticoagulante real ativo (Heparin SC); queda 2 h após o início (mínimo 6 h): hora 6; sem alerta
+      da fusão antes da queda'
+    consultas: []
+    prescricoes_inseridas: []
+    videos:
+    - tipo: queda
+      fonte: fall-01
+      hora: 6.0
+    gabarito:
+      alertas:
+      - nivel: urgente
+        regra: R2 queda + anticoagulante
+        de_h: 6.0
+        ate_h: 6.1
+        evento_referencia: início da queda no vídeo (rótulo 'caindo')
+        ref_h: null
+  D:
+    nome: D — controle
+    composicao: true
+    estadia:
+      stay_id: 38559363
+      subject_id: 10039708
+      hadm_id: 23819016
+      grupo_etapa4: teste
+      horas: 44.0
+    criterio: outra estadia estável (mesmo critério de B)
+    consultas:
+    - gravacao: consulta_01_controle
+      hora: 12.0
+    videos:
+    - tipo: fisioterapia
+      fonte: PM_000
+      hora: 20.0
+    prescricoes_inseridas: []
+    gabarito:
+      alertas: []

@@ -1,0 +1,166 @@
+{
+ "alertas": [
+  {
+   "id": "B-alerta1",
+   "paciente": "B",
+   "t": 30.016,
+   "relogio": "2117-03-09 05:07",
+   "nivel": "alerta",
+   "nivel_anterior": "nenhum",
+   "motivos": [
+    "regra R1 sintoma cardíaco + cardiotóxico: sintoma cardíaco na consulta (inchadas, meio acelerado) com Trastuzumab [inserido] ativo"
+   ],
+   "regras": [
+    "R1 sintoma cardíaco + cardiotóxico"
+   ],
+   "evento_gatilho": {
+    "id": "B-0076",
+    "modalidade": "consulta",
+    "tipo": "consulta gravada",
+    "origem": "Etapa 3 (salvo): outputs/consultas/consulta_03_fadiga"
+   },
+   "evidencias": [
+    {
+     "id": "consulta",
+     "modalidade": "consulta",
+     "tipo": "áudio",
+     "nivel": "observação",
+     "desde": 30.016,
+     "ate": 54.016,
+     "origem": "Etapa 3 (salvo): outputs/consultas/consulta_03_fadiga",
+     "resumo": "consulta_03_fadiga: nível observação (nenhuma regra da Etapa 3); sintomas: cansada, cansaço, enjoo, inchadas, mal, meio acelerado; voz alterada",
+     "evento": "B-0076",
+     "dados": {
+      "cuis": [
+       "C0015672",
+       "C0018787",
+       "C0027497",
+       "C0030252",
+       "C0038999",
+       "C3273341"
+      ],
+      "sintomas": [
+       "cansada",
+       "cansaço",
+       "enjoo",
+       "inchadas",
+       "mal",
+       "meio acelerado"
+      ],
+      "textos_por_cui": {
+       "C0015672": [
+        "cansada",
+        "cansaço"
+       ],
+       "C3273341": [
+        "mal"
+       ],
+       "C0027497": [
+        "enjoo",
+        "enjoo"
+       ],
+       "C0018787": [
+        "coração"
+       ],
+       "C0030252": [
+        "meio acelerado"
+       ],
+       "C0038999": [
+        "inchadas"
+       ]
+      }
+     }
+    }
+   ],
+   "latencia_processamento_ms": 0.12
+  }
+ ],
+ "estado_final": {
+  "paciente": "B",
+  "t": 41.0,
+  "nivel": "alerta",
+  "evidencias": [
+   {
+    "id": "consulta",
+    "modalidade": "consulta",
+    "tipo": "áudio",
+    "nivel": "observação",
+    "desde": 30.016,
+    "ate": 54.016,
+    "origem": "Etapa 3 (salvo): outputs/consultas/consulta_03_fadiga",
+    "resumo": "consulta_03_fadiga: nível observação (nenhuma regra da Etapa 3); sintomas: cansada, cansaço, enjoo, inchadas, mal, meio acelerado; voz alterada",
+    "evento": "B-0076",
+    "dados": {
+     "cuis": [
+      "C0015672",
+      "C0018787",
+      "C0027497",
+      "C0030252",
+      "C0038999",
+      "C3273341"
+     ],
+     "sintomas": [
+      "cansada",
+      "cansaço",
+      "enjoo",
+      "inchadas",
+      "mal",
+      "meio acelerado"
+     ],
+     "textos_por_cui": {
+      "C0015672": [
+       "cansada",
+       "cansaço"
+      ],
+      "C3273341": [
+       "mal"
+      ],
+      "C0027497": [
+       "enjoo",
+       "enjoo"
+      ],
+      "C0018787": [
+       "coração"
+      ],
+      "C0030252": [
+       "meio acelerado"
+      ],
+      "C0038999": [
+       "inchadas"
+      ]
+     }
+    }
+   }
+  ],
+  "medicamentos_ativos": [
+   {
+    "drug": "Trastuzumab",
+    "dose": "420 mg",
+    "via": "IV",
+    "inicio": 4.0,
+    "fim": 508.0,
+    "classe": "cardiotóxico (trastuzumabe/antraciclina)",
+    "inserida": true,
+    "evento": "B-0030"
+   },
+   {
+    "drug": "Heparin",
+    "dose": "5000 UNIT",
+    "via": "SC",
+    "inicio": 8.894166666666667,
+    "fim": 129.89416666666668,
+    "classe": "anticoagulante",
+    "inserida": false,
+    "evento": "B-0038"
+   }
+  ],
+  "regras_ativas": [
+   {
+    "regra": "R1 sintoma cardíaco + cardiotóxico",
+    "nivel": "alerta",
+    "motivo": "sintoma cardíaco na consulta (inchadas, meio acelerado) com Trastuzumab [inserido] ativo"
+   }
+  ],
+  "alertas": 1
+ }
+}

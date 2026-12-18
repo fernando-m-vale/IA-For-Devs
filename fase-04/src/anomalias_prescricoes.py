@@ -38,10 +38,11 @@ def carregar() -> pd.DataFrame:
     return pr
 
 
-def rodar(pr: pd.DataFrame, faixas: dict, injecoes: dict | None = None) -> list[dict]:
+def rodar(pr: pd.DataFrame, faixas: dict, injecoes: dict | None = None, excluir: bool = True) -> list[dict]:
     """Processa as prescrições em ordem de tempo. `injecoes`: {índice: fator} = avalia a prescrição
-    com a dose multiplicada, SEM registrá-la como dose anterior (as demais seguem reais)."""
-    mon = an.MonitorPrescricoes(faixas)
+    com a dose multiplicada, SEM registrá-la como dose anterior (as demais seguem reais).
+    `excluir`: aplica o ajuste da Etapa 5 (flush e infusão contínua fora das regras)."""
+    mon = an.MonitorPrescricoes(faixas, excluir=excluir)
     out = []
     for i, r in enumerate(pr.itertuples()):
         if injecoes and i in injecoes:
@@ -71,8 +72,13 @@ def main():
     # avaliação: todas as prescrições de teste são avaliadas na ordem real; cada uma também é
     # avaliada com cada erro injetado (sem alterar o histórico)
     inj = {i: list(ERROS.values()) for i in range(len(teste))}
-    res = pd.DataFrame(rodar(teste, faixas, inj))
+    import joblib
+    PROC = SAIDA.parents[1] / "data" / "processed"
+    joblib.dump(faixas, PROC / "faixas_doses.joblib")
+    res_dep = pd.DataFrame(rodar(teste, faixas, inj, excluir=True))
+    res = pd.DataFrame(rodar(teste, faixas, inj, excluir=False))
     res["regras"] = res.alertas.map(lambda a: sorted({x["regra"] for x in a}))
+    res_dep["regras"] = res_dep.alertas.map(lambda a: sorted({x["regra"] for x in a}))
     vistos, tem_ant = set(), []
     for r in teste.itertuples():
         k = (r.subject_id, r.chave)
@@ -82,6 +88,39 @@ def main():
     res["tem_anterior"] = res.i.map(teste.tem_anterior)
     res["coberta"] = res.i.map(coberta)
     nome_erro = {v: k for k, v in ERROS.items()}
+
+    excl = res_dep[res_dep.fator == 1.0].set_index("i").excluida
+    teste["excluida"] = teste.index.map(excl)
+    res["excluida"] = res.i.map(excl)
+    res_dep["coberta"], res_dep["tem_anterior"] = res.coberta.values, res.tem_anterior.values
+
+    def tab_recall(res):
+        linhas = []
+        for fator, nome in nome_erro.items():
+            g = res[res.fator == fator]
+            for escopo, gg in [("todas", g), ("com faixa típica", g[g.coberta]), ("com dose anterior", g[g.tem_anterior]),
+                               ("fora de flush/infusão", g[g.excluida.isna()])]:
+                d = {"erro": nome, "escopo": escopo, "n": len(gg), "recall": gg.sinalizada.mean()}
+                for regra in ["fora da faixa", "mudança ≥3x", "casa decimal"]:
+                    d[regra] = gg.regras.map(lambda rr, regra=regra: regra in rr).mean()
+                linhas.append(d)
+        return pd.DataFrame(linhas)
+
+    def taxa(res, versao):
+        o = res[res.fator == 1.0]
+        d = {"versão": versao, "prescrições avaliadas": int(o.excluida.isna().sum()) if versao.startswith("depois")
+             else len(o), "fora das regras (flush/infusão)": int(o.excluida.notna().sum()) if versao.startswith("depois")
+             else 0, "sinalizadas": int(o.sinalizada.sum()), "% das originais": 100 * o.sinalizada.mean()}
+        for regra in ["fora da faixa", "mudança ≥3x", "casa decimal"]:
+            d[f"% {regra}"] = 100 * o.regras.map(lambda rr, regra=regra: regra in rr).mean()
+        return d
+
+    antes_depois = pd.DataFrame([taxa(res, "antes (Etapa 4)"), taxa(res_dep, "depois (ajuste pós-hoc)")])
+    tab_dep = tab_recall(res_dep)
+    tab_dep.to_csv(SAIDA / "prescricoes_recall_ajuste.csv", index=False)
+    antes_depois.to_csv(SAIDA / "prescricoes_antes_depois.csv", index=False)
+    print(antes_depois.round(2).to_string(index=False))
+    print(tab_dep.round(3).to_string(index=False))
 
     linhas = []
     for fator, nome in nome_erro.items():
@@ -98,19 +137,20 @@ def main():
           "% sinalizadas": 100 * orig.sinalizada.mean()}
     for regra in ["fora da faixa", "mudança ≥3x", "casa decimal"]:
         fa[f"% {regra}"] = 100 * orig.regras.map(lambda rr, regra=regra: regra in rr).mean()
-    sinal = orig[orig.sinalizada].drop(columns=["chave", "tem_anterior"]).merge(
+    sinal = orig[orig.sinalizada].drop(columns=["chave", "tem_anterior", "excluida"]).merge(
         teste.drop(columns=["chave", "tem_anterior"]), left_on="i", right_index=True)
     sinal["motivos"] = sinal.alertas.map(lambda a: " | ".join(f"{x['regra']}: {x['motivo']}" for x in a))
     por_med = sinal.groupby("drug").size().sort_values(ascending=False).head(12)
     amostra = sinal.sample(min(AMOSTRA, len(sinal)), random_state=SEMENTE).sort_values(["subject_id", "starttime"])
-    cols = ["subject_id", "starttime", "drug", "dose_val_rx", "dose_unit_rx", "route", "doses_per_24_hrs", "motivos"]
+    cols = ["subject_id", "starttime", "drug", "dose_val_rx", "dose_unit_rx", "route", "doses_per_24_hrs", "motivos",
+            "excluida"]
     amostra[cols].to_csv(SAIDA / "prescricoes_amostra_revisao.csv", index=False)
     tab.to_csv(SAIDA / "prescricoes_recall.csv", index=False)
 
     # exemplos de injeções sinalizadas
     ex = []
     for fator, nome in nome_erro.items():
-        g = res[(res.fator == fator) & res.sinalizada].drop(columns=["chave", "tem_anterior"]).merge(
+        g = res[(res.fator == fator) & res.sinalizada].drop(columns=["chave", "tem_anterior", "excluida"]).merge(
             teste, left_on="i", right_index=True)
         for r in g.sample(min(2, len(g)), random_state=SEMENTE).itertuples():
             ex.append({"erro": nome, "medicamento": r.drug, "dose real": f"{r.dose:g} {r.dose_unit_rx}",
@@ -142,9 +182,18 @@ def main():
         md_tabela(amostra[cols].assign(starttime=amostra.starttime.dt.strftime("%Y-%m-%d %H:%M"))),
         "## Exemplos de erros injetados sinalizados",
         md_tabela(ex),
+        "## Ajuste da Etapa 5 (pós-hoc): flush e infusão contínua fora das regras",
+        "Decidido DEPOIS de revisar a amostra acima (10 de 25 sinalizações eram flush de soro e 5 eram "
+        "infusões `IV DRIP`, cujo campo de dose é o conteúdo da bolsa). Por ter sido escolhido olhando estes "
+        "mesmos pacientes de teste, a queda da taxa é otimista. Coluna `excluida` da amostra: o que o ajuste "
+        "tira. Infusões contínuas deveriam ser checadas pela TAXA (`inputevents`), o que fica fora daqui.",
+        md_tabela(antes_depois, floatfmt=".1f"),
+        "Recall dos erros injetados depois do ajuste (erros injetados em flush/infusão deixam de ser "
+        "checados; o escopo `fora de flush/infusão` mostra o recall onde a regra continua valendo):",
+        md_tabela(tab_dep, floatfmt=".2f"),
     ]
     (SAIDA / "prescricoes.md").write_text("\n\n".join(partes) + "\n", encoding="utf-8")
-    return tab, fa, amostra
+    return tab, fa, amostra, antes_depois
 
 
 if __name__ == "__main__":

@@ -1,0 +1,566 @@
+tipo,camada,detectou,atraso_h,acaso
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,True
+queda de SpO2,IF,True,1.0,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,3.0,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,False
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,True,0.0,True
+hipotensão,z,True,2.0,True
+hipotensão,IF,True,0.0,False
+hipotensão,qualquer,True,0.0,True
+hipotensão,2 camadas,True,0.0,True
+deriva lenta da PA,NEWS2,True,9.0,True
+deriva lenta da PA,z,True,1.0,True
+deriva lenta da PA,IF,True,18.0,False
+deriva lenta da PA,qualquer,True,1.0,True
+deriva lenta da PA,2 camadas,True,1.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,True,0.0,False
+febre,qualquer,True,0.0,False
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,False,,False
+queda de SpO2,z,True,0.0,True
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,False,,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,True,0.0,True
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,False,,False
+hipotensão,NEWS2,False,,False
+hipotensão,z,True,1.0,True
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,1.0,True
+hipotensão,2 camadas,False,,False
+queda de SpO2,NEWS2,False,,False
+queda de SpO2,z,True,0.0,True
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,False
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,True,3.0,True
+hipotensão,z,False,,True
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,3.0,True
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,5.0,True
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,False,,False
+deriva lenta da PA,qualquer,True,5.0,True
+deriva lenta da PA,2 camadas,False,,False
+febre,NEWS2,True,3.0,True
+febre,z,False,,False
+febre,IF,False,,False
+febre,qualquer,True,3.0,True
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,False,,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,False,,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,False,,False
+taquicardia,2 camadas,False,,False
+hipotensão,NEWS2,True,1.0,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,1.0,False
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,0.0,True
+deriva lenta da PA,z,True,4.0,True
+deriva lenta da PA,IF,True,20.0,True
+deriva lenta da PA,qualquer,True,0.0,True
+deriva lenta da PA,2 camadas,True,4.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,False,,False
+febre,qualquer,False,,False
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,False,,False
+queda de SpO2,z,False,,False
+queda de SpO2,IF,True,0.0,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,True
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,False,,False
+hipotensão,z,True,0.0,False
+hipotensão,IF,True,0.0,False
+hipotensão,qualquer,True,0.0,False
+hipotensão,2 camadas,True,0.0,False
+deriva lenta da PA,NEWS2,False,,True
+deriva lenta da PA,z,True,5.0,True
+deriva lenta da PA,IF,True,16.0,True
+deriva lenta da PA,qualquer,True,5.0,True
+deriva lenta da PA,2 camadas,True,5.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,True,3.0,False
+febre,qualquer,True,3.0,False
+febre,2 camadas,True,3.0,False
+queda de SpO2,NEWS2,True,0.0,True
+queda de SpO2,z,True,2.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,2.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,True,1.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,1.0,False
+taquicardia,2 camadas,True,1.0,False
+hipotensão,NEWS2,False,,True
+hipotensão,z,True,1.0,True
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,1.0,True
+hipotensão,2 camadas,True,1.0,True
+deriva lenta da PA,NEWS2,False,,False
+deriva lenta da PA,z,False,,True
+deriva lenta da PA,IF,True,3.0,True
+deriva lenta da PA,qualquer,True,3.0,True
+deriva lenta da PA,2 camadas,True,3.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,True,2.0,False
+febre,qualquer,True,2.0,False
+febre,2 camadas,True,2.0,False
+queda de SpO2,NEWS2,True,0.0,True
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,0.0,True
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,True,0.0,True
+hipotensão,z,False,,False
+hipotensão,IF,True,0.0,False
+hipotensão,qualquer,True,0.0,True
+hipotensão,2 camadas,True,0.0,False
+deriva lenta da PA,NEWS2,True,0.0,True
+deriva lenta da PA,z,True,3.0,True
+deriva lenta da PA,IF,False,,False
+deriva lenta da PA,qualquer,True,0.0,True
+deriva lenta da PA,2 camadas,True,3.0,True
+febre,NEWS2,False,,False
+febre,z,True,0.0,True
+febre,IF,True,0.0,True
+febre,qualquer,True,0.0,True
+febre,2 camadas,True,0.0,True
+queda de SpO2,NEWS2,False,,False
+queda de SpO2,z,False,,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,False,,False
+queda de SpO2,2 camadas,False,,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,False,,False
+taquicardia,IF,True,1.0,False
+taquicardia,qualquer,True,1.0,False
+taquicardia,2 camadas,True,1.0,False
+hipotensão,NEWS2,False,,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,True
+hipotensão,qualquer,False,,True
+hipotensão,2 camadas,False,,True
+deriva lenta da PA,NEWS2,True,2.0,True
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,True,7.0,True
+deriva lenta da PA,qualquer,True,2.0,True
+deriva lenta da PA,2 camadas,True,7.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,True,5.0,False
+febre,qualquer,True,5.0,False
+febre,2 camadas,True,5.0,False
+queda de SpO2,NEWS2,True,0.0,True
+queda de SpO2,z,True,0.0,True
+queda de SpO2,IF,True,2.0,True
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,True
+taquicardia,NEWS2,True,0.0,True
+taquicardia,z,True,0.0,False
+taquicardia,IF,True,0.0,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,False,,True
+hipotensão,z,True,2.0,True
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,2.0,True
+hipotensão,2 camadas,True,2.0,True
+deriva lenta da PA,NEWS2,True,1.0,True
+deriva lenta da PA,z,True,1.0,True
+deriva lenta da PA,IF,False,,True
+deriva lenta da PA,qualquer,True,1.0,True
+deriva lenta da PA,2 camadas,True,1.0,True
+febre,NEWS2,True,2.0,True
+febre,z,True,4.0,True
+febre,IF,False,,False
+febre,qualquer,True,2.0,True
+febre,2 camadas,True,4.0,True
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,4.0,True
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,False,,True
+hipotensão,NEWS2,True,3.0,True
+hipotensão,z,False,,False
+hipotensão,IF,False,,True
+hipotensão,qualquer,True,3.0,True
+hipotensão,2 camadas,False,,True
+deriva lenta da PA,NEWS2,True,2.0,True
+deriva lenta da PA,z,True,20.0,False
+deriva lenta da PA,IF,False,,True
+deriva lenta da PA,qualquer,True,2.0,True
+deriva lenta da PA,2 camadas,True,20.0,True
+febre,NEWS2,True,1.0,True
+febre,z,False,,False
+febre,IF,True,0.0,True
+febre,qualquer,True,0.0,True
+febre,2 camadas,True,1.0,True
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,True,2.0,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,0.0,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,False
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,False,,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,False,,False
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,11.0,False
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,False,,True
+deriva lenta da PA,qualquer,True,11.0,True
+deriva lenta da PA,2 camadas,False,,False
+febre,NEWS2,True,2.0,True
+febre,z,False,,False
+febre,IF,True,5.0,False
+febre,qualquer,True,2.0,True
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,0.0,True
+taquicardia,z,True,0.0,True
+taquicardia,IF,True,3.0,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,True,0.0,True
+hipotensão,NEWS2,True,0.0,True
+hipotensão,z,True,1.0,True
+hipotensão,IF,False,,True
+hipotensão,qualquer,True,0.0,True
+hipotensão,2 camadas,True,1.0,True
+deriva lenta da PA,NEWS2,True,1.0,True
+deriva lenta da PA,z,False,,True
+deriva lenta da PA,IF,True,13.0,True
+deriva lenta da PA,qualquer,True,1.0,True
+deriva lenta da PA,2 camadas,True,23.0,True
+febre,NEWS2,True,1.0,True
+febre,z,True,1.0,True
+febre,IF,True,3.0,True
+febre,qualquer,True,1.0,True
+febre,2 camadas,True,1.0,True
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,False,,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,False,,False
+taquicardia,2 camadas,False,,False
+hipotensão,NEWS2,True,2.0,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,2.0,False
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,20.0,False
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,True,15.0,False
+deriva lenta da PA,qualquer,True,15.0,False
+deriva lenta da PA,2 camadas,False,,False
+febre,NEWS2,True,1.0,False
+febre,z,False,,False
+febre,IF,False,,False
+febre,qualquer,True,1.0,False
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+queda de SpO2,NEWS2,True,0.0,True
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,3.0,True
+taquicardia,z,False,,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,3.0,True
+taquicardia,2 camadas,False,,False
+hipotensão,NEWS2,True,1.0,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,1.0,False
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,0.0,True
+deriva lenta da PA,z,True,14.0,True
+deriva lenta da PA,IF,False,,False
+deriva lenta da PA,qualquer,True,0.0,True
+deriva lenta da PA,2 camadas,True,14.0,False
+febre,NEWS2,True,5.0,True
+febre,z,False,,False
+febre,IF,True,8.0,False
+febre,qualquer,True,5.0,True
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,True,1.0,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,3.0,False
+taquicardia,z,True,1.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,1.0,False
+taquicardia,2 camadas,True,3.0,False
+hipotensão,NEWS2,False,,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,False,,False
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,6.0,True
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,False,,False
+deriva lenta da PA,qualquer,True,6.0,True
+deriva lenta da PA,2 camadas,False,,False
+febre,NEWS2,True,6.0,False
+febre,z,True,7.0,True
+febre,IF,False,,False
+febre,qualquer,True,6.0,True
+febre,2 camadas,True,7.0,False
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,False,,False
+queda de SpO2,IF,True,0.0,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,1.0,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,False
+taquicardia,2 camadas,True,1.0,False
+hipotensão,NEWS2,True,2.0,False
+hipotensão,z,False,,False
+hipotensão,IF,True,0.0,False
+hipotensão,qualquer,True,0.0,False
+hipotensão,2 camadas,True,2.0,False
+febre,NEWS2,True,3.0,False
+febre,z,False,,False
+febre,IF,True,2.0,False
+febre,qualquer,True,2.0,False
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,False,,True
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,True,0.0,True
+taquicardia,z,True,1.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,True,1.0,False
+hipotensão,NEWS2,False,,False
+hipotensão,z,True,3.0,False
+hipotensão,IF,True,3.0,False
+hipotensão,qualquer,True,3.0,False
+hipotensão,2 camadas,True,3.0,False
+deriva lenta da PA,NEWS2,True,0.0,True
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,False,,False
+deriva lenta da PA,qualquer,True,0.0,True
+deriva lenta da PA,2 camadas,False,,False
+febre,NEWS2,False,,True
+febre,z,True,7.0,True
+febre,IF,True,7.0,True
+febre,qualquer,True,7.0,True
+febre,2 camadas,True,7.0,True
+queda de SpO2,NEWS2,True,0.0,True
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,True
+taquicardia,z,True,4.0,True
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,4.0,True
+taquicardia,2 camadas,True,4.0,True
+hipotensão,NEWS2,True,0.0,True
+hipotensão,z,True,0.0,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,0.0,True
+hipotensão,2 camadas,True,0.0,False
+deriva lenta da PA,NEWS2,True,8.0,True
+deriva lenta da PA,z,True,17.0,True
+deriva lenta da PA,IF,True,18.0,False
+deriva lenta da PA,qualquer,True,8.0,True
+deriva lenta da PA,2 camadas,True,17.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,False,,False
+febre,qualquer,False,,False
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,True,0.0,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,False
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,True,4.0,True
+hipotensão,z,True,2.0,False
+hipotensão,IF,True,0.0,False
+hipotensão,qualquer,True,0.0,True
+hipotensão,2 camadas,True,2.0,False
+deriva lenta da PA,NEWS2,False,,True
+deriva lenta da PA,z,True,9.0,True
+deriva lenta da PA,IF,True,14.0,False
+deriva lenta da PA,qualquer,True,9.0,True
+deriva lenta da PA,2 camadas,True,9.0,True
+febre,NEWS2,True,5.0,True
+febre,z,False,,False
+febre,IF,True,8.0,True
+febre,qualquer,True,5.0,True
+febre,2 camadas,True,8.0,True
+queda de SpO2,NEWS2,True,1.0,True
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,True,1.0,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,1.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,True,0.0,True
+taquicardia,qualquer,True,0.0,True
+taquicardia,2 camadas,True,0.0,True
+hipotensão,NEWS2,False,,False
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,False,,False
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,6.0,True
+deriva lenta da PA,z,False,,False
+deriva lenta da PA,IF,True,24.0,True
+deriva lenta da PA,qualquer,True,6.0,True
+deriva lenta da PA,2 camadas,True,24.0,True
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,True,3.0,True
+febre,qualquer,True,3.0,True
+febre,2 camadas,True,3.0,True
+queda de SpO2,NEWS2,True,1.0,True
+queda de SpO2,z,False,,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,1.0,True
+queda de SpO2,2 camadas,True,1.0,False
+taquicardia,NEWS2,False,,True
+taquicardia,z,False,,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,False,,True
+taquicardia,2 camadas,False,,False
+hipotensão,NEWS2,True,2.0,True
+hipotensão,z,False,,False
+hipotensão,IF,True,2.0,False
+hipotensão,qualquer,True,2.0,True
+hipotensão,2 camadas,True,2.0,False
+deriva lenta da PA,NEWS2,True,1.0,True
+deriva lenta da PA,z,True,15.0,True
+deriva lenta da PA,IF,True,13.0,False
+deriva lenta da PA,qualquer,True,1.0,True
+deriva lenta da PA,2 camadas,True,15.0,True
+febre,NEWS2,True,2.0,True
+febre,z,False,,False
+febre,IF,False,,False
+febre,qualquer,True,2.0,True
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,False,,False
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,False
+queda de SpO2,2 camadas,True,0.0,False
+taquicardia,NEWS2,False,,False
+taquicardia,z,True,0.0,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,0.0,False
+taquicardia,2 camadas,True,0.0,False
+hipotensão,NEWS2,False,,True
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,False,,True
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,False,,False
+deriva lenta da PA,z,True,13.0,True
+deriva lenta da PA,IF,True,22.0,False
+deriva lenta da PA,qualquer,True,13.0,True
+deriva lenta da PA,2 camadas,True,13.0,True
+febre,NEWS2,True,1.0,True
+febre,z,False,,False
+febre,IF,False,,False
+febre,qualquer,True,1.0,True
+febre,2 camadas,False,,False
+queda de SpO2,NEWS2,True,1.0,True
+queda de SpO2,z,True,0.0,False
+queda de SpO2,IF,False,,False
+queda de SpO2,qualquer,True,0.0,True
+queda de SpO2,2 camadas,True,1.0,False
+taquicardia,NEWS2,True,2.0,False
+taquicardia,z,False,,False
+taquicardia,IF,False,,False
+taquicardia,qualquer,True,2.0,False
+taquicardia,2 camadas,False,,False
+hipotensão,NEWS2,True,0.0,True
+hipotensão,z,False,,False
+hipotensão,IF,False,,False
+hipotensão,qualquer,True,0.0,True
+hipotensão,2 camadas,False,,False
+deriva lenta da PA,NEWS2,True,22.0,False
+deriva lenta da PA,z,True,22.0,True
+deriva lenta da PA,IF,False,,True
+deriva lenta da PA,qualquer,True,22.0,True
+deriva lenta da PA,2 camadas,True,22.0,False
+febre,NEWS2,False,,False
+febre,z,False,,False
+febre,IF,True,6.0,False
+febre,qualquer,True,6.0,False
+febre,2 camadas,False,,False

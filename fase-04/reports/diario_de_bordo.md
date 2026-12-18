@@ -1254,3 +1254,241 @@ complemento).
 - limiares da voz e leitura dos roteiros.
 
 Total do projeto: 40 testes passando.
+
+## 4. Anomalias: sinais vitais e prescrições (MIMIC-IV Demo, 18/12/2026)
+
+Scripts:
+
+- `src/anomalias.py`: detectores **causais e incrementais**, reutilizáveis no simulador da
+  Etapa 5. `MonitorVitais` recebe uma hora por vez e `MonitorPrescricoes`, uma prescrição por vez;
+  nenhum dos dois olha adiante.
+- `src/anomalias_vitais.py` e `src/anomalias_prescricoes.py`: avaliação.
+
+Testes em `tests/test_anomalias.py`. Saídas em `outputs/anomalias/`: `sinais_vitais.md`,
+`prescricoes.md`, tabelas `.csv` e figuras `exemplo_*.png`.
+
+### 4.1 Séries horárias e separação
+
+- **Série horária:** a hora *h* de uma estadia recebe o último valor medido em (*h*−1, *h*] desde a
+  entrada na UTI.
+- **Último valor válido:** o NEWS2 e a Isolation Forest usam o último valor com validade limitada
+  (4 h para FC, FR, SpO2 e PA; 8 h para temperatura e consciência; 12 h para o dispositivo de O2).
+  O z robusto usa só medidas reais.
+- **Medidas implausíveis:** 93 de 88.114, descartadas.
+- **Separação por paciente** (semente 0):
+
+  | Grupo | Pacientes | Estadias | Uso |
+  |---|---|---|---|
+  | treino | 50 | 66 | Isolation Forest |
+  | validação | 25 | 34 | limiares |
+  | teste | 25 | 40 | avaliação |
+
+  A mesma separação vale para as prescrições.
+
+### 4.2 Camadas
+
+**1. NEWS2** (faixas oficiais do RCP 2017, escala 1 de SpO2):
+
+- **Nível:** baixo (0–4), médio (5–6 ou 3 pontos num parâmetro), alto (≥ 7).
+- **Consciência:** o enunciado supunha que ela faltava no demo, mas **o GCS está no
+  `chartevents`**. Usei "alerta" = olhos 4, verbal 5 e motor 6; qualquer outro valor vale 3 pontos.
+- **O2 suplementar:** dispositivo de O2 registrado, fluxo de O2 > 0 ou FiO2 > 21%.
+- **Cobertura e limitação de UTI:** os 7 componentes existem em 94–99% das horas. Mas o
+  paciente está "não alerta" em **57% das horas** (sedação, intubação: verbal "No Response-ETT") e
+  em O2 suplementar em **74%**. O NEWS2 foi feito para enfermaria; na UTI, 5 dos pontos são
+  crônicos. A consciência "nova" do NEWS2 não se distingue da sedação.
+
+**2. z robusto do próprio paciente:**
+
+- (x − mediana) ÷ max(1,4826·MAD, piso), contra as medidas das últimas 24 h da mesma estadia;
+- pisos: FC 3, FR 1,5, SpO2 1, PAS 5, PAM 4 e temperatura 0,2;
+- aquecimento de pelo menos 12 medidas na janela;
+- sinais: FC, FR, SpO2, PAS, PAM e temperatura.
+
+**3. Isolation Forest** (200 árvores) sobre os 7 sinais (último valor válido, mediana do treino
+nos ausentes), treinada nas 4.429 horas das estadias de treino.
+
+**Alarme = borda de subida.** Cada camada tem um estado (NEWS2 no nível do limiar ou acima,
+|z| ≥ limiar, pontuação ≥ limiar). O alarme é a hora em que o estado **liga**, ou em que o NEWS2
+sobe de nível, e não cada hora em alarme. Isso evita um alarme por hora num paciente
+persistentemente grave. Em troca, uma piora **dentro** do nível "alto" não gera alarme novo: na
+estadia real da figura `exemplo_real.png`, a PAS cai de ~100 para 66 mmHg em 30 h sem novo alarme
+do NEWS2. No painel da Etapa 5, o estado deve continuar visível, e não só o alarme.
+
+**Combinações:** "qualquer" (OU das três) e "2 camadas" (duas ou mais em alarme ao mesmo tempo).
+
+**Equivalência:** a avaliação aplica os limiares às pontuações por hora em lote. Um teste garante
+que o resultado é idêntico ao do monitor incremental hora a hora.
+
+### 4.3 Avaliação A: anomalias injetadas
+
+As anomalias são injetadas nas medidas reais (só nas horas com medida do sinal), uma de cada tipo
+por estadia, em hora sorteada depois de 36 h:
+
+| Tipo | Alteração | Duração |
+|---|---|---|
+| queda súbita de SpO2 | −10 pontos (mínimo 70) | 3 h |
+| taquicardia | FC +40 | 4 h |
+| hipotensão | PAS −35, PAM −25, PAD −20 | 4 h |
+| deriva lenta da PA | PAS −1,5 mmHg/h (−36 ao fim), PAM e PAD proporcionais | 24 h |
+| febre | temperatura +1,8 °C | 8 h |
+
+**Métricas:**
+
+- **detecção:** um alarme entre o início e o fim da anomalia;
+- **atraso:** horas entre o início e o alarme;
+- **acaso:** a mesma janela na estadia **sem** injeção (com que frequência a camada já
+  dispararia ali de qualquer jeito);
+- **falsos alarmes:** todos os alarmes nas estadias de teste sem injeção, por paciente-dia. É um
+  limite superior, porque inclui pioras reais.
+
+**Limiares escolhidos na validação** (111 injeções), pela regra de maior recall com ≤ 1 falso
+alarme por paciente-dia:
+
+- **|z| ≥ 5:** recall 0,52 com 0,90 falso alarme/dia; com 4, seriam 1,66/dia.
+- **Isolation Forest ≥ percentil 97,5** do treino: recall 0,46 com 0,59/dia.
+- **NEWS2:** **nenhum nível** atende ao critério (médio 3,7/dia; alto 2,5/dia). Pela regra, ficou
+  o de menor taxa, o **"alto"**.
+
+**Teste** (113 injeções em 40 estadias):
+
+| Camada | Recall | Acaso | Recall − acaso | Falsos alarmes / paciente-dia | Atraso mediano (h) |
+|---|---|---|---|---|---|
+| NEWS2 (alto) | 0,62 | 0,50 | 0,12 | 2,33 | 1,0 |
+| z robusto (\|z\| ≥ 5) | 0,56 | 0,27 | 0,28 | 0,96 | 0,0 |
+| Isolation Forest (p97,5) | 0,39 | 0,19 | 0,20 | 0,56 | 3,0 |
+| qualquer camada | 0,90 | 0,62 | 0,28 | 3,46 | 0,5 |
+| **2 camadas** | **0,67** | **0,28** | **0,39** | **1,10** | **1,0** |
+
+Recall − acaso por tipo:
+
+| Tipo (n) | NEWS2 | z | IF | 2 camadas |
+|---|---|---|---|---|
+| queda de SpO2 (24) | 0,33 | 0,66 | 0,25 | **0,88** |
+| taquicardia (23) | 0,09 | 0,61 | 0,13 | 0,53 |
+| hipotensão (23) | 0,05 | 0,13 | 0,17 | 0,22 |
+| febre (22) | 0,10 | 0,00 | 0,37 | 0,18 |
+| deriva lenta da PA (21) | 0,05 | −0,05 | 0,09 | 0,09 |
+
+- **Taxa de fundo.** O "acaso" mostra o problema da UTI: o NEWS2 já dispara em metade das
+  janelas sem anomalia nenhuma. O recall bruto engana, e por isso a tabela traz o excesso sobre o
+  acaso.
+- **"2 camadas" é o melhor compromisso:** dá o maior excesso sobre o acaso (0,39) com 1,1 falso
+  alarme por paciente-dia.
+- **Mudanças bruscas de um sinal** (queda de SpO2, taquicardia): o z robusto do próprio paciente
+  é o detector certo, com atraso mediano de 0 h.
+- **Hipotensão:** é detectada pouco acima do acaso. A PA dessas estadias já oscila muito, e
+  −35 mmHg nem sempre se destaca.
+- **Febre:** quem mais detecta é a Isolation Forest. O z tem só ~6 medidas de temperatura por dia
+  na janela, e a febre de 8 h cai em 1 ou 2 medidas.
+- **Deriva lenta: nenhuma camada detecta acima do acaso.** A janela de 24 h do z robusto se
+  adapta à deriva, e o resultado chega a ficar abaixo do acaso. Detectar deriva exigiria uma
+  referência mais longa ou fixa (por exemplo, a mediana das primeiras 24 h) ou um teste de
+  tendência (CUSUM). Fica como opção.
+
+### 4.4 Avaliação B (exploratória): alarmes em dados reais
+
+**Desfechos** (de `inputevents`):
+
+- início de vasopressor sem vasopressor nas 6 h anteriores (norepinefrina, epinefrina, fenilefrina,
+  vasopressina, dopamina);
+- primeiro uso de cada antibiótico IV na estadia.
+
+**Comparação:** a fração de alarmes seguidos de um início nas 6 h seguintes contra a fração de todas
+as horas seguidas de um início (taxa basal).
+
+**Amostras:** NEWS2 e z usam as 140 estadias; a Isolation Forest e as combinações, só as 74 fora do
+treino.
+
+| Camada | Desfecho | Alarmes | Seguidos em 6 h | % após alarme | % basal | Razão |
+|---|---|---|---|---|---|---|
+| NEWS2 | vasopressor | 1.211 | 36 | 3,0 | 2,4 | 1,24 |
+| NEWS2 | antibiótico | 1.211 | 112 | 9,2 | 7,7 | 1,20 |
+| z | vasopressor | 454 | 19 | 4,2 | 2,4 | 1,74 |
+| z | antibiótico | 454 | 27 | 6,0 | 7,7 | 0,77 |
+| IF | vasopressor | 185 | 1 | 0,5 | 2,1 | 0,26 |
+| IF | antibiótico | 185 | 16 | 8,6 | 7,3 | 1,18 |
+| 2 camadas | qualquer um | 325 | 30 | 9,2 | 9,1 | 1,02 |
+
+**Leitura:**
+
+- O sinal é fraco: as razões ficam entre 0,8 e 1,7, com poucos eventos (19 inícios de
+  vasopressor após alarme do z).
+- Com essa amostra, não dá para afirmar que os alarmes antecipam tratamento.
+- Há três confusões:
+  - o tratamento começa por motivos que os sinais vitais não mostram;
+  - o vasopressor muitas vezes já está correndo quando o alarme dispara;
+  - o próprio tratamento muda os sinais.
+- É uma avaliação exploratória, como o enunciado pede, e só um conjunto maior (o MIMIC-IV
+  completo, com credenciamento) permitiria uma conclusão.
+
+### 4.5 Prescrições
+
+- **Base:** só prescrições `MAIN`, ou seja, sem os diluentes da prescrição (`BASE`). Ficam as que
+  têm dose numérica > 0, unidade e via: 12.961 de 18.087.
+- **Faixa típica:** por (medicamento, unidade, via), com os percentis 2,5–97,5 dos pacientes de
+  treino e validação. São 189 grupos com ≥ 10 prescrições.
+
+Regras do `MonitorPrescricoes` (causal, na ordem do tempo):
+
+- **fora da faixa** (nível médio): dose < p2,5 ÷ 2 ou > p97,5 × 2;
+- **mudança ≥ 3x** (nível médio): contra a dose anterior do mesmo paciente, mesmo medicamento,
+  unidade e via, **exceto insulina** (escala móvel por glicemia);
+- **casa decimal** (nível alto): razão entre 8 e 12,5 (ou o inverso) contra a dose anterior, ou
+  contra a mediana do medicamento quando também está fora da faixa.
+
+**Avaliação.** São 3.698 prescrições dos 25 pacientes de teste; 83% têm faixa típica e 63% têm dose
+anterior. Cada prescrição é avaliada também com a dose multiplicada por 10, 0,1 e 3, sem alterar o
+histórico.
+
+| Erro | Todas | Com faixa típica | Com dose anterior |
+|---|---|---|---|
+| 10x | 0,85 | 0,93 | 0,96 |
+| 0,1x | 0,87 | 0,96 | 0,97 |
+| 3x | 0,65 | 0,71 | 0,80 |
+
+- Nos erros de 10x, a regra de casa decimal identifica o tipo em 73% dos casos com faixa típica.
+- **Os erros que escapam** caem em três casos:
+  - o medicamento não tem faixa típica e não há dose anterior;
+  - a faixa típica é larga (insulina, com doses de 0,5 a 135 UI);
+  - no 3x, a nova dose ainda cabe na faixa e é a primeira do paciente.
+
+**Prescrições originais.** 137 de 3.698 (3,7%) são sinalizadas, quase todas pela regra de 3x
+(3,4%); fora da faixa, 0,16%, e casa decimal, 0,22%.
+
+**Amostra revisada:** 25 sinalizações sorteadas, em `prescricoes_amostra_revisao.csv`. A revisão é
+minha, não clínica:
+
+| Categoria | Casos | O que é |
+|---|---|---|
+| "Sodium Chloride 0.9% Flush" | 10 | 3, 10 e 20 mL: volume de lavagem de cateter, não dose |
+| infusão contínua (`IV DRIP`: propofol, fenilefrina) | 5 | o campo de dose é o conteúdo da bolsa (200 × 1.000 mg), não a taxa |
+| ajustes clínicos plausíveis | 10 | furosemida 120 → 20 mg; potássio 20 → 60 mEq; lisinopril 5 → 20 mg; amiodarona 150 → 600 mg (ataque e manutenção); paracetamol; hidromorfona 0,125 → 0,5 mg; sertralina 200 → 50 mg |
+
+- Nenhuma parece erro de prescrição.
+- **Observação feita depois de ver os dados** (não aplicada à regra): excluir os flushes e as
+  infusões contínuas baixaria a sinalização das originais de 3,7% para 1,9% (62 de 3.292). Na
+  Etapa 5 vale tratá-los à parte: infusões pela taxa (`inputevents`), e flush fora da checagem.
+
+### 4.6 Ressalvas
+
+- O demo tem 100 pacientes; teste com 25. As injeções são sintéticas e isoladas (por exemplo, a
+  febre não sobe a FC junto), e caem em estadias que já têm pioras reais.
+- O NEWS2 não foi validado para UTI, e a consciência derivada do GCS confunde sedação com alteração
+  aguda.
+- A Isolation Forest é populacional: pacientes com sinais basais fora do comum disparam mais.
+- Nas prescrições, a "dose" do MIMIC mistura dose por administração, volume e conteúdo de bolsa;
+  a frequência (`doses_per_24_hrs`) não entra na regra.
+
+### 4.7 Testes
+
+`tests/test_anomalias.py` (9 testes):
+
+- faixas oficiais do NEWS2 e nível por parâmetro único;
+- aquecimento, piso e janela do z robusto;
+- alarme só na subida;
+- equivalência lote × incremental (com Isolation Forest);
+- injeção restrita à janela;
+- casa decimal, mudança ≥ 3x, registro do histórico e exceção da insulina.
+
+Total do projeto: 49 testes passando.

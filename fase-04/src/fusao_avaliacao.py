@@ -15,6 +15,7 @@ import pandas as pd
 
 import simulador as sm
 from eda_style import GRADE, TEXTO, TEXTO_2, md_tabela
+import fusao as fu
 from fusao import ORD, classe_medicamento
 
 COR_NIVEL = {"observação": "#fbb315", "alerta": "#f18a59", "urgente": "#dc3c3d"}   # status (sempre com rótulo)
@@ -176,6 +177,43 @@ def figura(resultados: dict, cfgs: dict, caminho):
     plt.close(fig)
 
 
+# ================================================================ Etapa 5b: agrupamento e robustez de B
+
+def cenario_agrupamento(nome: str, cfg: dict, cenario: str, pasta) -> list[dict]:
+    """Roda um paciente com fluxo real (SQLite temporário) e o agrupamento ligado.
+    cenario: "ninguém responde" (todo alerta escalona até sem resposta) ou "confirma em 5 min"."""
+    from fluxo_alerta import FluxoAlerta
+    fl = FluxoAlerta(str(pasta / f"{nome}_{len(cenario)}.sqlite"), execucao=f"aval-{nome}")
+    notificar = None
+    if cenario.startswith("confirma"):
+        def notificar(a, T):
+            fl.confirmar(a["fluxo"], "robô de avaliação", "confirmação automática", T + 5 / 60, None)
+    res = sm.executar_varios([sm.Plano(nome, cfg)], fluxo=fl, ao_notificar=notificar)[nome]
+    out = [{"paciente": nome, "cenário": cenario, "alerta": a["id"], "t (h)": round(a["t"], 3), "nível": a["nivel"],
+             "motivo (chave)": a["chave"], "decisão": a["decisao"], "por quê": a["motivo_decisao"],
+             "fluxo": (fl.situacao(a["fluxo"])["status"] if a.get("fluxo") else "—")} for a in res["alertas"]]
+    fl.fechar()
+    return out
+
+
+def robustez_b(cfg: dict) -> tuple[pd.DataFrame, list[dict]]:
+    """R1 sem o ajuste pós-hoc da Etapa 3 que lê "acelerado" + coração como palpitação."""
+    import copy
+    var = copy.deepcopy(cfg)
+    var["consultas"][0]["excluir_origem"] = "complemento (local: coração)"
+    linhas = []
+    for rotulo, c in [("com o ajuste (Etapa 3)", cfg), ("sem 'acelerado' + coração", var)]:
+        res = sm.executar("B", c)
+        cons = next(e for e in res["eventos"] if e.modalidade == "consulta")
+        card = sorted({x["texto"] for x in cons.dados["conceitos"] if x["cui"] in ({fu.PALPITACAO} | fu.EDEMA)})
+        linhas.append({"variante": rotulo, "sintomas cardíacos na consulta": ", ".join(card) or "—",
+                       "alertas": "; ".join(f"{a['nivel']} em {a['t']:.3f} h ({', '.join(a['regras'])})"
+                                            for a in res["alertas"]) or "nenhum",
+                       "motivo R1": next((m for a in res["alertas"] for m in a["motivos"] if m.startswith("regra R1")),
+                                         "—")})
+    return pd.DataFrame(linhas), linhas
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     conf = sm.ler_config()
@@ -203,6 +241,19 @@ def main():
             print(f"   t={a['t']:.3f} {a['nivel']}: {' | '.join(a['motivos'])}")
     gab = pd.DataFrame(linhas)
     gab.to_csv(sm.SAIDA / "gabarito_vs_obtido.csv", index=False)
+    rob, _ = robustez_b(cfgs["B"])
+    rob.to_csv(sm.SAIDA / "robustez_b.csv", index=False)
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        agr = pd.DataFrame([x for cen in ["ninguém responde", "confirma em 5 min"] for nome, cfg in cfgs.items()
+                            for x in cenario_agrupamento(nome, cfg, cen, Path(tmp))])
+    agr.to_csv(sm.SAIDA / "agrupamento.csv", index=False)
+    agr_resumo = (agr.groupby(["cenário", "paciente"]).decisão.value_counts().unstack(fill_value=0)
+                  .reindex(columns=["novo", "anexado", "registrado"], fill_value=0).reset_index()
+                  .assign(**{"alertas da fusão": lambda d: d[["novo", "anexado", "registrado"]].sum(axis=1)}))
+    print(rob.to_string(index=False))
+    print(agr.to_string(index=False))
     figura(resultados, cfgs, sm.SAIDA / "linhas_do_tempo.png")
     print(gab.drop(columns=["motivos"]).to_string(index=False))
 
@@ -219,6 +270,17 @@ def main():
         "(h-1, h]). `processamento` = tempo real entre o simulador emitir o evento e a fusão emitir o alerta.",
         f"Alertas previstos: {n_prev}; encontrados no nível e na janela: {n_ok}; alertas não previstos: {n_extra}.",
         md_tabela(gab.drop(columns=["motivos"]), floatfmt=".1f"),
+        "## Robustez de B: R1 sem o ajuste \"acelerado\" + coração = palpitação (Etapa 5b)",
+        "Na Etapa 3, \"meio acelerado\" só virou palpitação por um complemento local (local: coração), decidido "
+        "depois de ver a transcrição. Aqui a consulta 03 entra sem esse conceito; sobra o edema (\"inchadas\").",
+        md_tabela(rob),
+        "## Agrupamento de alertas (Etapa 5b)",
+        "Decisão de desenho (`fusao.Agrupador`): mesmo motivo com alerta pendente → anexa evidência sem notificar; "
+        "confirmado há < 2 h simuladas e sem piora → registra sem notificar; expirado sem resposta, confirmado "
+        "há ≥ 2 h, ou piora (nível maior, SpO2 menor ou NEWS2 maior que no alerta notificado) → novo alerta. "
+        "Rodado com o fluxo real (SQLite temporário) em dois cenários de resposta.",
+        md_tabela(agr_resumo),
+        md_tabela(agr),
         "## Motivos de cada alerta obtido",
         md_tabela(gab[gab.motivos != ""][["paciente", "obtido", "motivos"]]),
         "## Linhas do tempo",

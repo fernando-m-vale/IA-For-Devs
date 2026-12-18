@@ -16,6 +16,7 @@ os dados reais pelo simulador + fusão (sem consulta e sem vídeo):
   D controle: outra estadia estável. Consulta 01 (lombalgia) na hora 12; fisioterapia PM_000
     (todas as repetições corretas) na hora 20.
 
+Cada composição usa um paciente MIMIC (subject_id) diferente das outras.
 Preferência: estadias de TESTE da separação da Etapa 4 (a Isolation Forest e as faixas de dose não
 as viram); entre as que atendem, a mais curta (simulação mais rápida), desempate pelo stay_id.
 
@@ -95,14 +96,19 @@ def main():
     df["ordem_grupo"] = df.grupo.map({g: i for i, g in enumerate(GRUPOS)})
     df = df.sort_values(["ordem_grupo", "horas", "stay_id"])
 
-    def pega(mask, excluir=()):
-        d = df[mask & ~df.stay_id.isin(excluir)]
-        return d.iloc[0] if len(d) else None
+    usados = set()      # pacientes MIMIC (subject_id) distintos entre as composições (Etapa 5b)
+
+    def pega(mask):
+        d = df[mask & ~df.subject_id.isin(usados)]
+        if not len(d):
+            raise SystemExit("nenhuma estadia atende ao critério com paciente MIMIC ainda não usado")
+        usados.add(int(d.iloc[0].subject_id))
+        return d.iloc[0]
 
     a = pega(df.A_h.notna())
-    c = pega(df.C_h.notna(), [a.stay_id])
-    estaveis = df[df.estavel & ~df.stay_id.isin([a.stay_id, c.stay_id])]
-    b, d = estaveis.iloc[0], estaveis.iloc[1]
+    c = pega(df.C_h.notna())
+    b = pega(df.estavel)
+    d = pega(df.estavel)
 
     def est(r):
         return {"stay_id": int(r.stay_id), "subject_id": int(r.subject_id), "hadm_id": int(r.hadm_id),
@@ -147,7 +153,7 @@ def main():
                       {"nivel": "urgente", "regra": "R2 queda + anticoagulante", "de_h": hc, "ate_h": hc + 0.1,
                        "evento_referencia": "início da queda no vídeo (rótulo 'caindo')", "ref_h": None}]}},
             "D": {"nome": "D — controle", "composicao": True, "estadia": est(d),
-                  "criterio": "outra estadia estável (mesmo critério de B)",
+                  "criterio": "outra estadia estável (mesmo critério de B), de outro paciente MIMIC",
                   "consultas": [{"gravacao": "consulta_01_controle", "hora": 12.0}],
                   "videos": [{"tipo": "fisioterapia", "fonte": "PM_000", "hora": 20.0}],
                   "prescricoes_inseridas": [],

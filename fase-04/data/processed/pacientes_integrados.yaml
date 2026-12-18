@@ -93,12 +93,12 @@ pacientes:
     nome: D — controle
     composicao: true
     estadia:
-      stay_id: 38559363
-      subject_id: 10039708
-      hadm_id: 23819016
+      stay_id: 32604416
+      subject_id: 10005817
+      hadm_id: 20626031
       grupo_etapa4: teste
-      horas: 44.0
-    criterio: outra estadia estável (mesmo critério de B)
+      horas: 56.0
+    criterio: outra estadia estável (mesmo critério de B), de outro paciente MIMIC
     consultas:
     - gravacao: consulta_01_controle
       hora: 12.0

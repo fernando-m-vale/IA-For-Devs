@@ -13,6 +13,8 @@
    "regras": [
     "R1 sintoma cardíaco + cardiotóxico"
    ],
+   "chave": "R1 sintoma cardíaco + cardiotóxico",
+   "valores": {},
    "evento_gatilho": {
     "id": "B-0076",
     "modalidade": "consulta",
@@ -72,7 +74,11 @@
      }
     }
    ],
-   "latencia_processamento_ms": 0.12
+   "latencia_processamento_ms": 0.1,
+   "T": 30.016,
+   "decisao": "novo",
+   "motivo_decisao": "primeiro alerta com este motivo",
+   "referencia": null
   }
  ],
  "estado_final": {

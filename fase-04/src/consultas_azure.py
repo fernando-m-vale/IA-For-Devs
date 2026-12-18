@@ -25,6 +25,9 @@ BRUTO = RAIZ / "data" / "raw" / "consultas"
 CACHE = RAIZ / "data" / "processed" / "consultas"
 SR = 16000
 SEGREDOS = ["AZURE_SPEECH_KEY", "AZURE_LANGUAGE_KEY"]
+# Modo ao vivo (Etapa 5b, simulador --azure-ao-vivo): a transcrição vai para um cache SEPARADO
+# (`<nome>_stt_aovivo.json`, não altera a da Etapa 3) e o Language é chamado sem ler o cache.
+AO_VIVO = False
 
 
 class ErroAzure(RuntimeError):
@@ -69,7 +72,7 @@ def transcrever(nome: str, refazer: bool = False, lista: list[str] | None = None
     """Lista de frases reconhecidas (JSON detalhado do serviço: Display, Lexical, Words...).
     `lista`: lista de frases (phrase list) para favorecer termos do domínio no reconhecimento."""
     import azure.cognitiveservices.speech as speechsdk
-    cache = CACHE / f"{nome}_stt{'_lista' if lista else ''}.json"
+    cache = CACHE / f"{nome}_stt{'_lista' if lista else ''}{'_aovivo' if AO_VIVO else ''}.json"
     if cache.exists() and not refazer:
         return json.loads(cache.read_text(encoding="utf-8"))
     wav = converter(nome)
@@ -146,7 +149,7 @@ def saude(textos: list[str], lingua: str = "pt") -> list[dict]:
     """Text Analytics for Health, um documento por texto: entidades e relações."""
     from azure.core.exceptions import HttpResponseError
     cache = _chave("ta4h", textos, lingua)
-    if cache.exists():
+    if cache.exists() and not AO_VIVO:
         return json.loads(cache.read_text(encoding="utf-8"))
     cli = _cliente()
     try:
@@ -170,7 +173,7 @@ def saude(textos: list[str], lingua: str = "pt") -> list[dict]:
 def sentimento(textos: list[str], lingua: str = "pt-BR") -> list[dict]:
     from azure.core.exceptions import HttpResponseError
     cache = _chave("sent", textos, lingua)
-    if cache.exists():
+    if cache.exists() and not AO_VIVO:
         return json.loads(cache.read_text(encoding="utf-8"))
     cli = _cliente()
     saida = []

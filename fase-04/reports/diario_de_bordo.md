@@ -1579,7 +1579,7 @@ Critérios aplicados por `src/pacientes_integrados.py`:
 | A deterioração respiratória | 33281088 (teste), simulada até 67 h | primeira hora ≥ 36 com sinais vitais em alerta e SpO2 alterada (h* = 43), sem SpO2 alterada nas 8 h anteriores e sem alerta antes | consulta 02 (dispneia) em h* − 4 |
 | B cardiotoxicidade | 35065627 (teste), 41 h | estável: nenhum alerta da fusão com os dados reais | trastuzumabe 420 mg IV **inserido** na hora 4; consulta 03 na hora 30 |
 | C queda | 36734659 (teste), 15 h | heparina SC real ativa (início 1,5 h); sem alerta antes da queda | fall-01 na hora 6 |
-| D controle | 38559363 (teste), 44 h | estável (mesmo critério de B) | consulta 01 na hora 12; fisioterapia PM_000 (todas as repetições corretas) na hora 20 |
+| D controle | 32604416 (teste), 56 h (*Etapa 5b*; era 38559363) | estável (mesmo critério de B), de outro paciente MIMIC | consulta 01 na hora 12; fisioterapia PM_000 (todas as repetições corretas) na hora 20 |
 
 - **Critérios exigentes.** Das 74 estadias de teste e validação, só **1** atende ao critério de A e
   só 6 são estáveis.
@@ -1694,6 +1694,7 @@ com alerta pendente) e observa o banco.
     confirmação.
   - O simulador confere o estado logo antes de escalonar, mas não há trava. Fica uma janela pequena
     de corrida; o SQLite está em modo WAL.
+  - *Resolvido na Etapa 5b (5.12): reserva atômica na tabela `controle`.*
 - **PID no Windows.** O `Popen` devolve o PID do lançador do venv, não o do interpretador. O
   relatório usa o PID impresso pelo próprio simulador.
 - **`--azure-ao-vivo`.** Foi testado sem rede: mesmo caminho de código, com a transcrição e os
@@ -1715,3 +1716,168 @@ com alerta pendente) e observa o banco.
 - caminho `--azure-ao-vivo` com cache.
 
 Total do projeto: 63 testes passando.
+
+## 5b. Correções da fusão e painel de alertas (Etapa 5b, 18/12/2026)
+
+### 5.10 Pacientes MIMIC distintos entre as composições
+
+- **Problema.** D (estadia 38559363) era do mesmo paciente MIMIC de A (subject 10039708).
+- **Correção.** `src/pacientes_integrados.py` agora exige que cada composição use um `subject_id`
+  ainda não usado.
+- **Resultado.** D passou para a próxima estadia estável de teste: **32604416** (subject
+  10005817, 56 h). A, B e C não mudaram.
+- **Avaliação refeita.**
+  - Os mesmos 4 de 4 alertas previstos.
+  - D: 154 eventos e nenhum alerta.
+  - O alerta não previsto de A às 47 h continua.
+
+### 5.11 Robustez de B (R1 sem o ajuste pós-hoc)
+
+- **Variante.** A consulta 03 foi rodada sem o conceito vindo do ajuste "acelerado" + coração =
+  palpitação (origem "complemento (local: coração)").
+  - Arquivo: `outputs/fusao/robustez_b.csv`.
+  - Seção "Robustez de B" em `avaliacao.md`.
+- **Resultado.** O alerta **se mantém**: alerta em 30,016 h pela R1.
+  - Sustentado só por "inchadas" (edema, C0038999), que vem do Text Analytics for Health sem
+    ajuste.
+  - Motivo: "sintoma cardíaco na consulta (inchadas) com Trastuzumab [inserido] ativo".
+- **Ressalva.** O alerta de B depende agora de um único termo da consulta. Se o TA4H não marcasse
+  "inchadas", não haveria alerta.
+
+### 5.12 Concorrência no fluxo de alerta
+
+Correção da ressalva de 5.8.
+
+- **Tabela `controle`.** Fica no mesmo SQLite do checkpoint, com uma linha por fluxo: estado, etapa
+  da cadeia, destinatário, prazo, dono.
+- **Reserva.** Confirmar, escalonar e anexar começam por uma reserva atômica:
+  1. `BEGIN IMMEDIATE`;
+  2. confere `estado = 'aguardando'` e, no escalonamento, que a etapa ainda é a esperada;
+  3. marca `ocupado` com o PID do processo;
+  4. `COMMIT`.
+- **Depois da reserva.** Só o processo que reservou retoma o grafo do LangGraph. Ao terminar, ele
+  copia o estado do grafo para `controle` e libera.
+- **Quem perde a corrida não grava nada.**
+  - A CLI responde "NÃO CONFIRMADO" com código de saída 2.
+  - O painel mostra o aviso.
+  - O simulador segue adiante.
+- **Teste.** Quatro processos independentes (`tests/_disputa.py`) partem no mesmo instante sobre o
+  mesmo alerta.
+  - Três combinações: só confirmações, só escalonamentos e mistas. Duas rodadas cada.
+  - Garantias verificadas:
+    - no máximo uma confirmação;
+    - no máximo um escalonamento da etapa 0;
+    - nunca escalonamento depois de confirmação;
+    - trilha e tabela de controle coerentes.
+  - Na versão mista, confirmar e escalonar podem ter sucesso juntos, na ordem "escalona → confirma":
+    a confirmação chega com o alerta ainda pendente no plantonista. Isso está correto. A primeira
+    versão do teste exigia um único vencedor e estava errada nesse ponto.
+- **Ressalva.** Se um processo morrer entre a reserva e a liberação, o fluxo fica `ocupado`. Não
+  há expiração da reserva, e a liberação teria de ser manual.
+
+### 5.13 Agrupamento de alertas (decisão de desenho)
+
+`fusao.Agrupador`. Cada alerta tem uma **chave**: as regras no nível do alerta ou, sem regra, as
+modalidades das evidências nesse nível. Tem também os **valores** de referência: SpO2 e NEWS2.
+
+| Situação do alerta anterior com a mesma chave | Decisão |
+|---|---|
+| nenhum | **novo** (notifica) |
+| piora: nível maior, ou SpO2 menor / NEWS2 maior | **novo** |
+| pendente (aguardando ou ocupado) | **anexado**: evidência na trilha do pendente, sem notificar |
+| confirmado há < 2 h simuladas, sem piora | **registrado**: sem notificar |
+| expirado sem resposta | **novo** |
+| confirmado há ≥ 2 h | **novo** |
+
+- **Testes próprios.** Os 8 casos da tabela, mais "sem fluxo" (comportamento da 5a). Também há
+  testes de `anexar` no fluxo.
+- **Efeito nos 4 pacientes: nenhum.** Rodado em dois cenários ("ninguém responde" e "confirma em
+  5 min"; `outputs/fusao/agrupamento.csv`), todos os alertas saem como **novo**.
+  - O alerta de A às 47 h continua: "piora em relação a A-alerta2: SpO2 90 → 89".
+  - Os outros motivos não se repetem nesses pacientes.
+
+### 5.14 `--azure-ao-vivo` com rede (consulta 03, paciente B)
+
+`src/azure_ao_vivo.py`. Arquivos: `outputs/fusao/azure_ao_vivo.md` e `.json`.
+
+- **Uma execução real**, com a transcrição refeita. O cache da Etapa 3 não foi sobrescrito: o
+  arquivo próprio é `_stt_aovivo.json`.
+- **Latência:**
+
+  | Etapa | Tempo |
+  |---|---|
+  | gravação | 57,6 s |
+  | conversão | 0,03 s |
+  | transcrição (Speech) | 26,7 s (0,46× a duração do áudio) |
+  | Text Analytics for Health | 13,2 s |
+  | sentimento | 1,5 s |
+  | processamento total | 42,6 s |
+  | do início da gravação ao resultado | 100,2 s |
+
+- **Consumo:** 57,6 s de áudio, 8 registros de TA4H e 5 registros de sentimento.
+- **Preço.** As páginas oficiais de preço mostraram "$-" na consulta, por isso não registrei valor
+  em dólar.
+  - O nível gratuito do Speech encontrado é de 5 h/mês; esta execução usou 0,3%.
+  - O nível gratuito do TA4H e o tier do recurso não foram verificados.
+- **Resultado igual ao salvo.** Os mesmos conceitos e o mesmo nível (observação). Em B, o mesmo
+  alerta R1 em 30,016 h.
+
+### 5.15 Painel (`src/painel.py`, Streamlit)
+
+- **Origem dos dados.** O simulador grava as tabelas `painel_*` (`src/painel_dados.py`) no mesmo
+  SQLite do fluxo.
+  - O painel só lê, com conexão somente leitura, e se atualiza a cada 2 s (`st.fragment`).
+  - A única escrita é a confirmação, que chama `confirmar_alerta.confirmar`, **a mesma função da
+    CLI**.
+- **Visão geral.**
+  - Um cartão por paciente com o **nível atual** (estado da fusão, não só o último alarme).
+  - O selo "COMPOSIÇÃO — não é paciente real" aparece em todas as vistas.
+  - Contagem de alertas notificados e pendentes.
+- **Paciente.**
+  - Linha do tempo: modalidades × tempo, cor pelo nível, losangos nos eventos marcados e linhas
+    verticais nos alertas.
+  - Evidências ativas, com modalidade, origem e validade.
+  - Medicamentos ativos, com os inseridos marcados.
+- **Alertas pendentes.**
+  - Motivos e evidências anexadas.
+  - Quem está sendo chamado e a posição na cadeia (1/3, 2/3, 3/3).
+  - Contagem do prazo em minutos simulados.
+  - Formulário de confirmação (quem + conduta).
+- **Auditoria.** A trilha completa de cada fluxo, com o PID de quem gravou cada passo.
+- **Prints.** `outputs/fusao/painel/` (`src/prints_painel.py`, Playwright com o Edge instalado).
+
+### 5.16 Demonstração para o vídeo (`src/demo_painel.py`)
+
+Sobe o painel e roda os 4 pacientes num relógio comum. Cada um entra com um deslocamento e um
+recorte da estadia, para os alertas caírem próximos.
+
+| Demonstração | Evento |
+|---|---|
+| +4h | C urgente (queda com heparina) |
+| +5h | A alerta (consulta com dispneia) |
+| +5h15 | B alerta (R1) |
+| +9h | A urgente (R3), deixado sem resposta de propósito para mostrar o escalonamento |
+| +13h | A urgente de novo (piora) |
+
+- **Alertas simultâneos.** Entre +5h e +5h30 há três pendentes ao mesmo tempo.
+- **Velocidade.** 450 s simulados por segundo real; 60 com alerta pendente, para dar tempo de
+  confirmar no painel.
+- **Duração.** Cerca de 5 min ao todo.
+- **Confirmação automática.** O que não for confirmado no painel em 25 s é confirmado por um
+  processo da CLI. `--auto-confirmar 0` desliga isso.
+- **Passo a passo.** No README.
+
+### 5.17 Testes
+
+`tests/test_painel_fluxo.py`, com 20 testes:
+
+- disputa entre processos (3 combinações);
+- alerta já resolvido não grava;
+- `anexar`;
+- agrupamento (9 casos);
+- pacientes MIMIC distintos;
+- robustez de B;
+- dados do painel;
+- as 4 vistas do painel com o AppTest do Streamlit.
+
+Total do projeto: 83 testes passando.

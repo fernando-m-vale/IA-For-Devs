@@ -13,7 +13,7 @@ Cada estadia candidata (teste, depois validação) foi simulada só com os dados
 | A | 33281088 | teste | 387.0 | primeira hora (>= 36) com sinais vitais em alerta (2 camadas) e SpO2 alterada: h* = 43; sem SpO2 alterada nas 8 h anteriores e sem alerta antes de h* |
 | B | 35065627 | teste | 41.0 | estadia estável: nenhum alerta da fusão com os dados reais (sinais vitais e prescrições), >= 36 h |
 | C | 36734659 | teste | 15.0 | anticoagulante real ativo (Heparin SC); queda 2 h após o início (mínimo 6 h): hora 6; sem alerta da fusão antes da queda |
-| D | 38559363 | teste | 44.0 | outra estadia estável (mesmo critério de B) |
+| D | 32604416 | teste | 56.0 | outra estadia estável (mesmo critério de B), de outro paciente MIMIC |
 
 ## Candidatas (74)
 

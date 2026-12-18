@@ -1,0 +1,11 @@
+paciente,cenário,alerta,t (h),nível,motivo (chave),decisão,por quê,fluxo
+A,ninguém responde,A-alerta1,39.016,alerta,consulta,novo,primeiro alerta com este motivo,sem resposta
+A,ninguém responde,A-alerta2,43.0,urgente,R3 dispneia + SpO2,novo,primeiro alerta com este motivo,sem resposta
+A,ninguém responde,A-alerta3,47.0,urgente,R3 dispneia + SpO2,novo,piora em relação a A-alerta2: SpO2 90 -> 89,sem resposta
+B,ninguém responde,B-alerta1,30.016,alerta,R1 sintoma cardíaco + cardiotóxico,novo,primeiro alerta com este motivo,sem resposta
+C,ninguém responde,C-alerta1,6.001,urgente,R2 queda + anticoagulante,novo,primeiro alerta com este motivo,sem resposta
+A,confirma em 5 min,A-alerta1,39.016,alerta,consulta,novo,primeiro alerta com este motivo,confirmado
+A,confirma em 5 min,A-alerta2,43.0,urgente,R3 dispneia + SpO2,novo,primeiro alerta com este motivo,confirmado
+A,confirma em 5 min,A-alerta3,47.0,urgente,R3 dispneia + SpO2,novo,piora em relação a A-alerta2: SpO2 90 -> 89,confirmado
+B,confirma em 5 min,B-alerta1,30.016,alerta,R1 sintoma cardíaco + cardiotóxico,novo,primeiro alerta com este motivo,confirmado
+C,confirma em 5 min,C-alerta1,6.001,urgente,R2 queda + anticoagulante,novo,primeiro alerta com este motivo,confirmado

@@ -88,8 +88,8 @@ class Fusao:
             self._expirar(p, t)
         return {"paciente": nome, "t": p.t, "nivel": p.nivel,
                 "evidencias": [asdict(e) for e in sorted(p.evidencias.values(), key=lambda e: -ORD[e.nivel])],
-                "medicamentos_ativos": [{k: v for k, v in m.items()} for m in p.medicamentos.values()
-                                        if m["classe"]],
+                "medicamentos_ativos": sorted((dict(m) for m in p.medicamentos.values()),
+                                              key=lambda m: (not m["inserida"], m["classe"] is None, m["drug"])),
                 "regras_ativas": p.regras, "alertas": len(p.alertas)}
 
     def _expirar(self, p: Paciente, t: float):
@@ -118,9 +118,18 @@ class Fusao:
         novos = []
         if ORD[nivel] > ORD[p.nivel] and ORD[nivel] >= ORD["alerta"]:
             motivos = [m for n, m in sorted(candidatos, key=lambda x: -ORD[x[0]]) if ORD[n] >= ORD["alerta"]]
+            # "motivo" do alerta para o agrupamento: regras no nível do alerta; sem regra, as evidências desse nível
+            no_nivel = sorted(r["regra"] for r in p.regras if r["nivel"] == nivel) or \
+                sorted(e.id for e in p.evidencias.values() if e.nivel == nivel)
+            valores = {}
+            if "spo2" in p.evidencias:
+                valores["SpO2"] = p.evidencias["spo2"].dados["spo2"]
+            if "vitais" in p.evidencias:
+                valores["NEWS2"] = p.evidencias["vitais"].dados.get("news2")
             a = {"id": f"{ev.paciente}-alerta{len(p.alertas) + 1}", "paciente": ev.paciente, "t": ev.t,
                  "relogio": ev.relogio, "nivel": nivel, "nivel_anterior": p.nivel, "motivos": motivos,
                  "regras": [r["regra"] for r in p.regras if ORD[r["nivel"]] >= ORD["alerta"]],
+                 "chave": " + ".join(no_nivel), "valores": valores,
                  "evento_gatilho": {"id": ev.id, "modalidade": ev.modalidade, "tipo": ev.tipo, "origem": ev.origem},
                  "evidencias": [asdict(e) for e in p.evidencias.values() if ORD[e.nivel] > 0],
                  "latencia_processamento_ms": round(1000 * (time.perf_counter() - ev.recebido_em), 2)
@@ -224,3 +233,60 @@ class Fusao:
                         "motivo": f"dispneia relatada na consulta e {ev['spo2'].resumo} nos sinais vitais "
                                   f"(sobe de {base} para {nivel})"})
         return out
+
+
+# ================================================================ agrupamento de alertas (Etapa 5b)
+
+JANELA_CONFIRMADO_H = 2.0
+PIOR = {"SpO2": -1, "NEWS2": +1}      # direção em que o valor piora
+
+
+def piorou(novo: dict, ant: dict) -> str | None:
+    """Piora em relação ao alerta notificado: nível maior ou algum valor pior."""
+    if ORD[novo["nivel"]] > ORD[ant["nivel"]]:
+        return f"nível {ant['nivel']} -> {novo['nivel']}"
+    for k, sinal in PIOR.items():
+        a, b = ant.get("valores", {}).get(k), novo.get("valores", {}).get(k)
+        if a is not None and b is not None and (b - a) * sinal > 0:
+            return f"{k} {a:g} -> {b:g}"
+    return None
+
+
+class Agrupador:
+    """Decide o que fazer com cada alerta da fusão (decisão de desenho da Etapa 5b):
+
+    - sem alerta anterior com o mesmo motivo (`chave`) no paciente -> NOVO (notifica);
+    - piora (nível maior ou valor pior que o do alerta notificado)  -> NOVO;
+    - alerta anterior ainda pendente                               -> ANEXADO (evidência no fluxo
+                                                                       pendente, sem notificar);
+    - anterior confirmado há < 2 h simuladas                        -> REGISTRADO (sem notificar);
+    - anterior expirado sem resposta, ou confirmado há >= 2 h       -> NOVO.
+
+    `status(alerta_notificado) -> (status, t_confirmacao)` vem do fluxo; sem fluxo (None), todo
+    alerta é novo (comportamento da Etapa 5a)."""
+
+    def __init__(self, status=None):
+        self.status = status
+        self.notificados: dict[str, list[dict]] = {}
+
+    def decidir(self, a: dict, T: float) -> tuple[str, dict | None, str]:
+        ant = next((x for x in reversed(self.notificados.get(a["paciente"], [])) if x["chave"] == a["chave"]), None)
+        if ant is None:
+            return "novo", None, "primeiro alerta com este motivo"
+        pio = piorou(a, ant)
+        if pio:
+            return "novo", ant, f"piora em relação a {ant['id']}: {pio}"
+        if self.status is None:
+            return "novo", ant, "sem fluxo de confirmação"
+        st, t_conf = self.status(ant)
+        if st in ("aguardando", "ocupado"):
+            return "anexado", ant, f"mesmo motivo de {ant['id']}, ainda pendente"
+        if st == "confirmado" and t_conf is not None and T - t_conf < JANELA_CONFIRMADO_H:
+            return "registrado", ant, f"mesmo motivo de {ant['id']}, confirmado há {60 * (T - t_conf):.0f} min, sem piora"
+        if st == "sem resposta":
+            return "novo", ant, f"{ant['id']} expirou sem resposta"
+        return "novo", ant, f"{ant['id']} confirmado há >= {JANELA_CONFIRMADO_H:g} h"
+
+    def registrar(self, a: dict):
+        if a.get("decisao", "novo") == "novo":
+            self.notificados.setdefault(a["paciente"], []).append(a)

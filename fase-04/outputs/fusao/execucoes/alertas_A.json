@@ -11,6 +11,10 @@
     "consulta: consulta_02_dispneia: nível alerta (dispneia + febre); sintomas: Tosse seca, falta de ar, febre; voz alterada"
    ],
    "regras": [],
+   "chave": "consulta",
+   "valores": {
+    "NEWS2": 8
+   },
    "evento_gatilho": {
     "id": "A-0088",
     "modalidade": "consulta",
@@ -78,7 +82,11 @@
      }
     }
    ],
-   "latencia_processamento_ms": 0.12
+   "latencia_processamento_ms": 0.09,
+   "T": 39.015861111111114,
+   "decisao": "novo",
+   "motivo_decisao": "primeiro alerta com este motivo",
+   "referencia": null
   },
   {
    "id": "A-alerta2",
@@ -95,6 +103,11 @@
    "regras": [
     "R3 dispneia + SpO2"
    ],
+   "chave": "R3 dispneia + SpO2",
+   "valores": {
+    "SpO2": 90.0,
+    "NEWS2": 11
+   },
    "evento_gatilho": {
     "id": "A-0093",
     "modalidade": "sinais vitais",
@@ -177,7 +190,11 @@
      }
     }
    ],
-   "latencia_processamento_ms": 12.5
+   "latencia_processamento_ms": 7.08,
+   "T": 43.0,
+   "decisao": "novo",
+   "motivo_decisao": "primeiro alerta com este motivo",
+   "referencia": null
   },
   {
    "id": "A-alerta3",
@@ -194,6 +211,11 @@
    "regras": [
     "R3 dispneia + SpO2"
    ],
+   "chave": "R3 dispneia + SpO2",
+   "valores": {
+    "SpO2": 89.0,
+    "NEWS2": 11
+   },
    "evento_gatilho": {
     "id": "A-0098",
     "modalidade": "sinais vitais",
@@ -276,7 +298,11 @@
      }
     }
    ],
-   "latencia_processamento_ms": 14.1
+   "latencia_processamento_ms": 7.77,
+   "T": 47.0,
+   "decisao": "novo",
+   "motivo_decisao": "piora em relação a A-alerta2: SpO2 90 -> 89",
+   "referencia": "A-alerta2"
   }
  ],
  "estado_final": {

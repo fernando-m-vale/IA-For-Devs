@@ -13,6 +13,8 @@ Um fluxo (thread do LangGraph) por alerta da fusão:
 - Prazo em minutos SIMULADOS (padrão: urgente 10 min, alerta 30 min). Quem verifica os prazos é o
   simulador, a cada passo do relógio simulado; sem confirmação, o alerta sobe na cadeia
   (enfermagem -> médico plantonista -> coordenação médica).
+- Concorrência (Etapa 5b): confirmar/escalonar/anexar só depois de reservar o alerta numa transação
+  que verifica e grava ao mesmo tempo (tabela `controle`, ver FluxoAlerta._reservar).
 - Trilha de auditoria: cada passo acrescenta um registro (evento, horário simulado e real, processo,
   quem) ao estado do fluxo, que fica salvo a cada checkpoint.
 """
@@ -56,9 +58,10 @@ def _registro(evento: str, t_sim: float, **kw) -> dict:
 
 def receber(s: EstadoFluxo) -> dict:
     a = s["alerta"]
-    prazo = a["t"] + s["prazo_min"] / 60
+    t0 = a["T"] if a.get("T") is not None else a["t"]     # T = relógio comum da demonstração com vários pacientes
+    prazo = t0 + s["prazo_min"] / 60
     return {"destinatario": CADEIA[0], "escalonamento": 0, "prazo_sim_h": prazo, "status": "aguardando",
-            "auditoria": [_registro("alerta recebido; notificado", a["t"], nivel=a["nivel"], para=CADEIA[0],
+            "auditoria": [_registro("alerta recebido; notificado", t0, nivel=a["nivel"], para=CADEIA[0],
                                     prazo_sim_h=round(prazo, 4), motivos=a["motivos"])]}
 
 
@@ -111,7 +114,19 @@ def construir() -> StateGraph:
 
 # ------------------------------------------------------------------ interface usada pelo simulador e pela CLI
 
+class AlertaNaoPendente(ValueError):
+    """Confirmação, escalonamento ou anexo pedidos para um alerta que já não está aguardando."""
+
+
 class FluxoAlerta:
+    """Interface usada pelo simulador, pela CLI e pelo painel.
+
+    Concorrência (Etapa 5b): a tabela `controle` diz se cada alerta está aguardando. Antes de
+    confirmar, escalonar ou anexar, o processo RESERVA o alerta numa transação `BEGIN IMMEDIATE`
+    que verifica o estado e grava a reserva (estado = "ocupado", dono = PID) de uma vez; só quem
+    reservou retoma o grafo. Assim dois processos não confirmam/escalonam o mesmo alerta.
+    """
+
     def __init__(self, banco: str, execucao: str | None = None, prazo_min: dict | None = None):
         self.banco, self.execucao = str(banco), execucao
         self.prazo_min = prazo_min or PRAZO_MIN
@@ -119,79 +134,157 @@ class FluxoAlerta:
         self.conn.execute("PRAGMA journal_mode=WAL")
         self.saver = SqliteSaver(self.conn)
         self.saver.setup()
-        self.conn.execute("CREATE TABLE IF NOT EXISTS relogio (execucao TEXT PRIMARY KEY, t_sim REAL, relogio TEXT, "
-                          "processo INTEGER, atualizado TEXT)")
-        self.conn.commit()
+        # conexão própria, em modo autocommit, para as transações explícitas do controle
+        self.ctl = sqlite3.connect(self.banco, check_same_thread=False, timeout=30, isolation_level=None)
+        self.ctl.execute("CREATE TABLE IF NOT EXISTS relogio (execucao TEXT PRIMARY KEY, t_sim REAL, relogio TEXT, "
+                         "processo INTEGER, atualizado TEXT)")
+        self.ctl.execute("CREATE TABLE IF NOT EXISTS controle (fluxo TEXT PRIMARY KEY, execucao TEXT, paciente TEXT, "
+                         "alerta TEXT, nivel TEXT, estado TEXT, etapa INTEGER, destinatario TEXT, prazo_sim_h REAL, "
+                         "t_alerta REAL, t_confirmacao REAL, dono INTEGER, atualizado TEXT)")
         self.grafo = construir().compile(checkpointer=self.saver)
+
+    def fechar(self):
+        self.ctl.close()
+        self.conn.close()
 
     @staticmethod
     def _cfg(tid: str) -> dict:
         return {"configurable": {"thread_id": tid}}
 
+    # ------------------------------------------------------------ controle (verificação + escrita atômicas)
+    def _reservar(self, tid: str, etapa: int | None = None) -> bool:
+        self.ctl.execute("BEGIN IMMEDIATE")
+        try:
+            r = self.ctl.execute("SELECT estado, etapa FROM controle WHERE fluxo = ?", (tid,)).fetchone()
+            ok = r is not None and r[0] == "aguardando" and (etapa is None or r[1] == etapa)
+            if ok:
+                self.ctl.execute("UPDATE controle SET estado = 'ocupado', dono = ?, atualizado = ? WHERE fluxo = ?",
+                                 (os.getpid(), _agora(), tid))
+            self.ctl.execute("COMMIT")
+            return ok
+        except BaseException:
+            self.ctl.execute("ROLLBACK")
+            raise
+
+    def _sincronizar(self, tid: str, t_confirmacao: float | None = None):
+        """Copia para o controle o estado do grafo depois de uma retomada (libera a reserva)."""
+        v = self.grafo.get_state(self._cfg(tid)).values
+        self.ctl.execute("UPDATE controle SET estado = ?, etapa = ?, destinatario = ?, prazo_sim_h = ?, "
+                         "t_confirmacao = COALESCE(?, t_confirmacao), dono = ?, atualizado = ? WHERE fluxo = ?",
+                         (v["status"], v["escalonamento"], v["destinatario"], v["prazo_sim_h"], t_confirmacao,
+                          os.getpid(), _agora(), tid))
+
+    def _liberar(self, tid: str):
+        self.ctl.execute("UPDATE controle SET estado = 'aguardando' WHERE fluxo = ? AND estado = 'ocupado'", (tid,))
+
+    # ------------------------------------------------------------ operações
     def abrir(self, alerta: dict) -> str:
         tid = f"{self.execucao}:{alerta['id']}"
-        resumo = {k: alerta[k] for k in ["id", "paciente", "t", "relogio", "nivel", "nivel_anterior", "motivos",
-                                         "regras"]}
+        resumo = {k: alerta.get(k) for k in ["id", "paciente", "t", "T", "relogio", "nivel", "nivel_anterior",
+                                             "motivos", "regras", "chave", "valores"]}
         self.grafo.invoke({"alerta": resumo, "execucao": self.execucao, "prazo_min": self.prazo_min[alerta["nivel"]]},
                           self._cfg(tid))
+        v = self.grafo.get_state(self._cfg(tid)).values
+        self.ctl.execute("INSERT OR REPLACE INTO controle VALUES (?, ?, ?, ?, ?, 'aguardando', 0, ?, ?, ?, NULL, ?, ?)",
+                         (tid, self.execucao, alerta["paciente"], alerta["id"], alerta["nivel"], v["destinatario"],
+                          v["prazo_sim_h"], alerta.get("T", alerta["t"]), os.getpid(), _agora()))
         return tid
 
+    def confirmar(self, tid: str, quem: str, conduta: str, quando_sim_h: float | None = None,
+                  quando_relogio: str | None = None) -> dict:
+        if not quem.strip() or not conduta.strip():
+            raise ValueError("confirmação precisa de quem e conduta")
+        if not self._reservar(tid):
+            s = self.situacao(tid)
+            raise AlertaNaoPendente(f"fluxo {tid} não está aguardando confirmação (estado: {s['status']}, "
+                                    f"último processo: {s['dono']})")
+        try:
+            self.grafo.invoke(Command(resume={"tipo": "confirmacao", "quem": quem, "conduta": conduta,
+                                              "quando_real": _agora(), "quando_sim_h": quando_sim_h,
+                                              "quando_relogio": quando_relogio, "processo": os.getpid()}),
+                              self._cfg(tid))
+        except BaseException:
+            self._liberar(tid)
+            raise
+        self._sincronizar(tid, t_confirmacao=quando_sim_h)
+        return self.trilha(tid)
+
+    def escalar(self, tid: str, t_sim: float, etapa: int) -> bool:
+        """Prazo esgotado na etapa `etapa` da cadeia. False se outro processo resolveu antes."""
+        if not self._reservar(tid, etapa):
+            return False
+        try:
+            self.grafo.invoke(Command(resume={"tipo": "prazo_esgotado", "t_sim_h": t_sim, "processo": os.getpid()}),
+                              self._cfg(tid))
+        except BaseException:
+            self._liberar(tid)
+            raise
+        self._sincronizar(tid)
+        return True
+
+    def anexar(self, tid: str, t_sim: float, evidencia: dict) -> bool:
+        """Anexa evidência a um alerta ainda pendente, sem nova notificação (agrupamento)."""
+        if not self._reservar(tid):
+            return False
+        try:
+            self.grafo.update_state(self._cfg(tid), {"auditoria": [_registro(
+                "evidência anexada (mesmo motivo, alerta pendente; sem nova notificação)", t_sim, **evidencia)]})
+        finally:
+            self._liberar(tid)
+        return True
+
+    def verificar_prazos(self, t_sim: float) -> list[str]:
+        esc = []
+        for s in self.pendentes():
+            if s["prazo_sim_h"] <= t_sim + 1e-9 and self.escalar(s["fluxo"], s["prazo_sim_h"], s["escalonamento"]):
+                esc.append(s["fluxo"])
+        return esc
+
+    # ------------------------------------------------------------ consultas
+    COLS = ["fluxo", "execucao", "paciente", "alerta", "nivel", "status", "escalonamento", "destinatario",
+            "prazo_sim_h", "t_alerta", "t_confirmacao", "dono", "atualizado"]
+
+    def _linhas(self, where: str = "", args: tuple = ()) -> list[dict]:
+        q = ("SELECT fluxo, execucao, paciente, alerta, nivel, estado, etapa, destinatario, prazo_sim_h, t_alerta, "
+             "t_confirmacao, dono, atualizado FROM controle " + where + " ORDER BY t_alerta, fluxo")
+        out = []
+        for r in self.ctl.execute(q, args):
+            d = dict(zip(self.COLS, r))
+            d["aguardando"] = d["status"] == "aguardando"
+            out.append(d)
+        return out
+
     def fluxos(self, execucao: str | None = None) -> list[str]:
-        ex = self.execucao if execucao is None else execucao
-        q = "SELECT DISTINCT thread_id FROM checkpoints"
-        rows = self.conn.execute(q + " WHERE thread_id LIKE ?", (f"{ex}:%",)) if ex else self.conn.execute(q)
-        return sorted(r[0] for r in rows)
+        return [d["fluxo"] for d in self.todos(execucao)]
 
     def situacao(self, tid: str) -> dict:
-        st = self.grafo.get_state(self._cfg(tid))
-        v = st.values
-        return {"fluxo": tid, "alerta": v.get("alerta", {}).get("id"), "paciente": v.get("alerta", {}).get("paciente"),
-                "nivel": v.get("alerta", {}).get("nivel"), "status": v.get("status"),
-                "aguardando": "aguardar" in (st.next or ()), "destinatario": v.get("destinatario"),
-                "prazo_sim_h": v.get("prazo_sim_h"), "escalonamento": v.get("escalonamento")}
+        r = self._linhas("WHERE fluxo = ?", (tid,))
+        return r[0] if r else {"fluxo": tid, "status": None, "aguardando": False, "dono": None}
+
+    def todos(self, execucao: str | None = None) -> list[dict]:
+        ex = self.execucao if execucao is None else execucao
+        return self._linhas("WHERE execucao = ?", (ex,)) if ex else self._linhas()
 
     def pendentes(self, execucao: str | None = None) -> list[dict]:
-        return [s for s in (self.situacao(t) for t in self.fluxos(execucao)) if s["aguardando"]]
+        ex = self.execucao if execucao is None else execucao
+        return (self._linhas("WHERE execucao = ? AND estado = 'aguardando'", (ex,)) if ex
+                else self._linhas("WHERE estado = 'aguardando'"))
 
     def proximo_prazo(self) -> float | None:
         p = [s["prazo_sim_h"] for s in self.pendentes()]
         return min(p) if p else None
 
-    def verificar_prazos(self, t_sim: float) -> list[str]:
-        esc = []
-        for s in self.pendentes():
-            if s["prazo_sim_h"] <= t_sim + 1e-9:
-                if not self.situacao(s["fluxo"])["aguardando"]:      # confirmado agora por outro processo
-                    continue
-                self.grafo.invoke(Command(resume={"tipo": "prazo_esgotado", "t_sim_h": s["prazo_sim_h"],
-                                                  "processo": os.getpid()}), self._cfg(s["fluxo"]))
-                esc.append(s["fluxo"])
-        return esc
-
-    def confirmar(self, tid: str, quem: str, conduta: str, quando_sim_h: float | None = None,
-                  quando_relogio: str | None = None) -> dict:
-        s = self.situacao(tid)
-        if not s["aguardando"]:
-            raise ValueError(f"fluxo {tid} não está aguardando confirmação (status: {s['status']})")
-        if not quem.strip() or not conduta.strip():
-            raise ValueError("confirmação precisa de quem e conduta")
-        self.grafo.invoke(Command(resume={"tipo": "confirmacao", "quem": quem, "conduta": conduta,
-                                          "quando_real": _agora(), "quando_sim_h": quando_sim_h,
-                                          "quando_relogio": quando_relogio, "processo": os.getpid()}), self._cfg(tid))
-        return self.trilha(tid)
-
     def trilha(self, tid: str) -> dict:
         v = self.grafo.get_state(self._cfg(tid)).values
         return {"fluxo": tid, "status": v.get("status"), "confirmacao": v.get("confirmacao"),
-                "auditoria": v.get("auditoria", [])}
+                "alerta": v.get("alerta"), "auditoria": v.get("auditoria", [])}
 
     def marcar_relogio(self, t_sim: float, relogio: str):
-        self.conn.execute("INSERT INTO relogio VALUES (?, ?, ?, ?, ?) ON CONFLICT(execucao) DO UPDATE SET "
-                          "t_sim=excluded.t_sim, relogio=excluded.relogio, processo=excluded.processo, "
-                          "atualizado=excluded.atualizado", (self.execucao, t_sim, relogio, os.getpid(), _agora()))
-        self.conn.commit()
+        self.ctl.execute("INSERT INTO relogio VALUES (?, ?, ?, ?, ?) ON CONFLICT(execucao) DO UPDATE SET "
+                         "t_sim=excluded.t_sim, relogio=excluded.relogio, processo=excluded.processo, "
+                         "atualizado=excluded.atualizado", (self.execucao, t_sim, relogio, os.getpid(), _agora()))
 
     def ler_relogio(self, execucao: str) -> dict | None:
-        r = self.conn.execute("SELECT t_sim, relogio, processo, atualizado FROM relogio WHERE execucao = ?",
-                              (execucao,)).fetchone()
+        r = self.ctl.execute("SELECT t_sim, relogio, processo, atualizado FROM relogio WHERE execucao = ?",
+                             (execucao,)).fetchone()
         return dict(zip(["t_sim", "relogio", "processo", "atualizado"], r)) if r else None

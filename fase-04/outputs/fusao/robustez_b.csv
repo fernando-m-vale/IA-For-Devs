@@ -1,0 +1,3 @@
+variante,sintomas cardíacos na consulta,alertas,motivo R1
+com o ajuste (Etapa 3),"inchadas, meio acelerado",alerta em 30.016 h (R1 sintoma cardíaco + cardiotóxico),"regra R1 sintoma cardíaco + cardiotóxico: sintoma cardíaco na consulta (inchadas, meio acelerado) com Trastuzumab [inserido] ativo"
+sem 'acelerado' + coração,inchadas,alerta em 30.016 h (R1 sintoma cardíaco + cardiotóxico),regra R1 sintoma cardíaco + cardiotóxico: sintoma cardíaco na consulta (inchadas) com Trastuzumab [inserido] ativo

@@ -1,0 +1,22 @@
+{
+ "tempos_s": {
+  "conversão m4a -> wav (local)": 0.03,
+  "Speech to Text": 26.66,
+  "Text Analytics for Health": 13.15,
+  "sentimento": 1.47
+ },
+ "processamento_total_s": 42.64,
+ "gravacao_s": 57.6,
+ "unidades": {
+  "áudio (s)": 57.6,
+  "registros TA4H": 8,
+  "registros sentimento": 5
+ },
+ "transcricao_refeita": true,
+ "turnos_paciente": [
+  "Muito cansada, doutora? Um cansaço que não passa nem dormindo. Faz uns dias que mal consigo sair da cama.",
+  "Pouco. Tem enjoo quase todo dia. Tomando um dancetrona 8 miligramas quando o enjoo vem? Mas ajuda a pouco. Acho que perdi uns 3 kg.",
+  "Fiz sim, mas a do coração meio acelerado. Principalmente à noite. E as pernas estão um pouco inchadas.",
+  "Está bem? Só queria voltar a ter um pouco mais de energia."
+ ]
+}

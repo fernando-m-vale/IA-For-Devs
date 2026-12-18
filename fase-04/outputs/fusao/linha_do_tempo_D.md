@@ -2,55 +2,41 @@
 
 COMPOSIÇÕES para demonstração: cada paciente junta uma estadia real do MIMIC-IV Demo com gravações encenadas pelo autor e vídeos de outras pessoas (UR Fall, REHAB24-6). Não são pacientes reais nem casos clínicos.
 
-Estadia 38559363 (paciente MIMIC 10039708, grupo teste da Etapa 4; 44 h). Critério: outra estadia estável (mesmo critério de B).
+Estadia 32604416 (paciente MIMIC 10005817, grupo teste da Etapa 4; 56 h). Critério: outra estadia estável (mesmo critério de B), de outro paciente MIMIC.
 
-64 eventos simulados; abaixo, só os que mudam algo (horas de sinais vitais sem mudança de nível omitidas).
+154 eventos simulados; abaixo, só os que mudam algo (horas de sinais vitais sem mudança de nível omitidas).
 
 | t (h) | relógio | modalidade | evento | origem |
 |---|---|---|---|---|
-| 1.3 | 2140-06-18 03:00 | prescrição | prescrição nova: Heparin 5000 UNIT SC — classe: anticoagulante | MIMIC-IV Demo hosp/prescriptions |
-| 12.0 | 2140-06-18 13:41 | consulta | consulta consulta_01_controle: nível nenhum; regras: nenhuma | Etapa 3 (salvo): outputs/consultas/consulta_01_controle |
-| 13.0 | 2140-06-18 14:41 | sinais vitais | sinais vitais: observação (z); NEWS2 6 | MIMIC-IV Demo chartevents, stay 38559363 |
-| 14.0 | 2140-06-18 15:41 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 3 | MIMIC-IV Demo chartevents, stay 38559363 |
-| 20.0 | 2140-06-18 21:41 | vídeo | vídeo PM_000: fisioterapia, 0 de 2 repetições avaliadas incorretas | Etapa 2 (salvo): previsões calibradas, vídeo PM_000 |
-| 27.0 | 2140-06-19 04:41 | sinais vitais | sinais vitais: observação (z); NEWS2 0 | MIMIC-IV Demo chartevents, stay 38559363 |
-| 28.0 | 2140-06-19 05:41 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 1 | MIMIC-IV Demo chartevents, stay 38559363 |
-| 39.0 | 2140-06-19 16:41 | sinais vitais | sinais vitais: observação (z); NEWS2 3 | MIMIC-IV Demo chartevents, stay 38559363 |
-| 40.0 | 2140-06-19 17:41 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 1 | MIMIC-IV Demo chartevents, stay 38559363 |
+| 0.0 | 2132-12-15 09:29 | prescrição | prescrição histórico (antes da UTI): Potassium Chloride 20 mEq PO — mudança ≥3x | MIMIC-IV Demo hosp/prescriptions |
+| 10.0 | 2132-12-15 19:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 9 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 12.0 | 2132-12-15 21:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 5 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 12.0 | 2132-12-15 21:29 | consulta | consulta consulta_01_controle: nível nenhum; regras: nenhuma | Etapa 3 (salvo): outputs/consultas/consulta_01_controle |
+| 14.0 | 2132-12-15 23:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 9 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 15.0 | 2132-12-16 00:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 6 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 17.0 | 2132-12-16 02:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 7 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 18.0 | 2132-12-16 03:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 5 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 19.0 | 2132-12-16 04:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 7 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 20.0 | 2132-12-16 05:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 6 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 20.0 | 2132-12-16 05:29 | vídeo | vídeo PM_000: fisioterapia, 0 de 2 repetições avaliadas incorretas | Etapa 2 (salvo): previsões calibradas, vídeo PM_000 |
+| 21.0 | 2132-12-16 06:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 8 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 22.0 | 2132-12-16 07:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 6 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 24.0 | 2132-12-16 09:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 7 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 25.0 | 2132-12-16 10:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 5 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 26.0 | 2132-12-16 11:29 | sinais vitais | sinais vitais: observação (z); NEWS2 2 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 27.0 | 2132-12-16 12:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 4 | MIMIC-IV Demo chartevents, stay 32604416 |
+| 29.0 | 2132-12-16 14:29 | sinais vitais | sinais vitais: observação (NEWS2); NEWS2 7; SpO2 91% ALTERADA | MIMIC-IV Demo chartevents, stay 32604416 |
+| 30.0 | 2132-12-16 15:29 | sinais vitais | sinais vitais: nenhum (nenhuma camada); NEWS2 2 | MIMIC-IV Demo chartevents, stay 32604416 |
 
 ## Estado final (consultável a qualquer momento: `Fusao.estado(paciente)`)
 
 ```json
 {
  "paciente": "D",
- "t": 44.0,
+ "t": 56.0,
  "nivel": "nenhum",
- "evidencias": [
-  {
-   "id": "fisioterapia",
-   "modalidade": "vídeo",
-   "tipo": "fisioterapia",
-   "nivel": "nenhum",
-   "desde": 20.0,
-   "ate": 44.0,
-   "origem": "Etapa 2 (salvo): previsões calibradas, vídeo PM_000",
-   "resumo": "PM_000: 0 de 2 repetições avaliadas previstas incorretas",
-   "evento": "D-0037",
-   "dados": {}
-  }
- ],
- "medicamentos_ativos": [
-  {
-   "drug": "Heparin",
-   "dose": "5000 UNIT",
-   "via": "SC",
-   "inicio": 1.3166666666666667,
-   "fim": 116.31666666666666,
-   "classe": "anticoagulante",
-   "inserida": false,
-   "evento": "D-0001"
-  }
- ],
+ "evidencias": [],
+ "medicamentos_ativos": [],
  "regras_ativas": [],
  "alertas": 0
 }

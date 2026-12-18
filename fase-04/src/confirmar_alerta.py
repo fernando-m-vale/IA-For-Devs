@@ -13,10 +13,21 @@ import json
 import os
 import sys
 
-from fluxo_alerta import FluxoAlerta
+from fluxo_alerta import AlertaNaoPendente, FluxoAlerta
 from eda_style import RAIZ
 
 PROC = RAIZ / "data" / "processed"
+
+
+def confirmar(banco: str, fluxo: str, quem: str, conduta: str) -> dict:
+    """Confirma um alerta pendente, com o relógio simulado da execução. Usada pela CLI e pelo
+    painel (src/painel.py): a mesma função nos dois. Levanta AlertaNaoPendente se outro processo
+    já confirmou ou escalonou."""
+    fl = FluxoAlerta(banco)
+    rel = fl.ler_relogio(fluxo.split(":")[0]) or {}
+    tr = fl.confirmar(fluxo, quem or "", conduta or "", rel.get("t_sim"), rel.get("relogio"))
+    tr["relogio"] = rel
+    return tr
 
 
 def main():
@@ -38,9 +49,12 @@ def main():
         for p in pend:
             print(json.dumps(p, ensure_ascii=False))
     if a.fluxo:
-        ex = a.fluxo.split(":")[0]
-        rel = fl.ler_relogio(ex) or {}
-        tr = fl.confirmar(a.fluxo, a.quem or "", a.conduta or "", rel.get("t_sim"), rel.get("relogio"))
+        try:
+            tr = confirmar(a.banco, a.fluxo, a.quem, a.conduta)
+        except AlertaNaoPendente as e:
+            print(f"NÃO CONFIRMADO: {e}")
+            raise SystemExit(2)
+        rel = tr["relogio"]
         print(f"fluxo {a.fluxo}: {tr['status']} (relógio simulado {rel.get('relogio')}, t = {rel.get('t_sim')})")
         print(json.dumps(tr["confirmacao"], ensure_ascii=False))
     if a.trilha:

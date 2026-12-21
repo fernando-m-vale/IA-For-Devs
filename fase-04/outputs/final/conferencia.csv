@@ -19,6 +19,7 @@ audio,"Idem, falantes classificados corretamente (média das falas)",12/15,12/15
 audio,WER da transcrição (Azure Speech to Text pt-BR) contra o roteiro,0.080–0.200,0.080–0.200,azure ±0.05,sim
 audio,Recall dos itens do gabarito nos turnos do paciente (TA4H),0.58–1.00,0.58–1.00,azure ±0.15,sim
 audio,Alerta da consulta igual ao esperado no roteiro,4/6,4/6,azure ±0,sim
+audio,"Idem, variante com lista de medicamentos no Speech to Text",5/6,5/6,azure ±0,sim
 audio,Sentimento igual ao esperado,4/6,4/6,azure ±1,sim
 audio,"Voz alterada × normal (mesmo texto): taxa de fala, dispneia / fadiga",-33% / -37%,-33% / -37%,±3,sim
 audio,"Gravações sinalizadas pela voz (P(disartria) TORGO > 0,5): alteradas / normais",2/2 · 0/4,2/2 · 0/4,exato,sim
@@ -26,12 +27,16 @@ vitais,"Recall, alerta = 2 camadas (NEWS2 alto, |z| ≥ 5, Isolation Forest ≥ 
 vitais,"Falsos alarmes por paciente-dia, 2 camadas",1.10,1.10,±0.05,sim
 vitais,"Fração das mesmas janelas com alarme SEM injeção (acaso), 2 camadas",0.28,0.28,±0.01,sim
 vitais,"Recall / falsos alarmes por paciente-dia, qualquer camada (= observação)",0.90 / 3.46,0.90 / 3.46,±0.05,sim
-vitais,"Recall por tipo, 2 camadas: queda de SpO2 / deriva lenta da PA / hipotensão",0.92 / 0.76 / 0.48,0.92 / 0.76 / 0.48,±0.01,sim
+vitais,"Recall por tipo, 2 camadas: queda de SpO2 (n = 24): recall / acaso / acima do acaso",0.92 / 0.04 / +0.88,0.92 / 0.04 / +0.88,±0.01,sim
+vitais,"Recall por tipo, 2 camadas: taquicardia (n = 23): recall / acaso / acima do acaso",0.70 / 0.17 / +0.52,0.70 / 0.17 / +0.52,±0.01,sim
+vitais,"Recall por tipo, 2 camadas: hipotensão (n = 23): recall / acaso / acima do acaso",0.48 / 0.26 / +0.22,0.48 / 0.26 / +0.22,±0.01,sim
+vitais,"Recall por tipo, 2 camadas: febre (n = 22): recall / acaso / acima do acaso",0.50 / 0.32 / +0.18,0.50 / 0.32 / +0.18,±0.01,sim
+vitais,"Recall por tipo, 2 camadas: deriva lenta da PA (n = 21): recall / acaso / acima do acaso",0.76 / 0.67 / +0.10,0.76 / 0.67 / +0.10,±0.01,sim
 vitais,"Avaliação em dados reais: alarmes de 2 camadas seguidos de vasopressor/antibiótico em 6 h, razão sobre a taxa basal",1.02,1.02,±0.02,sim
 rx,"Recall de erro de casa decimal injetado (10x / 0,1x), todas as prescrições",0.84 / 0.87,0.84 / 0.87,±0.01,sim
 rx,"Recall de dose triplicada (3x), todas",0.65,0.65,±0.01,sim
 rx,Prescrições originais sinalizadas (Etapa 4),137 (3.7%),137 (3.7%),exato,sim
-rx,Idem depois de excluir flush e infusão contínua,62 (1.7%),62 (1.7%),exato,sim
+rx,Idem depois de excluir flush e infusão contínua: sobre todas / sobre as que continuam checadas,62/3698 = 1.7% · 62/3292 = 1.9%,62/3698 = 1.7% · 62/3292 = 1.9%,exato,sim
 rx,Recall 10x depois da exclusão: todas / fora de flush e infusão,0.75 / 0.84,0.75 / 0.84,±0.01,sim
 fusao,"Alertas previstos no gabarito encontrados no nível, janela e regra certos",4/4,4/4,exato,sim
 fusao,Alertas não previstos,1,1,exato,sim

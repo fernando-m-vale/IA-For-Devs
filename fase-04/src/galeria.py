@@ -51,7 +51,7 @@ def fisioterapia():
         item("vídeo: fisioterapia", destino,
              f"{vid}, Ex{rel['exercicio']}, repetição {rep['repeticao']}: prevista {rep['previsto']} "
              f"(P = {rep['prob_incorreta']:.2f}); fisioterapeuta: {rep['rotulo_fisioterapeuta']}",
-             f"Maiores desvios: {desv}. {nota.capitalize()}. Esqueleto azul = paciente escolhido; rosto borrado.",
+             f"Maiores desvios: {desv}. {nota[0].upper() + nota[1:]}. Esqueleto azul = paciente escolhido; rosto borrado.",
              f"`outputs/relatorios/{vid}/` (`src/relatorio_video.py`; modelo sem a pessoa do vídeo, LOSO, "
              f"calibração por paciente)")
 
@@ -90,7 +90,7 @@ def quedas():
         cv2.imwrite(str(SAIDA / destino), faixa_img, [cv2.IMWRITE_JPEG_QUALITY, 88])
         item("vídeo: quedas", destino,
              f"{seq}: alarme do vídeo em {tv:.2f} s, acelerômetro em {ta:.2f} s (\"no chão\" em {tc:.2f} s)",
-             f"Quatro quadros: antes, durante, no alarme e 1 s depois. {nota.capitalize()}. Nível urgente "
+             f"Quatro quadros: antes, durante, no alarme e 1 s depois. {nota[0].upper() + nota[1:]}. Nível urgente "
              f"(vídeo E acelerômetro). Limiares escolhidos sem esta sequência; rostos borrados.",
              "`data/raw/urfall` + `src/quedas.py` (v2) + `src/relatorio_video.py`")
     shutil.copyfile(OUT / "video" / "quedas_erros.jpg", SAIDA / "queda_falsos_alarmes.jpg")
@@ -136,7 +136,8 @@ def cartao(caminho, titulo, nivel, blocos, largura=10.5):
 def consultas():
     casos = {"consulta_02_dispneia": "usada no paciente A",
              "consulta_04_dor_toracica": "única consulta urgente",
-             "consulta_03_fadiga": "usada no paciente B (cardiotoxicidade, regra R1 na fusão)"}
+             "consulta_03_fadiga": "fica em observação porque o STT transcreveu o trastuzumabe como \"zamab\"; "
+                                   "no paciente B, a prescrição completa a informação e a regra R1 dispara"}
     for g, nota in casos.items():
         r = ler_json(OUT / "consultas" / g / "relatorio.json")
         turnos = [t for t in r["transcricao"] if t["papel"] == "P"][:3]
@@ -158,7 +159,7 @@ def consultas():
         destino = f"consulta_{g.split('_', 1)[1]}.png"
         cartao(SAIDA / destino, f"{g} (consulta encenada, {r['duracao_s']:.0f} s)", al["nível"], blocos)
         item("áudio: consulta", destino, f"{g}: nível {al['nível']}",
-             f"Trecho, conceitos extraídos e alerta. {nota.capitalize()}. Consulta encenada pelo autor, "
+             f"Trecho, conceitos extraídos e alerta. {nota[0].upper() + nota[1:]}. Consulta encenada pelo autor, "
              f"sem valor clínico.", f"`outputs/consultas/{g}/relatorio.json` (`src/consultas.py`)")
 
 
@@ -172,8 +173,9 @@ def vitais():
                                       "Anomalia sintética numa estadia de teste: as três camadas e o momento "
                                       "do alarme."),
            "exemplo_deriva_pa.png": ("Deriva lenta da PA injetada",
-                                     "O caso mais difícil: o z robusto do próprio paciente acompanha a deriva "
-                                     "e demora (atraso mediano de 11 h); o NEWS2 pega antes.")}
+                                     "Não detectada acima do acaso (2 camadas: 16/21 janelas com alarme contra "
+                                     "14/21 sem injeção). Os alarmes caem sobre uma piora real já existente; o z "
+                                     "robusto acompanha a deriva.")}
     for arq, (tit, txt) in leg.items():
         destino = f"vitais_{arq.removeprefix('exemplo_')}"
         shutil.copyfile(OUT / "anomalias" / arq, SAIDA / destino)

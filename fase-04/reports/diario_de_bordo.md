@@ -2020,3 +2020,26 @@ Rodei `python src/reproduzir.py --do-zero` em 18/12 às 15:54; a última etapa t
 `pytest`: **102 passed** em 64 s, com os dados regenerados pela reprodução. Os testes novos desta etapa são 3 da
 reserva com prazo (`test_painel_fluxo.py`) e 16 de `test_avaliacao_final.py` (comparação com tolerância, leitura das
 tabelas, completude do registro de números, marcadores e ordem das etapas da reprodução).
+
+### 6.9 Correções na avaliação final (21/12/2026, sem experimento novo)
+
+1. **Deriva lenta.** A tabela de sinais vitais passou a trazer, por tipo, o recall, o acaso e o recall acima do acaso,
+   calculados de `vitais_deteccoes_teste.csv` (Etapa 4).
+   - A deriva lenta da PA fica em +0,10 (16 de 21 janelas com alarme, contra 14 de 21 sem injeção): **não é detectada
+     acima do acaso**. O recall de 0,76 vinha de alarmes sobre uma piora real já existente.
+   - A limitação 8, a latência dos sinais vitais (seção 2) e a legenda da galeria foram reescritas.
+   - O excesso por tipo publicado aqui difere em 0,01 da tabela 4.3 do diário em dois casos (deriva 0,10 × 0,09;
+     taquicardia 0,52 × 0,53). Aqui ele é calculado das contagens, e não da diferença dos valores arredondados.
+2. **Consulta 03.** A causa registrada ("as regras não cobrem fadiga isolada") estava errada. A causa medida na Etapa
+   3 é que o STT não transcreveu o trastuzumabe ("zamab"; "tusababi" na versão normal).
+   - Com a lista de medicamentos, a versão com voz alterada dá alerta (5/6, número novo no registro, marcado
+     otimista).
+   - A leitura de 1.2 agora remete a 1.5: no paciente B, a prescrição recupera o alerta, inclusive sem o ajuste
+     pós-hoc (`robustez_b.csv`).
+   - A linha "fusão" da matriz e a legenda da galeria registram isso.
+3. **Prescrições.** O resultado ajustado mostra os dois denominadores: 62/3.698 = 1,7% (todas) e 62/3.292 = 1,9%
+   (as que continuam checadas).
+
+A conferência (`reproduzir.py --so-conferir`) deu **53/53**. A legenda da galeria deixou de passar a nota por
+`capitalize()`, que punha em minúsculas o "B" e o "R1".
+

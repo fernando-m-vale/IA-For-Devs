@@ -72,7 +72,8 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 | Idem, falantes classificados corretamente (média das falas) | **12/15** | TORGO, 15 falantes (8 com disartria), LOSO por falante | `outputs/audio/deteccao_disartria.md` | OTIMISTA: IC 95% de 12/15: 52–96% |
 | WER da transcrição (Azure Speech to Text pt-BR) contra o roteiro | **0.080–0.200** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/resumo.md` | ENCENADO |
 | Recall dos itens do gabarito nos turnos do paciente (TA4H) | **0.58–1.00** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/resumo.md` | ENCENADO |
-| Alerta da consulta igual ao esperado no roteiro | **4/6** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/resumo.md` | ENCENADO: as 2 versões da consulta 03 (fadiga) não chegam ao alerta esperado |
+| Alerta da consulta igual ao esperado no roteiro | **4/6** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/resumo.md` | ENCENADO: as 2 versões da consulta 03 (fadiga) não chegam ao alerta: o STT não transcreveu o trastuzumabe ("zamab", "tusababi"), e sem o medicamento a regra de cardiotoxicidade não dispara |
+| Idem, variante com lista de medicamentos no Speech to Text | **5/6** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/variante_lista_medicamentos/resumo.md` | ENCENADO · OTIMISTA: a lista contém os nomes certos; a consulta 03 com voz alterada passa a dar alerta (trastuzumabe reconhecido); a versão normal continua sem alerta ("tusababi") |
 | Sentimento igual ao esperado | **4/6** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/resumo.md` | ENCENADO |
 | Voz alterada × normal (mesmo texto): taxa de fala, dispneia / fadiga | **-33% / -37%** | 2 pares de gravações | `outputs/consultas/resumo.md` | ENCENADO: voz alterada encenada pelo autor; sem rótulo clínico |
 | Gravações sinalizadas pela voz (P(disartria) TORGO > 0,5): alteradas / normais | **2/2 · 0/4** | 6 gravações encenadas, 1 falante (o autor) | `outputs/consultas/resumo.md` | ENCENADO: modelo do TORGO (inglês, disartria) aplicado a fala em português: indicativo |
@@ -87,8 +88,16 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 - **Consultas.**
   - O Speech to Text erra 8 a 20% das palavras.
   - O Text Analytics for Health acha 58 a 100% dos itens do gabarito.
-  - Duas consultas não chegam ao alerta esperado: as duas versões da consulta de fadiga. As
-    regras não cobrem fadiga isolada; ver as limitações.
+  - Duas consultas não chegam ao alerta esperado: as duas versões da consulta 03 (fadiga). A causa
+    foi medida na Etapa 3: o Speech to Text não transcreveu o trastuzumabe ("zamab" na versão com
+    voz alterada, "tusababi" na normal). Sem o medicamento, a regra de cardiotoxicidade (inchaço e
+    palpitação em uso de trastuzumabe) não dispara.
+    - Com a lista de medicamentos no Speech to Text, o trastuzumabe é reconhecido na versão com voz
+      alterada e o alerta sai (5/6, otimista: a lista contém os nomes certos). Na versão normal
+      continua "tusababi".
+    - Na fusão (1.5), o medicamento vem da prescrição, não da fala: no paciente B, a regra R1
+      recupera esse alerta, inclusive sem o ajuste pós-hoc "acelerado" + coração
+      (`outputs/fusao/robustez_b.csv`).
 
 ### 1.3 Sinais vitais (MIMIC-IV Demo)
 
@@ -99,7 +108,11 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 | Falsos alarmes por paciente-dia, 2 camadas | **1.10** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/sinais_vitais.md` | LIMITE · PÓS-HOC |
 | Fração das mesmas janelas com alarme SEM injeção (acaso), 2 camadas | **0.28** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/sinais_vitais.md` | o recall acima do acaso é o que conta |
 | Recall / falsos alarmes por paciente-dia, qualquer camada (= observação) | **0.90 / 3.46** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/sinais_vitais.md` | SINTÉTICO · LIMITE |
-| Recall por tipo, 2 camadas: queda de SpO2 / deriva lenta da PA / hipotensão | **0.92 / 0.76 / 0.48** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/sinais_vitais.md` | SINTÉTICO |
+| Recall por tipo, 2 camadas: queda de SpO2 (n = 24): recall / acaso / acima do acaso | **0.92 / 0.04 / +0.88** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/vitais_deteccoes_teste.csv` | SINTÉTICO |
+| Recall por tipo, 2 camadas: taquicardia (n = 23): recall / acaso / acima do acaso | **0.70 / 0.17 / +0.52** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/vitais_deteccoes_teste.csv` | SINTÉTICO |
+| Recall por tipo, 2 camadas: hipotensão (n = 23): recall / acaso / acima do acaso | **0.48 / 0.26 / +0.22** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/vitais_deteccoes_teste.csv` | SINTÉTICO: pouco acima do acaso: a PA dessas estadias já oscila muito |
+| Recall por tipo, 2 camadas: febre (n = 22): recall / acaso / acima do acaso | **0.50 / 0.32 / +0.18** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/vitais_deteccoes_teste.csv` | SINTÉTICO: pouco acima do acaso |
+| Recall por tipo, 2 camadas: deriva lenta da PA (n = 21): recall / acaso / acima do acaso | **0.76 / 0.67 / +0.10** | MIMIC-IV Demo, teste: 40 estadias (25 pacientes), 113 injeções | `outputs/anomalias/vitais_deteccoes_teste.csv` | SINTÉTICO: NÃO detectada acima do acaso (16/21 contra 14/21): os alarmes caem sobre uma piora real já existente (exemplo_deriva_pa.png) |
 | Avaliação em dados reais: alarmes de 2 camadas seguidos de vasopressor/antibiótico em 6 h, razão sobre a taxa basal | **1.02** | MIMIC-IV Demo, 74 estadias | `outputs/anomalias/sinais_vitais.md` | exploratória: sem sinal de antecipação nos dados reais |
 <!-- /tabela -->
 
@@ -107,7 +120,12 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 
 - **Limiares.** Os de cada camada foram escolhidos na validação, separada por paciente.
 - **Critério de 2 camadas.** "2 camadas = alerta, 1 = observação" é pós-hoc.
-- **Sinal sobre o acaso.** O recall de 0,67 fica bem acima do acaso (0,28) nas mesmas janelas.
+- **Sinal sobre o acaso.** No total, o recall de 0,67 fica bem acima do acaso (0,28) nas mesmas
+  janelas. Por tipo, o excesso vem das mudanças bruscas (queda de SpO2 +0,88, taquicardia +0,52).
+  Hipotensão (+0,22) e febre (+0,18) ficam pouco acima.
+- **Deriva lenta da PA: não é detectada acima do acaso** (+0,10; 16 de 21 janelas com alarme contra
+  14 de 21 sem injeção). O recall de 0,76 engana: os alarmes caem sobre uma piora real já existente
+  nessas estadias (`outputs/anomalias/exemplo_deriva_pa.png`).
 - **Falsos alarmes.** São 1,1 por paciente-dia. É limite superior, mas ainda é alto para uma UTI.
 - **Dados reais.** Os alarmes não antecipam vasopressor nem antibiótico (razão 1,02).
 
@@ -119,7 +137,7 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 | Recall de erro de casa decimal injetado (10x / 0,1x), todas as prescrições | **0.84 / 0.87** | MIMIC-IV Demo, 25 pacientes de teste, 3.698 prescrições | `outputs/anomalias/prescricoes.md` | SINTÉTICO |
 | Recall de dose triplicada (3x), todas | **0.65** | MIMIC-IV Demo, 25 pacientes de teste, 3.698 prescrições | `outputs/anomalias/prescricoes.md` | SINTÉTICO |
 | Prescrições originais sinalizadas (Etapa 4) | **137 (3.7%)** | MIMIC-IV Demo, 25 pacientes de teste, 3.698 prescrições | `outputs/anomalias/prescricoes.md` | LIMITE |
-| Idem depois de excluir flush e infusão contínua | **62 (1.7%)** | MIMIC-IV Demo, 25 pacientes de teste, 3.698 prescrições | `outputs/anomalias/prescricoes.md` | PÓS-HOC · LIMITE: exclusão decidida revendo a amostra destes mesmos pacientes de teste |
+| Idem depois de excluir flush e infusão contínua: sobre todas / sobre as que continuam checadas | **62/3698 = 1.7% · 62/3292 = 1.9%** | MIMIC-IV Demo, 25 pacientes de teste, 3.698 prescrições | `outputs/anomalias/prescricoes.md` | PÓS-HOC · LIMITE: exclusão decidida revendo a amostra destes mesmos pacientes de teste |
 | Recall 10x depois da exclusão: todas / fora de flush e infusão | **0.75 / 0.84** | MIMIC-IV Demo, 25 pacientes de teste, 3.698 prescrições | `outputs/anomalias/prescricoes.md` | SINTÉTICO · PÓS-HOC: erros em flush e infusão deixam de ser checados |
 <!-- /tabela -->
 
@@ -127,8 +145,12 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 
 - **Erros de casa decimal:** a regra pega 84 a 87% em todas as prescrições e 93 a 96% quando o
   medicamento tem faixa típica (`prescricoes.md`).
-- **Ajuste de flush e infusão.** Reduz as sinalizações nas prescrições originais de 3,7% para
-  1,7%, mas é pós-hoc e tira essas prescrições da checagem.
+- **Ajuste de flush e infusão.** Tira 406 prescrições da checagem e reduz as sinalizações de 137 para 62. São dois
+  denominadores:
+  - 62/3.698 = 1,7% sobre todas as prescrições, o que compara com os 3,7% de antes;
+  - 62/3.292 = 1,9% sobre as que continuam checadas, que é a taxa real da regra.
+
+  O ajuste é pós-hoc.
 
 ### 1.5 Fusão e alerta (pacientes integrados)
 
@@ -138,7 +160,7 @@ Nenhum número desta avaliação foi revisado por profissional de saúde.
 | Alertas previstos no gabarito encontrados no nível, janela e regra certos | **4/4** | 4 composições (estadia real do MIMIC + consulta encenada / vídeo de outra pessoa); gabarito escrito antes | `outputs/fusao/avaliacao.md` | ENCENADO: confere a implementação das regras, não a validade clínica |
 | Alertas não previstos | **1** | 4 composições (estadia real do MIMIC + consulta encenada / vídeo de outra pessoa); gabarito escrito antes | `outputs/fusao/avaliacao.md` | ENCENADO: A, 47 h: nova dessaturação real (SpO2 89%) |
 | Alertas no paciente controle (D) | **0** | 4 composições (estadia real do MIMIC + consulta encenada / vídeo de outra pessoa); gabarito escrito antes | `outputs/fusao/avaliacao.md` | ENCENADO |
-| Robustez de B: alerta R1 sem o ajuste pós-hoc "acelerado" + coração | **mantido (30.016 h)** | paciente B | `outputs/fusao/robustez_b.csv` | sustentado só por "inchadas" |
+| Robustez de B: alerta R1 sem o ajuste pós-hoc "acelerado" + coração | **mantido (30.016 h)** | paciente B | `outputs/fusao/robustez_b.csv` | sustentado só por "inchadas". A prescrição de trastuzumabe (inserida pela composição) recupera o alerta que a consulta 03 sozinha perdia no STT |
 | Agrupamento: alertas anexados ou registrados sem notificar, nos 4 pacientes | **0** | 4 composições (estadia real do MIMIC + consulta encenada / vídeo de outra pessoa); gabarito escrito antes | `outputs/fusao/agrupamento.csv` | todos os alertas são 'novo'; A-alerta3 é piora (SpO2 90 -> 89) |
 <!-- /tabela -->
 
@@ -178,7 +200,7 @@ Resumo do evento ao alerta:
 | Vídeo, fisioterapia | Relatório depois da sessão; 246 ms/quadro a 15 FPS na reprodução (3,7× o tempo real; 172 ms na Etapa 2, com a máquina menos carregada) | CPU | `outputs/pose/qualidade_pose.md` |
 | Consulta salva | Alerta ao fim da gravação: 57 a 58 s depois do início (duração do áudio); fusão em 0,17 ms | Duração da consulta | `outputs/fusao/avaliacao.md`, `outputs/final/latencias.csv` |
 | Consulta ao vivo (Azure) | **100,2 s** do início da gravação: 57,6 s de gravação mais 42,6 s de processamento (Speech 26,7 s, TA4H 13,2 s, sentimento 1,5 s). Uma execução | Speech to Text em lote (0,46× a duração do áudio) | `outputs/fusao/azure_ao_vivo.json` |
-| Sinais vitais | Até 1 h de espera pela hora fechar (resolução horária) e 26 ms de detecção. Atraso mediano de detecção: 0 h (queda de SpO2) a 11 h (deriva lenta da PA) | Resolução do dado; deriva lenta | `outputs/anomalias/sinais_vitais.md`, `outputs/final/latencias.csv` |
+| Sinais vitais | Até 1 h de espera pela hora fechar (resolução horária) e 26 ms de detecção. Atraso mediano de detecção: 0 h (queda de SpO2) a 3 h (febre); a deriva lenta da PA não é detectada acima do acaso | Resolução do dado; deriva lenta | `outputs/anomalias/sinais_vitais.md`, `outputs/final/latencias.csv` |
 | Prescrição | No registro da prescrição: 0,008 ms | — | `outputs/final/latencias.csv` |
 | Fusão e notificação | Fusão em 0,07 a 0,20 ms por evento; abrir o fluxo em 12 ms. Escalonamento por degrau: 10 min (urgente) ou 30 min (alerta) **simulados** | Prazos da cadeia (arbitrários) | `outputs/final/latencias.csv`, `src/fluxo_alerta.py` |
 
@@ -205,7 +227,7 @@ ou **não coberto**.
 | **Anomalias:** padrões de movimentação na internação | **parcial** | **Só quedas** (UR Fall: vídeo e acelerômetro) | `outputs/video/quedas.md` | Sem imobilidade, agitação ou saída do leito. UR Fall não é internação |
 | **Anomalias:** evolução clínica (desafio) | **não coberto** | — | — | O MIMIC-IV Demo não tem notas clínicas |
 | **Alertas** automáticos à equipe com base nas anomalias | coberto | Fusão com níveis e regras cruzadas. Fluxo LangGraph com confirmação, cadeia de escalonamento e auditoria. Painel Streamlit | `src/fusao.py`, `src/fluxo_alerta.py`, `src/painel.py`, `outputs/fusao/`, `tests/test_fusao.py`, `tests/test_painel_fluxo.py` | Relógio **simulado**. Pacientes são **composições**. Prazos e cadeia arbitrários |
-| **Objetivo:** fusão de texto, áudio e vídeo | coberto | Simulador com 4 pacientes integrados, evidências com validade, regras R1 a R3, agrupamento | `outputs/fusao/avaliacao.md`, `linhas_do_tempo.png` | Composições, não pacientes reais |
+| **Objetivo:** fusão de texto, áudio e vídeo | coberto | Simulador com 4 pacientes integrados, evidências com validade, regras R1 a R3, agrupamento. A fusão recupera o que uma modalidade perde: no paciente B, a prescrição de trastuzumabe completa a consulta 03, cujo STT não transcreveu o medicamento, e R1 dispara (também sem o ajuste pós-hoc) | `outputs/fusao/avaliacao.md`, `linhas_do_tempo.png`, `robustez_b.csv` | Composições, não pacientes reais. A prescrição de B foi inserida pela composição |
 | **Objetivo:** nuvem para ampliar processamento | coberto | Azure AI Speech e Language (F0) | `src/consultas_azure.py`, `src/azure_check.py` | Só áudio e texto vão à nuvem. A pose roda local |
 | **Objetivo:** detecção em tempo real | parcial | Detectores causais e incrementais; simulador com relógio; latências medidas (seção 2) | `outputs/final/latencias.csv` | Pose mais lenta que o tempo real na CPU. Vitais por hora. Consulta só ao fim da gravação |
 | **Entregável:** código-fonte completo | coberto | `src/`, `tests/` (102 testes) e reprodução de ponta a ponta | `src/reproduzir.py`, `outputs/final/reproducao.md` | Dados brutos fora do git (licenças). É preciso baixá-los |
@@ -225,7 +247,7 @@ Em ordem de prioridade: o quanto cada uma limita o que se pode afirmar.
 | 5 | **Voz sem rótulo clínico.** "Fadiga" e "dispneia" na voz são encenadas; o modelo de disartria é do TORGO (inglês) | Não há dados públicos pt-BR com rótulo clínico de fadiga ou dispneia | Coleta rotulada em pt-BR; usar a voz só como reforço, comparada com a referência do próprio paciente (já assim) |
 | 6 | **Negação entre turnos.** "Febre?" / "Não." não sai como negado; depende da pontuação do STT | O TA4H só nega dentro da mesma frase | Juntar pergunta e resposta numa frase antes do TA4H, ou uma regra própria de negação por par de turnos; testar com o gabarito |
 | 7 | **NEWS2 em UTI:** 1,1 falso alarme por paciente-dia; consciência derivada do GCS confunde sedação | O NEWS2 foi feito para enfermaria | Escore próprio de UTI ou limiares por paciente; marcar sedação (RASS ou propofol ativo) |
-| 8 | **Deriva lenta:** a PA que cai devagar é detectada com 11 h de atraso (2 camadas) | O z robusto usa a janela recente do próprio paciente e se adapta à deriva | Referência fixa da admissão, ou CUSUM ou tendência |
+| 8 | **Deriva lenta:** a deriva lenta da PA não é detectada acima do acaso; os alarmes caem sobre uma piora real já existente (`exemplo_deriva_pa.png`) | O z robusto usa a janela recente do próprio paciente e se adapta à deriva | Referência fixa da admissão, ou CUSUM ou tendência |
 | 9 | **Tempo real:** pose a 142–246 ms/quadro na CPU (depende da carga da máquina); sinais vitais com resolução horária; consulta avaliada só ao fim da gravação (100 s ao vivo) | Hardware; dado horário do MIMIC; Speech em lote | GPU ou 5 a 8 FPS; monitor em alta frequência; Speech em fluxo contínuo com regras por turno |
 | 10 | **Região Azure e LGPD:** os recursos estão em canadacentral; dado de saúde é sensível | Política da conta de estudante bloqueou Brazil South | Brazil South, contrato de operador (DPA), pseudonimização antes do envio, retenção zero |
 | 11 | **Cobertura do enunciado:** movimentação só por quedas; sem cirurgia; sem evolução clínica (notas) | Escolha de datasets; o MIMIC Demo não tem notas | Imobilidade ou saída do leito com o mesmo pipeline de pose; MIMIC-IV-Note (credenciado) para a evolução |
@@ -262,7 +284,7 @@ Execução do zero: começou em 18/12/2026 às 15:54 e a última etapa terminou 
 | tempo de execução sem a tentativa interrompida | 7h00min13s |
 | tempo de relógio | 71h37min13s, dos quais 62h56min20s com o computador suspenso (descontados) |
 | etapas mais longas | pose REHAB24-6 (2h44min, mais 1h40min da tentativa interrompida); pose com > 1 pessoa (2h30min); pose UR Fall (30 min); repetições (22 min); classificadores TORGO (19 min) |
-| conferência | **48/48 números conferem** |
+| conferência | **48/48 números conferem** na reprodução; **53/53** depois das correções de 21/12 (só a conferência, com `--so-conferir`: o recall por tipo virou 5 linhas e entrou a variante com lista de medicamentos) |
 
 Tolerâncias usadas na conferência:
 
@@ -270,7 +292,7 @@ Tolerâncias usadas na conferência:
 - `azure ±x` para os números que dependem dos serviços do Azure;
 - `×3` (só a ordem de grandeza) para os tempos de execução.
 
-Os 43 números que não são tempo conferiram idênticos, inclusive os do Azure. Os 5 tempos que mudaram foram publicados com o valor da reprodução, porque é ele que está nos arquivos versionados. Na
+Na reprodução, os 43 números que não são tempo conferiram idênticos, inclusive os do Azure. Os 5 tempos que mudaram foram publicados com o valor da reprodução, porque é ele que está nos arquivos versionados. Na
 Etapa 2, com a máquina menos carregada, a pose levou 172 ms por quadro; na reprodução, 246.
 
 Dois incidentes, registrados no relatório da reprodução:

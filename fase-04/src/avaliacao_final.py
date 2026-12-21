@@ -100,6 +100,7 @@ CAL = "outputs/video/calibracao.md"
 QDS = "outputs/video/quedas.md"
 TORGO = "outputs/audio/deteccao_disartria.md"
 CONS = "outputs/consultas/resumo.md"
+CONSV = "outputs/consultas/variante_lista_medicamentos/resumo.md"
 VIT = "outputs/anomalias/sinais_vitais.md"
 RX = "outputs/anomalias/prescricoes.md"
 FUS = "outputs/fusao/avaliacao.md"
@@ -195,7 +196,13 @@ n("audio", "Recall dos itens do gabarito nos turnos do paciente (TA4H)", "0.58�
 n("audio", "Alerta da consulta igual ao esperado no roteiro", "4/6", CONS, CS,
   lambda: f"{(tab(CONS, 'gravação', 'confere', 'reforço vocal')['confere'] == 'sim').sum()}/"
           f"{len(tab(CONS, 'gravação', 'confere', 'reforço vocal'))}", tol="azure ±0", marca="ENCENADO",
-  nota="as 2 versões da consulta 03 (fadiga) não chegam ao alerta esperado")
+  nota="as 2 versões da consulta 03 (fadiga) não chegam ao alerta: o STT não transcreveu o trastuzumabe "
+       "(\"zamab\", \"tusababi\"), e sem o medicamento a regra de cardiotoxicidade não dispara")
+n("audio", "Idem, variante com lista de medicamentos no Speech to Text", "5/6", CONSV, CS,
+  lambda: f"{(tab(CONSV, 'gravação', 'confere', 'reforço vocal')['confere'] == 'sim').sum()}/"
+          f"{len(tab(CONSV, 'gravação', 'confere', 'reforço vocal'))}", tol="azure ±0", marca="ENCENADO · OTIMISTA",
+  nota="a lista contém os nomes certos; a consulta 03 com voz alterada passa a dar alerta (trastuzumabe "
+       "reconhecido); a versão normal continua sem alerta (\"tusababi\")")
 n("audio", "Sentimento igual ao esperado", "4/6", CONS, CS,
   lambda: f"{(tab(CONS, 'gravação', 'confere', 'esperado', 'geral')['confere'] == 'sim').sum()}/6",
   tol="azure ±1", marca="ENCENADO")
@@ -227,9 +234,28 @@ n("vitais", "Fração das mesmas janelas com alarme SEM injeção (acaso), 2 cam
 n("vitais", "Recall / falsos alarmes por paciente-dia, qualquer camada (= observação)", "0.90 / 3.46", VIT, VT,
   lambda: vit("qualquer", "recall") + " / " + vit("qualquer", "falsos alarmes / paciente-dia"), tol="±0.05",
   marca="SINTÉTICO · LIMITE")
-n("vitais", "Recall por tipo, 2 camadas: queda de SpO2 / deriva lenta da PA / hipotensão", "0.92 / 0.76 / 0.48", VIT, VT,
-  lambda: " / ".join(cel(VIT, {"tipo": t}, "2 camadas", titulo="Recall por tipo")
-                     for t in ["queda de SpO2", "deriva lenta da PA", "hipotensão"]), tol="±0.01", marca="SINTÉTICO")
+DET = "outputs/anomalias/vitais_deteccoes_teste.csv"
+
+
+def por_tipo(tipo):
+    d = ler_csv(DET).query("camada == '2 camadas' and tipo == @tipo")
+    r, a = d["detectou"].astype(bool).mean(), d["acaso"].astype(bool).mean()
+    return f"{r:.2f} / {a:.2f} / {r - a:+.2f}"
+
+
+for _t, _n, _m, _nota in [
+        ("queda de SpO2", 24, "SINTÉTICO", ""),
+        ("taquicardia", 23, "SINTÉTICO", ""),
+        ("hipotensão", 23, "SINTÉTICO", "pouco acima do acaso: a PA dessas estadias já oscila muito"),
+        ("febre", 22, "SINTÉTICO", "pouco acima do acaso"),
+        ("deriva lenta da PA", 21, "SINTÉTICO",
+         "NÃO detectada acima do acaso (16/21 contra 14/21): os alarmes caem sobre uma piora real já existente "
+         "(exemplo_deriva_pa.png)")]:
+    n("vitais", f"Recall por tipo, 2 camadas: {_t} (n = {_n}): recall / acaso / acima do acaso",
+      {"queda de SpO2": "0.92 / 0.04 / +0.88", "taquicardia": "0.70 / 0.17 / +0.52",
+       "hipotensão": "0.48 / 0.26 / +0.22", "febre": "0.50 / 0.32 / +0.18",
+       "deriva lenta da PA": "0.76 / 0.67 / +0.10"}[_t], DET, VT, (lambda t=_t: por_tipo(t)), tol="±0.01",
+      marca=_m, nota=_nota)
 n("vitais", "Avaliação em dados reais: alarmes de 2 camadas seguidos de vasopressor/antibiótico em 6 h, razão sobre a taxa basal",
   "1.02", VIT, "MIMIC-IV Demo, 74 estadias", lambda: cel(VIT, {"camada": "2 camadas", "desfecho": "qualquer um"}, "razão"),
   tol="±0.02", nota="exploratória: sem sinal de antecipação nos dados reais")
@@ -250,8 +276,11 @@ n("rx", "Recall de dose triplicada (3x), todas", "0.65", RX, RXC, lambda: rx_rec
 n("rx", "Prescrições originais sinalizadas (Etapa 4)", "137 (3.7%)", RX, RXC,
   lambda: cel(RX, {"versão": "antes (Etapa 4)"}, "sinalizadas") + f" ({cel(RX, {'versão': 'antes (Etapa 4)'}, '% das originais')}%)",
   marca="LIMITE")
-n("rx", "Idem depois de excluir flush e infusão contínua", "62 (1.7%)", RX, RXC,
-  lambda: cel(RX, {"versão": "depois (ajuste pós-hoc)"}, "sinalizadas") + f" ({cel(RX, {'versão': 'depois (ajuste pós-hoc)'}, '% das originais')}%)",
+n("rx", "Idem depois de excluir flush e infusão contínua: sobre todas / sobre as que continuam checadas",
+  "62/3698 = 1.7% · 62/3292 = 1.9%", RX, RXC,
+  lambda: (lambda s, ok: f"{s}/3698 = {100 * s / 3698:.1f}% · {s}/{ok} = {100 * s / ok:.1f}%")(
+      int(cel(RX, {"versão": "depois (ajuste pós-hoc)"}, "sinalizadas")),
+      int(cel(RX, {"versão": "depois (ajuste pós-hoc)"}, "prescrições avaliadas"))),
   marca="PÓS-HOC · LIMITE", nota="exclusão decidida revendo a amostra destes mesmos pacientes de teste")
 n("rx", "Recall 10x depois da exclusão: todas / fora de flush e infusão", "0.75 / 0.84", RX, RXC,
   lambda: rx_rec("10x", "todas", "Ajuste da Etapa 5") + " / " + rx_rec("10x", "fora de flush/infusão", "Ajuste da Etapa 5"),
@@ -269,7 +298,8 @@ n("fusao", "Alertas no paciente controle (D)", "0", FUS, FC,
   lambda: "0" if cel(FUS, {"paciente": "D"}, "obtido") == "nenhum alerta" else "≥1", marca="ENCENADO")
 n("fusao", "Robustez de B: alerta R1 sem o ajuste pós-hoc \"acelerado\" + coração", "mantido (30.016 h)",
   "outputs/fusao/robustez_b.csv", "paciente B", lambda: "mantido (30.016 h)" if "30.016" in ler_csv(
-      "outputs/fusao/robustez_b.csv").iloc[1]["alertas"] else "perdido", nota="sustentado só por \"inchadas\"")
+      "outputs/fusao/robustez_b.csv").iloc[1]["alertas"] else "perdido", nota="sustentado só por \"inchadas\". A prescrição de trastuzumabe (inserida pela composição) recupera o alerta "
+       "que a consulta 03 sozinha perdia no STT")
 n("fusao", "Agrupamento: alertas anexados ou registrados sem notificar, nos 4 pacientes", "0",
   "outputs/fusao/agrupamento.csv", FC, lambda: str((ler_csv("outputs/fusao/agrupamento.csv")["decisão"] != "novo").sum()),
   nota="todos os alertas são 'novo'; A-alerta3 é piora (SpO2 90 -> 89)")

@@ -34,7 +34,7 @@ Origem: `outputs/relatorios/PM_119/` (`src/relatorio_video.py`; modelo sem a pes
 
 ![fall-01: alarme do vídeo em 3.90 s, acelerômetro em 3.71 s ("no chão" em 3.74 s)](queda_fall-01.jpg)
 
-Quatro quadros: antes, durante, no alarme e 1 s depois. Queda usada no paciente c da fusão. Nível urgente (vídeo E acelerômetro). Limiares escolhidos sem esta sequência; rostos borrados.
+Quatro quadros: antes, durante, no alarme e 1 s depois. Queda usada no paciente C da fusão. Nível urgente (vídeo E acelerômetro). Limiares escolhidos sem esta sequência; rostos borrados.
 
 Origem: `data/raw/urfall` + `src/quedas.py` (v2) + `src/relatorio_video.py`
 
@@ -60,7 +60,7 @@ Origem: `outputs/video/quedas_erros.jpg` (`src/quedas.py`)
 
 ![consulta_02_dispneia: nível alerta](consulta_02_dispneia.png)
 
-Trecho, conceitos extraídos e alerta. Usada no paciente a. Consulta encenada pelo autor, sem valor clínico.
+Trecho, conceitos extraídos e alerta. Usada no paciente A. Consulta encenada pelo autor, sem valor clínico.
 
 Origem: `outputs/consultas/consulta_02_dispneia/relatorio.json` (`src/consultas.py`)
 
@@ -76,7 +76,7 @@ Origem: `outputs/consultas/consulta_04_dor_toracica/relatorio.json` (`src/consul
 
 ![consulta_03_fadiga: nível observação](consulta_03_fadiga.png)
 
-Trecho, conceitos extraídos e alerta. Usada no paciente b (cardiotoxicidade, regra r1 na fusão). Consulta encenada pelo autor, sem valor clínico.
+Trecho, conceitos extraídos e alerta. Fica em observação porque o STT transcreveu o trastuzumabe como "zamab"; no paciente B, a prescrição completa a informação e a regra R1 dispara. Consulta encenada pelo autor, sem valor clínico.
 
 Origem: `outputs/consultas/consulta_03_fadiga/relatorio.json` (`src/consultas.py`)
 
@@ -102,7 +102,7 @@ Origem: `outputs/anomalias/exemplo_hipotensao.png` (`src/anomalias_vitais.py`, M
 
 ![Deriva lenta da PA injetada](vitais_deriva_pa.png)
 
-O caso mais difícil: o z robusto do próprio paciente acompanha a deriva e demora (atraso mediano de 11 h); o NEWS2 pega antes.
+Não detectada acima do acaso (2 camadas: 16/21 janelas com alarme contra 14/21 sem injeção). Os alarmes caem sobre uma piora real já existente; o z robusto acompanha a deriva.
 
 Origem: `outputs/anomalias/exemplo_deriva_pa.png` (`src/anomalias_vitais.py`, MIMIC-IV Demo)
 

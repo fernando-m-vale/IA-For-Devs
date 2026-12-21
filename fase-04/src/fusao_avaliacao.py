@@ -119,7 +119,9 @@ def eventos_relevantes(res: dict) -> list[dict]:
 
 
 def figura(resultados: dict, cfgs: dict, caminho):
-    fig, axs = plt.subplots(len(resultados), 1, figsize=(10, 2.3 * len(resultados)))
+    fig, axs = plt.subplots(len(resultados), 1, figsize=(10, 2.3 * len(resultados) + (0.6 if len(resultados) == 1 else 0)),
+                            squeeze=False)
+    axs = axs[:, 0]
     faixas = ["nível da fusão", "sinais vitais", "prescrição", "consulta", "vídeo"]
     for ax, (nome, res) in zip(axs, resultados.items()):
         cfg = cfgs[nome]

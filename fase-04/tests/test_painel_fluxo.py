@@ -175,3 +175,54 @@ def test_painel_abre_sem_erro(banco_painel, vista, monkeypatch):
     assert not at.exception
     texto = " ".join(m.value for m in at.markdown)
     assert "COMPOSIÇÃO" in texto
+
+
+# ---------------------------------------------------------------- validade da reserva (Etapa 6)
+
+def morrer_com_reserva(banco, tid, modo, validade):
+    r = subprocess.run([sys.executable, str(RAIZ / "tests" / "_morre_com_reserva.py"), banco, tid, modo, str(validade)],
+                       capture_output=True, text=True, encoding="utf-8", timeout=120)
+    assert r.returncode == 0, r.stderr
+    return int(r.stdout.split()[-1])
+
+
+def test_reserva_de_processo_morto_vence_e_outro_confirma(tmp_path):
+    banco = str(tmp_path / "f.sqlite")
+    fl = FluxoAlerta(banco, execucao="e")
+    tid = fl.abrir(alerta())
+    morto = morrer_com_reserva(banco, tid, "antes", 2.0)
+    assert fl.situacao(tid)["status"] == "ocupado" and fl.situacao(tid)["dono"] == morto
+    with pytest.raises(AlertaNaoPendente):          # reserva ainda válida
+        fl.confirmar(tid, "Enf. Ana", "avaliou")
+    assert fl.pendentes() == []
+    time.sleep(2.5)
+    assert [p["fluxo"] for p in fl.pendentes()] == [tid]   # vencida: volta a contar como pendente
+    tr = fl.confirmar(tid, "Enf. Ana", "avaliou")
+    ev = [x["evento"] for x in tr["auditoria"]]
+    assert ev == ["alerta recebido; notificado", "reserva vencida retomada", "confirmado"]
+    assert tr["auditoria"][1]["dono_anterior"] == morto
+    s = fl.situacao(tid)
+    assert s["status"] == "confirmado" and s["dono"] == os.getpid()
+
+
+def test_reserva_vencida_de_quem_ja_confirmou_no_grafo_so_sincroniza(tmp_path):
+    banco = str(tmp_path / "f.sqlite")
+    fl = FluxoAlerta(banco, execucao="e")
+    tid = fl.abrir(alerta())
+    morrer_com_reserva(banco, tid, "depois", 0.5)
+    time.sleep(1.0)
+    with pytest.raises(AlertaNaoPendente):          # o grafo já estava confirmado: nada é regravado
+        fl.confirmar(tid, "Enf. Ana", "avaliou")
+    assert fl.situacao(tid)["status"] == "confirmado"
+    assert [x["evento"] for x in fl.trilha(tid)["auditoria"]].count("confirmado") == 1
+    assert fl.escalar(tid, 10.5, 0) is False
+
+
+def test_escalonamento_retoma_reserva_vencida(tmp_path):
+    banco = str(tmp_path / "f.sqlite")
+    fl = FluxoAlerta(banco, execucao="e")
+    tid = fl.abrir(alerta())
+    morrer_com_reserva(banco, tid, "antes", 0.5)
+    time.sleep(1.0)
+    assert fl.verificar_prazos(fl.situacao(tid)["prazo_sim_h"]) == [tid]
+    assert fl.situacao(tid)["escalonamento"] == 1 and fl.situacao(tid)["status"] == "aguardando"

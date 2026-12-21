@@ -82,9 +82,270 @@ Estadia 33281088 (paciente MIMIC 10039708, grupo teste da Etapa 4; 387 h). Crit√
    "classe": "anticoagulante",
    "inserida": false,
    "evento": "A-0101"
-  }
- ],
- "regras_ativas": [],
- "alertas": 3
-}
+  },
+  {
+   "drug": "Acetaminophen",
+   "dose": "500 mg",
+   "via": "PO/NG",
+   "inicio": 7.866666666666666,
+   "fim": 819.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0030"
+  },
+  {
+   "drug": "Calcium Gluconate",
+   "dose": "2 g",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 188.86666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0006"
+  },
+  {
+   "drug": "Calcium Gluconate",
+   "dose": "2 g",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 188.86666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0013"
+  },
+  {
+   "drug": "Calcium Gluconate",
+   "dose": "4 g",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 188.86666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0015"
+  },
+  {
+   "drug": "CefePIME",
+   "dose": "1 g",
+   "via": "IV",
+   "inicio": 18.866666666666667,
+   "fim": 113.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0058"
+  },
+  {
+   "drug": "Dextrose 50%",
+   "dose": "12.5 gm",
+   "via": "IV",
+   "inicio": 7.866666666666666,
+   "fim": 819.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0029"
+  },
+  {
+   "drug": "FoLIC Acid",
+   "dose": "1 mg",
+   "via": "PO/NG",
+   "inicio": 13.866666666666667,
+   "fim": 819.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0042"
+  },
+  {
+   "drug": "Furosemide",
+   "dose": "20 mg",
+   "via": "IV",
+   "inicio": 54.86666666666667,
+   "fim": 77.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0108"
+  },
+  {
+   "drug": "Furosemide",
+   "dose": "40 mg",
+   "via": "IV",
+   "inicio": 64.86666666666666,
+   "fim": 87.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0119"
+  },
+  {
+   "drug": "Glucagon",
+   "dose": "1 mg",
+   "via": "IM",
+   "inicio": 7.866666666666666,
+   "fim": 819.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0032"
+  },
+  {
+   "drug": "Glucose Gel",
+   "dose": "15 g",
+   "via": "PO",
+   "inicio": 7.866666666666666,
+   "fim": 819.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0031"
+  },
+  {
+   "drug": "HYDROmorphone (Dilaudid)",
+   "dose": "0.5 mg",
+   "via": "IV",
+   "inicio": 47.86666666666667,
+   "fim": 70.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0099"
+  },
+  {
+   "drug": "Influenza Vaccine Quadrivalent",
+   "dose": "0.5 mL",
+   "via": "IM",
+   "inicio": 1.8666666666666667,
+   "fim": 376.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0001"
+  },
+  {
+   "drug": "Levothyroxine Sodium",
+   "dose": "25 mcg",
+   "via": "IV",
+   "inicio": 37.86666666666667,
+   "fim": 423.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0085"
+  },
+  {
+   "drug": "Lidocaine 1% (For PICC/Midline Insertions)",
+   "dose": "5 mL",
+   "via": "SC",
+   "inicio": 19.866666666666667,
+   "fim": 108.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0060"
+  },
+  {
+   "drug": "Magnesium Sulfate",
+   "dose": "2 gm",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 453.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0003"
+  },
+  {
+   "drug": "Magnesium Sulfate",
+   "dose": "2 gm",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 453.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0004"
+  },
+  {
+   "drug": "Magnesium Sulfate",
+   "dose": "4 gm",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 453.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0014"
+  },
+  {
+   "drug": "MetRONIDAZOLE (FLagyl)",
+   "dose": "500 mg",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 113.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0007"
+  },
+  {
+   "drug": "Multivitamins",
+   "dose": "1 TAB",
+   "via": "PO/NG",
+   "inicio": 13.866666666666667,
+   "fim": 207.86666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0043"
+  },
+  {
+   "drug": "NORepinephrine",
+   "dose": "8 mg",
+   "via": "IV DRIP",
+   "inicio": 15.866666666666667,
+   "fim": 136.86666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0053"
+  },
+  {
+   "drug": "Nicotine Patch",
+   "dose": "14 mg",
+   "via": "TD",
+   "inicio": 13.866666666666667,
+   "fim": 819.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0046"
+  },
+  {
+   "drug": "Ondansetron",
+   "dose": "4 mg",
+   "via": "IV",
+   "inicio": 13.866666666666667,
+   "fim": 423.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0041"
+  },
+  {
+   "drug": "Phosphorus",
+   "dose": "500 mg",
+   "via": "PO",
+   "inicio": 43.86666666666667,
+   "fim": 114.86666666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0094"
+  },
+  {
+   "drug": "Potassium Chloride",
+   "dose": "40 mEq",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 453.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0002"
+  },
+  {
+   "drug": "Potassium Chloride",
+   "dose": "60 mEq",
+   "via": "IV",
+   "inicio": 1.8666666666666667,
+   "fim": 453.8666666666667,
+   "classe": null,
+   "inserida": false,
+   "evento": "A-0008"
+  },
+  {
+   "drug": "Potassium Chloride",
+   "dose": "20 mEq",
+   "via": "IV",
+   "inicio":
 ```

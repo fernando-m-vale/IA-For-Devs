@@ -21,6 +21,7 @@ Um fluxo (thread do LangGraph) por alerta da fusão:
 
 import operator
 import os
+import time
 import sqlite3
 from datetime import datetime
 from typing import Annotated, TypedDict
@@ -125,10 +126,20 @@ class FluxoAlerta:
     confirmar, escalonar ou anexar, o processo RESERVA o alerta numa transação `BEGIN IMMEDIATE`
     que verifica o estado e grava a reserva (estado = "ocupado", dono = PID) de uma vez; só quem
     reservou retoma o grafo. Assim dois processos não confirmam/escalonam o mesmo alerta.
+
+    Validade da reserva (Etapa 6): a reserva vale `validade_reserva_s` segundos reais (padrão 30).
+    Se o processo morrer com o alerta reservado, outro processo pode retomá-la depois do prazo.
+    Na retomada, o grafo é conferido: se o processo morto chegou a retomá-lo (confirmou ou
+    escalonou mas não atualizou o controle), o controle é sincronizado com o grafo e nada é
+    regravado; senão, a retomada fica registrada na trilha e a operação segue.
     """
 
-    def __init__(self, banco: str, execucao: str | None = None, prazo_min: dict | None = None):
+    VALIDADE_RESERVA_S = 30.0
+
+    def __init__(self, banco: str, execucao: str | None = None, prazo_min: dict | None = None,
+                 validade_reserva_s: float | None = None):
         self.banco, self.execucao = str(banco), execucao
+        self.validade_reserva_s = self.VALIDADE_RESERVA_S if validade_reserva_s is None else validade_reserva_s
         self.prazo_min = prazo_min or PRAZO_MIN
         self.conn = sqlite3.connect(self.banco, check_same_thread=False, timeout=30)
         self.conn.execute("PRAGMA journal_mode=WAL")
@@ -141,6 +152,8 @@ class FluxoAlerta:
         self.ctl.execute("CREATE TABLE IF NOT EXISTS controle (fluxo TEXT PRIMARY KEY, execucao TEXT, paciente TEXT, "
                          "alerta TEXT, nivel TEXT, estado TEXT, etapa INTEGER, destinatario TEXT, prazo_sim_h REAL, "
                          "t_alerta REAL, t_confirmacao REAL, dono INTEGER, atualizado TEXT)")
+        if "reservado_ate" not in {c[1] for c in self.ctl.execute("PRAGMA table_info(controle)")}:
+            self.ctl.execute("ALTER TABLE controle ADD COLUMN reservado_ate REAL")   # bancos da Etapa 5b
         self.grafo = construir().compile(checkpointer=self.saver)
 
     def fechar(self):
@@ -153,29 +166,44 @@ class FluxoAlerta:
 
     # ------------------------------------------------------------ controle (verificação + escrita atômicas)
     def _reservar(self, tid: str, etapa: int | None = None) -> bool:
+        agora = time.time()
         self.ctl.execute("BEGIN IMMEDIATE")
         try:
-            r = self.ctl.execute("SELECT estado, etapa FROM controle WHERE fluxo = ?", (tid,)).fetchone()
-            ok = r is not None and r[0] == "aguardando" and (etapa is None or r[1] == etapa)
+            r = self.ctl.execute("SELECT estado, etapa, dono, reservado_ate FROM controle WHERE fluxo = ?",
+                                 (tid,)).fetchone()
+            vencida = r is not None and r[0] == "ocupado" and (r[3] is None or r[3] < agora)
+            ok = r is not None and (r[0] == "aguardando" or vencida) and (etapa is None or r[1] == etapa)
             if ok:
-                self.ctl.execute("UPDATE controle SET estado = 'ocupado', dono = ?, atualizado = ? WHERE fluxo = ?",
-                                 (os.getpid(), _agora(), tid))
+                self.ctl.execute("UPDATE controle SET estado = 'ocupado', dono = ?, atualizado = ?, reservado_ate = ? "
+                                 "WHERE fluxo = ?", (os.getpid(), _agora(), agora + self.validade_reserva_s, tid))
             self.ctl.execute("COMMIT")
-            return ok
         except BaseException:
             self.ctl.execute("ROLLBACK")
             raise
+        if ok and vencida:
+            st = self.grafo.get_state(self._cfg(tid))
+            if not st.next or st.values.get("status") != "aguardando" or st.values.get("escalonamento") != r[1]:
+                self._sincronizar(tid)        # o processo morto já tinha retomado o grafo: só acerta o controle
+                return False
+            al = st.values.get("alerta") or {}
+            t_sim = (self.ler_relogio(tid.split(":")[0]) or {}).get("t_sim")
+            t_sim = t_sim if t_sim is not None else (al.get("T") if al.get("T") is not None else al.get("t", 0.0))
+            self.grafo.update_state(self._cfg(tid), {"auditoria": [_registro(
+                "reserva vencida retomada", t_sim, dono_anterior=r[2])]})
+        return ok
 
     def _sincronizar(self, tid: str, t_confirmacao: float | None = None):
         """Copia para o controle o estado do grafo depois de uma retomada (libera a reserva)."""
         v = self.grafo.get_state(self._cfg(tid)).values
         self.ctl.execute("UPDATE controle SET estado = ?, etapa = ?, destinatario = ?, prazo_sim_h = ?, "
-                         "t_confirmacao = COALESCE(?, t_confirmacao), dono = ?, atualizado = ? WHERE fluxo = ?",
+                         "t_confirmacao = COALESCE(?, t_confirmacao), dono = ?, atualizado = ?, reservado_ate = NULL "
+                         "WHERE fluxo = ?",
                          (v["status"], v["escalonamento"], v["destinatario"], v["prazo_sim_h"], t_confirmacao,
                           os.getpid(), _agora(), tid))
 
     def _liberar(self, tid: str):
-        self.ctl.execute("UPDATE controle SET estado = 'aguardando' WHERE fluxo = ? AND estado = 'ocupado'", (tid,))
+        self.ctl.execute("UPDATE controle SET estado = 'aguardando', reservado_ate = NULL "
+                         "WHERE fluxo = ? AND estado = 'ocupado'", (tid,))
 
     # ------------------------------------------------------------ operações
     def abrir(self, alerta: dict) -> str:
@@ -185,7 +213,7 @@ class FluxoAlerta:
         self.grafo.invoke({"alerta": resumo, "execucao": self.execucao, "prazo_min": self.prazo_min[alerta["nivel"]]},
                           self._cfg(tid))
         v = self.grafo.get_state(self._cfg(tid)).values
-        self.ctl.execute("INSERT OR REPLACE INTO controle VALUES (?, ?, ?, ?, ?, 'aguardando', 0, ?, ?, ?, NULL, ?, ?)",
+        self.ctl.execute("INSERT OR REPLACE INTO controle VALUES (?, ?, ?, ?, ?, 'aguardando', 0, ?, ?, ?, NULL, ?, ?, NULL)",
                          (tid, self.execucao, alerta["paciente"], alerta["id"], alerta["nivel"], v["destinatario"],
                           v["prazo_sim_h"], alerta.get("T", alerta["t"]), os.getpid(), _agora()))
         return tid
@@ -267,8 +295,9 @@ class FluxoAlerta:
 
     def pendentes(self, execucao: str | None = None) -> list[dict]:
         ex = self.execucao if execucao is None else execucao
-        return (self._linhas("WHERE execucao = ? AND estado = 'aguardando'", (ex,)) if ex
-                else self._linhas("WHERE estado = 'aguardando'"))
+        pend = "(estado = 'aguardando' OR (estado = 'ocupado' AND COALESCE(reservado_ate, 0) < ?))"
+        return (self._linhas(f"WHERE execucao = ? AND {pend}", (ex, time.time())) if ex
+                else self._linhas(f"WHERE {pend}", (time.time(),)))
 
     def proximo_prazo(self) -> float | None:
         p = [s["prazo_sim_h"] for s in self.pendentes()]

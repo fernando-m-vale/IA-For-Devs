@@ -50,20 +50,20 @@ As duas câmeras filmam todas as repetições; muda o ângulo. Pela orientação
 | vídeo | videos\Ex3\PM_108-Camera17-30fps.mp4 |
 | resolução / FPS | 1920x1080 / 30 |
 | quadros processados | 2,829 |
-| tempo total (s) | 276.6 |
-| ms/quadro (parede: decodificação + modelo) | 97.8 |
-| ms/quadro (só modelo: pré + inferência + pós) | 81.0 (mediana), p95 114.4 |
+| tempo total (s) | 421.5 |
+| ms/quadro (parede: decodificação + modelo) | 149.0 |
+| ms/quadro (só modelo: pré + inferência + pós) | 126.8 (mediana), p95 214.0 |
 | quadros com ≥ 1 pessoa | 100.0% |
 | quadros com > 1 pessoa (paciente + operador na borda) | 100.0% |
-| velocidade vs. tempo real | 0.34x |
+| velocidade vs. tempo real | 0.22x |
 
-Estimativa linear com 97.8 ms/quadro (tempo de parede medido acima):
+Estimativa linear com 149.0 ms/quadro (tempo de parede medido acima):
 
 | escopo | quadros | horas estimadas |
 |---|---|---|
-| dataset inteiro (2 câmeras) | 372,980 | 10.1 |
-| só câmera horizontal (Camera17) | 186,490 | 5.1 |
-| só trechos de repetição, câmera horizontal | 128,447 | 3.5 |
-| idem, amostrando 1 a cada 2 quadros (15 FPS) | 64,223 | 1.7 |
+| dataset inteiro (2 câmeras) | 372,980 | 15.4 |
+| só câmera horizontal (Camera17) | 186,490 | 7.7 |
+| só trechos de repetição, câmera horizontal | 128,447 | 5.3 |
+| idem, amostrando 1 a cada 2 quadros (15 FPS) | 64,223 | 2.7 |
 
 Quadro com o esqueleto: `outputs/eda/rehab24_pose_quadro.jpg`. Keypoints do vídeo: `data/processed/rehab24-6/pose_PM_108_Camera17.npz`.

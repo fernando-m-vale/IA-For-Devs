@@ -9,8 +9,8 @@ Alertas previstos: 4; encontrados no nível e na janela: 4; alertas não previst
 | paciente | previsto | janela (h) | obtido | regra confere | confere | evento de origem | latência | processamento (ms) |
 |---|---|---|---|---|---|---|---|---|
 | A | alerta (consulta (dispneia + febre)) | 39–39.1 | alerta em t = 39.016 h | sim | sim | início da gravação da consulta | 57 s | 0.1 |
-| A | urgente (R3 dispneia + SpO2) | 43–44 | urgente em t = 43.000 h | sim | sim | primeira hora com SpO2 alterada (dado real) | 0 h (resolução de 1 h) | 7.1 |
-| A | — (não previsto) |  | urgente em t = 47.000 h | — | não | sinais vitais | — | 7.8 |
+| A | urgente (R3 dispneia + SpO2) | 43–44 | urgente em t = 43.000 h | sim | sim | primeira hora com SpO2 alterada (dado real) | 0 h (resolução de 1 h) | 19.5 |
+| A | — (não previsto) |  | urgente em t = 47.000 h | — | não | sinais vitais | — | 22.0 |
 | B | alerta (R1 sintoma cardíaco + cardiotóxico) | 30–30.1 | alerta em t = 30.016 h | sim | sim | início da gravação da consulta | 58 s | 0.1 |
 | C | urgente (R2 queda + anticoagulante) | 6–6.1 | urgente em t = 6.001 h | sim | sim | início da queda no vídeo (rótulo) | 1 s | 0.1 |
 | D | nenhum alerta | estadia inteira | nenhum alerta | — | sim |  | — | nan |

@@ -99,6 +99,196 @@ Estadia 35065627 (paciente MIMIC 10021487, grupo teste da Etapa 4; 41 h). Crité
    "classe": "anticoagulante",
    "inserida": false,
    "evento": "B-0038"
+  },
+  {
+   "drug": "Albumin 25% (12.5g / 50mL)",
+   "dose": "25 g",
+   "via": "IV",
+   "inicio": 34.89416666666666,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0082"
+  },
+  {
+   "drug": "Calcium Gluconate",
+   "dose": "4 g",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0041"
+  },
+  {
+   "drug": "Calcium Gluconate",
+   "dose": "2 g",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0042"
+  },
+  {
+   "drug": "Calcium Gluconate",
+   "dose": "2 g",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0044"
+  },
+  {
+   "drug": "Dextrose 50%",
+   "dose": "12.5 gm",
+   "via": "IV",
+   "inicio": 0.8941666666666667,
+   "fim": 446.89416666666665,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0026"
+  },
+  {
+   "drug": "Famotidine",
+   "dose": "20 mg",
+   "via": "IV",
+   "inicio": 0.8941666666666667,
+   "fim": 129.89416666666668,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0023"
+  },
+  {
+   "drug": "Furosemide",
+   "dose": "20 mg",
+   "via": "IV",
+   "inicio": 38.89416666666666,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0087"
+  },
+  {
+   "drug": "Glucagon",
+   "dose": "1 mg",
+   "via": "IM",
+   "inicio": 0.8941666666666667,
+   "fim": 446.89416666666665,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0024"
+  },
+  {
+   "drug": "Magnesium Sulfate",
+   "dose": "4 gm",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0043"
+  },
+  {
+   "drug": "Magnesium Sulfate",
+   "dose": "2 gm",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0046"
+  },
+  {
+   "drug": "Magnesium Sulfate",
+   "dose": "2 gm",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0049"
+  },
+  {
+   "drug": "Potassium Chloride",
+   "dose": "20 mEq",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0045"
+  },
+  {
+   "drug": "Potassium Chloride",
+   "dose": "40 mEq",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0047"
+  },
+  {
+   "drug": "Potassium Chloride",
+   "dose": "60 mEq",
+   "via": "IV",
+   "inicio": 10.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0048"
+  },
+  {
+   "drug": "Potassium Phosphate",
+   "dose": "30 mmol",
+   "via": "IV",
+   "inicio": 17.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0060"
+  },
+  {
+   "drug": "Potassium Phosphate",
+   "dose": "15 mmol",
+   "via": "IV",
+   "inicio": 17.894166666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0062"
+  },
+  {
+   "drug": "Sodium Chloride 0.9%  Flush",
+   "dose": "3 mL",
+   "via": "IV",
+   "inicio": 0.8941666666666667,
+   "fim": 476.89416666666665,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0022"
+  },
+  {
+   "drug": "Sodium Chloride 0.9%  Flush",
+   "dose": "3 mL",
+   "via": "IV",
+   "inicio": 0.8941666666666667,
+   "fim": 42.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0025"
+  },
+  {
+   "drug": "Sodium Chloride 0.9%  Flush",
+   "dose": "10 mL",
+   "via": "IV",
+   "inicio": 15.894166666666667,
+   "fim": 54.89416666666666,
+   "classe": null,
+   "inserida": false,
+   "evento": "B-0055"
   }
  ],
  "regras_ativas": [

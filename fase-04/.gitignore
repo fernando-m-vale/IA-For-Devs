@@ -16,6 +16,8 @@ data/processed/*
 !data/processed/.gitkeep
 # configuração e gabarito dos pacientes integrados (Etapa 5): pequeno e versionado
 !data/processed/pacientes_integrados.yaml
+# cópia de data/processed feita por src/reproduzir.py --do-zero
+data/backup/
 
 # Saídas grandes: vídeos e áudios gerados (relatórios, JSON e figuras entram no repo)
 outputs/**/*.mp4

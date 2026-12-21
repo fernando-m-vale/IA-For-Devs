@@ -1881,3 +1881,142 @@ recorte da estadia, para os alertas caírem próximos.
 - as 4 vistas do painel com o AppTest do Streamlit.
 
 Total do projeto: 83 testes passando.
+
+## 6. Avaliação final consolidada (Etapa 6, 18 a 21/12/2026)
+
+Nesta etapa não há experimento novo. Houve uma correção no fluxo de alerta e uma medição de tempo
+de processamento. O resto consolida, confere e reproduz o que já existia.
+
+### 6.1 Correção: reserva de alerta com prazo de validade
+
+- **Problema.** Ressalva de 5.12: se um processo morresse com o alerta reservado (`ocupado`), o
+  fluxo ficava preso.
+- **Agora.** A reserva grava `reservado_ate` (relógio real), que vale 30 s
+  (`FluxoAlerta(validade_reserva_s=...)`).
+  - **Retomada.** Uma reserva vencida pode ser retomada por outro processo, na mesma transação
+    `BEGIN IMMEDIATE`.
+  - **Prazos.** `pendentes()` conta as reservas vencidas, então o escalonamento por prazo continua
+    mesmo se o dono morreu.
+- **Na retomada, o grafo do LangGraph é conferido.**
+  - **O processo morto já tinha retomado o grafo** (confirmou ou escalonou, mas não atualizou o
+    controle): o controle é sincronizado com o grafo e a operação nova é recusada. Nada é gravado
+    duas vezes.
+  - **Senão:** a trilha ganha o registro "reserva vencida retomada", com o PID do dono anterior,
+    e a operação segue.
+- **Bancos da Etapa 5b.** Ganham a coluna nova por `ALTER TABLE`.
+- **Testes** (`tests/_morre_com_reserva.py`, um processo que reserva e morre com `os._exit`):
+  - antes do prazo, outro processo não consegue confirmar;
+  - depois do prazo, outro processo confirma, e a trilha fica `recebido → reserva vencida retomada
+    → confirmado`;
+  - processo que morreu depois de confirmar no grafo: só sincroniza, sem segunda confirmação;
+  - o escalonamento por prazo retoma uma reserva vencida.
+- **Ressalva.** Uma operação legítima com mais de 30 s poderia ser retomada no meio. As operações
+  medidas levam cerca de 10 ms (6.3), mas falta renovar a reserva (heartbeat).
+
+### 6.2 `reports/avaliacao_final.md`
+
+- **Registro.** Os números finais ficam num registro único, `src/avaliacao_final.py`. Cada número
+  tem:
+  - valor publicado e arquivo de origem;
+  - conjunto (validação ou teste, LOSO, CV, composições);
+  - marca: OTIMISTA, PÓS-HOC, ENCENADO, SINTÉTICO ou LIMITE;
+  - tolerância e um extrator que relê o valor nos arquivos.
+- **Tabelas.** As do relatório são geradas desse registro (`--escrever`), para nunca divergirem da
+  conferência.
+- **Marcas explícitas** (antes estavam espalhadas no diário):
+  - quedas 29/30 com correções vistas nos mesmos dados;
+  - limiar de 2,5 g do acelerômetro fixado na exploração. Este foi achado agora: o registro
+    dizia "da literatura", mas o diário (1.3) mostra que o limiar veio da distribuição destes
+    mesmos picos;
+  - critério de 2 camadas;
+  - exclusão de flush e infusão;
+  - complemento "acelerado" + coração;
+  - escolhas na mesma LOSO;
+  - KFold que vaza pessoa ou falante.
+
+### 6.3 Latência ponta a ponta (`src/latencias.py`, só medição)
+
+Medida nos 4 pacientes integrados (`outputs/final/latencias.csv`):
+
+| Etapa | Mediana |
+|---|---|
+| Detecção de sinais vitais | 19 ms por hora de dados (p95 39 ms) |
+| Detecção de prescrição | 0,006 ms |
+| Fusão | 0,07 a 0,17 ms por evento |
+| Abrir o fluxo de alerta | 10 ms |
+
+Com os números das etapas anteriores, a tabela por modalidade (avaliação final, seção 2) mostra
+onde está o atraso:
+
+- **Não está no software de detecção nem na fusão.**
+- **Está no dado e no hardware:**
+  - sinais vitais por hora;
+  - consulta avaliada só no fim (100 s ao vivo, sendo 42,6 s no Azure);
+  - pose a 142 a 246 ms/quadro na CPU (depende da carga da máquina), mais lenta que o tempo real.
+
+### 6.4 Matriz de requisitos
+
+Seção 3 da avaliação final. O que **não** está coberto:
+
+- vídeo de cirurgia;
+- movimentação além de quedas (imobilidade, agitação, saída do leito);
+- evolução clínica em texto (o MIMIC Demo não tem notas);
+- o vídeo de até 15 min, que está preparado mas não gravado.
+
+O que é **parcial**:
+
+- voz sem rótulo clínico de fadiga ou dispneia;
+- "tempo real" com relógio simulado;
+- o relatório técnico, hoje repartido entre diário, avaliação final e galeria.
+
+### 6.5 Limitações consolidadas
+
+Seção 4 da avaliação final: 15 limitações em ordem de prioridade, cada uma com causa e correção.
+As três primeiras limitam o que se pode afirmar:
+
+1. pacientes integrados e consultas são composições ou encenações;
+2. a revisão não é clínica;
+3. há números pós-hoc ou otimistas.
+
+### 6.6 Galeria (`src/galeria.py`, `outputs/galeria/`)
+
+18 exemplos, de 2 a 3 por modalidade, cada um com legenda e origem:
+
+- repetições de fisioterapia com esqueleto (PM_006, PM_101, PM_119);
+- quedas com 4 quadros e rosto borrado (fall-01; fall-05, a que a v1 perdia) e a prancha dos
+  erros que sobraram;
+- cartões de consulta: trecho transcrito, conceitos do TA4H com CUI e negação, regras, voz e
+  sentimento;
+- 3 figuras de sinais vitais;
+- 2 erros de casa decimal injetados e 1 sinalização real (amiodarona, não revisada);
+- linhas do tempo de B e de C, e o painel de A com alerta pendente.
+
+`fusao_avaliacao.figura` passou a aceitar um único paciente.
+
+### 6.7 Reprodução do zero (`src/reproduzir.py`)
+
+Rodei `python src/reproduzir.py --do-zero` em 18/12 às 15:54; a última etapa terminou em 21/12 às 15:32.
+
+- 26 de 26 etapas concluídas; **48/48 números conferem** com `reports/avaliacao_final.md`.
+- **8h40min53s de execução**, somando uma tentativa interrompida, ou 7h00min13s sem ela. No relógio foram
+  71h37min13s: o computador ficou suspenso por 62h56min20s, de sexta às 20:39 a segunda às 11:35, segundo o log de
+  energia do Windows, e esse intervalo foi descontado.
+- Na etapa 5, o vídeo PM_012 levou 71 min (5,7 s/quadro contra ~0,15 s normais), provavelmente por disputa de CPU,
+  como na Etapa 2. Encerrei o processo achando que estava travado; ele já tinha se recuperado. A retomada com `--de 5`
+  aproveitou os vídeos prontos. Para não depender de memória, o `reproduzir.py` passou a guardar o registro das
+  etapas em `logs/reproducao/registro.json`, e o tempo total soma também as tentativas interrompidas.
+- Diferenças nas saídas versionadas:
+  - tempos de execução (pose 246 ms/quadro contra 172 na Etapa 2): publiquei o valor da reprodução, que é o dos
+    arquivos;
+  - ruído a partir da 7ª casa decimal no AUC das florestas e nas importâncias por permutação (paralelismo);
+  - um turno da consulta 02 com sentimento negativo 0,81 → 0,76 (Azure);
+  - o estado final da fusão, que agora lista todos os medicamentos ativos. As saídas versionadas eram de antes da
+    mudança da Etapa 5b; os alertas não mudaram.
+- Aprendizado: rodar processamento longo com a suspensão bloqueada. Usei um script com `SetThreadExecutionState`
+  que vale só enquanto o processo existe, sem mexer nas configurações de energia.
+
+### 6.8 Testes
+
+`pytest`: **102 passed** em 64 s, com os dados regenerados pela reprodução. Os testes novos desta etapa são 3 da
+reserva com prazo (`test_painel_fluxo.py`) e 16 de `test_avaliacao_final.py` (comparação com tolerância, leitura das
+tabelas, completude do registro de números, marcadores e ordem das etapas da reprodução).

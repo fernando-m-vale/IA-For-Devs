@@ -96,8 +96,8 @@ Objetos (1 FPS, conf ≥ 0,25): bed em 19 sequências, chair em 58 sequências, 
 
 | etapa | quadros | tempo | ms/quadro |
 |---|---|---|---|
-| REHAB24-6 (pose, 15 FPS) | 64,485 | 3.08 h | 172.1 |
-| UR Fall (pose todos os quadros + objetos 1 FPS) | 11,936 | 0.47 h | 141.9 |
+| REHAB24-6 (pose, 15 FPS) | 64,485 | 4.41 h | 246.1 |
+| UR Fall (pose todos os quadros + objetos 1 FPS) | 11,936 | 0.50 h | 150.8 |
 
 ## Quadros de exemplo
 

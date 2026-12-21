@@ -66,7 +66,7 @@ Geral (turnos do paciente juntos): **negative** (pos 0.00, neu 0.11, neg 0.89) â
 | turno do paciente | sentimento | pos | neu | neg |
 |---|---|---|---|---|
 | 2 | negative | 0.00 | 0.22 | 0.78 |
-| 4 | negative | 0.00 | 0.19 | 0.81 |
+| 4 | negative | 0.00 | 0.23 | 0.76 |
 | 6 | neutral | 0.00 | 0.87 | 0.13 |
 | 8 | negative | 0.00 | 0.01 | 0.99 |
 

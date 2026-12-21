@@ -5,7 +5,318 @@
   "t": 56.0,
   "nivel": "nenhum",
   "evidencias": [],
-  "medicamentos_ativos": [],
+  "medicamentos_ativos": [
+   {
+    "drug": "Acetaminophen",
+    "dose": "650 mg",
+    "via": "PR",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0056"
+   },
+   {
+    "drug": "Acetaminophen",
+    "dose": "650 mg",
+    "via": "PO",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0060"
+   },
+   {
+    "drug": "Acetaminophen IV",
+    "dose": "1000 mg",
+    "via": "IV",
+    "inicio": 5.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0067"
+   },
+   {
+    "drug": "Albumin 5% (12.5g / 250mL)",
+    "dose": "12.5 g",
+    "via": "IV",
+    "inicio": 50.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0147"
+   },
+   {
+    "drug": "Aspirin EC",
+    "dose": "81 mg",
+    "via": "PO",
+    "inicio": -1.4836111111111112,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0040"
+   },
+   {
+    "drug": "Atorvastatin",
+    "dose": "80 mg",
+    "via": "PO/NG",
+    "inicio": -1.4836111111111112,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0044"
+   },
+   {
+    "drug": "Calcium Gluconate",
+    "dose": "2 g",
+    "via": "IV",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0047"
+   },
+   {
+    "drug": "Ciprofloxacin HCl",
+    "dose": "500 mg",
+    "via": "PO/NG",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0049"
+   },
+   {
+    "drug": "Dextrose 50%",
+    "dose": "12.5 gm",
+    "via": "IV",
+    "inicio": 27.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0115"
+   },
+   {
+    "drug": "Docusate Sodium",
+    "dose": "100 mg",
+    "via": "PO/NG",
+    "inicio": 10.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0080"
+   },
+   {
+    "drug": "Docusate Sodium",
+    "dose": "100 mg",
+    "via": "PO/NG",
+    "inicio": 10.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0081"
+   },
+   {
+    "drug": "Furosemide",
+    "dose": "40 mg",
+    "via": "IV",
+    "inicio": 28.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0119"
+   },
+   {
+    "drug": "GlipiZIDE XL",
+    "dose": "5 mg",
+    "via": "PO",
+    "inicio": 27.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0116"
+   },
+   {
+    "drug": "Glucagon",
+    "dose": "1 mg",
+    "via": "IM",
+    "inicio": 27.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0113"
+   },
+   {
+    "drug": "Glucose Gel",
+    "dose": "15 g",
+    "via": "PO",
+    "inicio": 27.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0117"
+   },
+   {
+    "drug": "Insulin",
+    "dose": "30 UNIT",
+    "via": "SC",
+    "inicio": 22.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0101"
+   },
+   {
+    "drug": "Insulin",
+    "dose": "20 UNIT",
+    "via": "SC",
+    "inicio": 46.51638888888889,
+    "fim": 95.51638888888888,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0140"
+   },
+   {
+    "drug": "Magnesium Sulfate",
+    "dose": "2 gm",
+    "via": "IV",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0045"
+   },
+   {
+    "drug": "Milk of Magnesia",
+    "dose": "30 mL",
+    "via": "PO",
+    "inicio": -1.4836111111111112,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0039"
+   },
+   {
+    "drug": "Milk of Magnesia",
+    "dose": "30 mL",
+    "via": "PO",
+    "inicio": 46.51638888888889,
+    "fim": 129.51638888888888,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0141"
+   },
+   {
+    "drug": "Ondansetron",
+    "dose": "4 mg",
+    "via": "IV",
+    "inicio": 9.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0076"
+   },
+   {
+    "drug": "Polyethylene Glycol",
+    "dose": "17 g",
+    "via": "PO/NG",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0046"
+   },
+   {
+    "drug": "Potassium Chloride",
+    "dose": "20 mEq",
+    "via": "IV",
+    "inicio": -0.4836111111111111,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0051"
+   },
+   {
+    "drug": "Potassium Chloride",
+    "dose": "20 mEq",
+    "via": "PO",
+    "inicio": 47.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0143"
+   },
+   {
+    "drug": "QUEtiapine Fumarate",
+    "dose": "50 mg",
+    "via": "PO/NG",
+    "inicio": 12.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0087"
+   },
+   {
+    "drug": "Ranitidine",
+    "dose": "150 mg",
+    "via": "PO/NG",
+    "inicio": 10.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0079"
+   },
+   {
+    "drug": "Ranitidine",
+    "dose": "150 mg",
+    "via": "PO/NG",
+    "inicio": 10.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0082"
+   },
+   {
+    "drug": "Sodium Chloride 0.9%  Flush",
+    "dose": "3 mL",
+    "via": "IV",
+    "inicio": -1.4836111111111112,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0038"
+   },
+   {
+    "drug": "Sodium Chloride 0.9%  Flush",
+    "dose": "10 mL",
+    "via": "IV",
+    "inicio": -1.4836111111111112,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0041"
+   },
+   {
+    "drug": "Sodium Chloride Nasal",
+    "dose": "2 SPRY",
+    "via": "NU",
+    "inicio": 36.51638888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0129"
+   },
+   {
+    "drug": "Vancomycin",
+    "dose": "1500 mg",
+    "via": "IV",
+    "inicio": 10.516388888888889,
+    "fim": 56.51638888888889,
+    "classe": null,
+    "inserida": false,
+    "evento": "D-0083"
+   }
+  ],
   "regras_ativas": [],
   "alertas": 0
  }

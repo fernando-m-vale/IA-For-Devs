@@ -1,0 +1,8 @@
+etapa,modalidade,eventos,mediana_ms,p95_ms,max_ms
+detecção,prescrição,226,0.008,0.035,0.046
+detecção,sinais vitais,179,26.417,33.317,53.789
+fusão,consulta,3,0.201,0.236,0.24
+fusão,prescrição,226,0.021,0.082,0.144
+fusão,sinais vitais,179,0.068,0.104,0.229
+fusão,vídeo,2,0.088,0.135,0.14
+notificação,alerta,5,11.781,16.13,16.791

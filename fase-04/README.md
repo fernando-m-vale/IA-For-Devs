@@ -61,3 +61,30 @@ REHAB24-6) também precisam existir. A escolha dos pacientes já está versionad
 
 O estado fica em `data/processed/fluxo_alertas.sqlite` (fora do git). O painel só lê esse banco;
 a única escrita do painel é a confirmação, que usa a mesma função da CLI.
+
+## Etapa 6: avaliação final e reprodução
+
+- **[reports/avaliacao_final.md](reports/avaliacao_final.md)** reúne:
+  - os números finais por modalidade, com origem, conjunto e marca (otimista, pós-hoc,
+    encenado, sintético);
+  - a latência ponta a ponta;
+  - a matriz de requisitos do enunciado;
+  - as limitações priorizadas.
+- **[outputs/galeria/galeria.md](outputs/galeria/galeria.md)** mostra exemplos de anomalias
+  detectadas em cada modalidade.
+
+Para regenerar tudo a partir de `data/raw` e conferir os números publicados:
+
+```bash
+poetry run python src/reproduzir.py --do-zero   # move data/processed para data/backup/ antes de começar
+poetry run python src/reproduzir.py --so-conferir   # só a conferência, sem rodar nada
+```
+
+**Pré-requisitos:**
+
+- os datasets em `data/raw/` (scripts `src/download_*.py`);
+- as gravações das consultas;
+- o `.env` com as chaves do Azure: as consultas chamam o Speech e o Language de novo.
+
+O tempo por etapa e o resultado da conferência ficam em
+[outputs/final/reproducao.md](outputs/final/reproducao.md).
